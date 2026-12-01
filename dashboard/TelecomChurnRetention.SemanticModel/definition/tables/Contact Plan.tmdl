@@ -1,0 +1,37 @@
+table 'Contact Plan'
+	lineageTag: 9154514e-e76a-518e-81d9-459f419aae91
+
+	column Plan
+		dataType: string
+		lineageTag: 382fbec6-4d32-5808-aa36-c6355769556f
+		summarizeBy: none
+		sourceColumn: [Plan]
+		sortByColumn: 'Plan Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Plan Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: afa229c5-7d88-5fd4-8dd7-afa3e2968135
+		summarizeBy: none
+		sourceColumn: [Plan Order]
+
+		annotation SummarizationSetBy = User
+
+	column 'Plan Key'
+		dataType: string
+		isHidden
+		lineageTag: b55ef329-ae6b-5abb-847f-f22fc97a5813
+		summarizeBy: none
+		sourceColumn: [Plan Key]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Contact Plan' = calculated
+		mode: import
+		source = DATATABLE ( "Plan", STRING, "Plan Order", INTEGER, "Plan Key", STRING, { { "Capacity example: top 200 (7.5% of customers)", 1, "capacity" }, { "Whole high-risk tier: all 336", 2, "high_risk" } } )
+
+	annotation PBI_Id = c432f04590695050befa2a31683d2157
+

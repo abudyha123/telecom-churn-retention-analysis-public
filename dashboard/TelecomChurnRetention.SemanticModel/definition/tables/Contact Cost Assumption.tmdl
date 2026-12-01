@@ -1,0 +1,23 @@
+table 'Contact Cost Assumption'
+	lineageTag: 93e1635c-dce2-5a66-8419-83a008e8014c
+
+	column 'Contact cost'
+		dataType: int64
+		formatString: \$#,0
+		lineageTag: 18a83250-0cd7-5737-8a2e-ce1cd5bc2845
+		summarizeBy: none
+		sourceColumn: [Contact cost]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Contact Cost Assumption' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 20, 1 ), "Contact cost", [Value] )
+
+	annotation PBI_Id = c00d172cbb8e58aeb0aa0fb58948caf0
+

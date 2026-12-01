@@ -1,0 +1,18 @@
+table 'Grid Save Rate'
+	lineageTag: e47d84e5-99e8-5da7-bdd3-d265d9d4e8e5
+
+	column 'Save rate %'
+		dataType: int64
+		formatString: 0"%"
+		lineageTag: 64692292-e900-50b9-868b-7de2029108c4
+		summarizeBy: none
+		sourceColumn: [Save rate %]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Grid Save Rate' = calculated
+		mode: import
+		source = DATATABLE ( "Save rate %", INTEGER, { { 5 }, { 10 }, { 15 }, { 20 }, { 25 }, { 30 }, { 40 }, { 50 } } )
+
+	annotation PBI_Id = 97c547045ff05bd986acda82704eda98
+

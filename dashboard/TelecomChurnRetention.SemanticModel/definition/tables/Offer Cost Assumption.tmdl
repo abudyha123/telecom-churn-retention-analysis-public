@@ -1,0 +1,23 @@
+table 'Offer Cost Assumption'
+	lineageTag: 21d075d4-3ac9-57df-b566-465db0ef2a89
+
+	column 'Offer cost'
+		dataType: int64
+		formatString: \$#,0
+		lineageTag: ede516c9-05b6-5bb1-bf26-b96d16be777e
+		summarizeBy: none
+		sourceColumn: [Offer cost]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Offer Cost Assumption' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 50, 5 ), "Offer cost", [Value] )
+
+	annotation PBI_Id = 183127ba5d2958e78c71376d8d372ab0
+

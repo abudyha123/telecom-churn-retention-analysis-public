@@ -1,0 +1,43 @@
+{
+  "model": "Random Forest",
+  "hyperparameters": {
+    "class_weight": "balanced",
+    "max_depth": 10,
+    "min_samples_leaf": 1,
+    "n_estimators": 200
+  },
+  "threshold": 0.5,
+  "features": [
+    "Account length",
+    "International plan",
+    "Voice mail plan",
+    "Number vmail messages",
+    "Total day minutes",
+    "Total day calls",
+    "Total eve minutes",
+    "Total eve calls",
+    "Total night minutes",
+    "Total night calls",
+    "Total intl minutes",
+    "Total intl calls",
+    "Customer service calls",
+    "Total charge",
+    "Many service calls"
+  ],
+  "development_file": "data/raw/churn-bigml-80.csv",
+  "development_file_sha256": "b8bbd0099748ba3b0f337538cfa5997b5255bdc23c35144ffabba3cafb192550",
+  "development_rows": 2666,
+  "cross_validated_metrics_at_threshold": {
+    "accuracy": 0.9767441860465116,
+    "precision": 0.9851190476190477,
+    "recall": 0.8530927835051546,
+    "f1": 0.914364640883978,
+    "roc_auc": 0.9210908012997476
+  },
+  "rules": {
+    "hyperparameters": "highest mean 5-fold cross-validated F1 (grid search)",
+    "model": "highest mean 5-fold cross-validated F1 after tuning",
+    "threshold": "highest out-of-fold F1 for 0.05-0.95 in steps of 0.05; ties go to the value closest to 0.50"
+  },
+  "scikit_learn_version": "1.9.1"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "Telecom Churn Retention",
+  "dataColors": [
+    "#EB6834",
+    "#2A78D6",
+    "#898781",
+    "#C3C2B7",
+    "#52514E",
+    "#F4B496",
+    "#86B6EF",
+    "#E1E0D9"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0B0B0B",
+  "tableAccent": "#52514E",
+  "good": "#2A78D6",
+  "neutral": "#C3C2B7",
+  "bad": "#EB6834",
+  "maximum": "#EB6834",
+  "center": "#F4A47F",
+  "minimum": "#FCE9E1",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0B0B0B"
+    },
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0B0B0B"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0B0B0B"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#52514E"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F9F9F7"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+table 'Customer Profile'
+	lineageTag: 01741d3e-7cf6-5b00-93f0-a247a2cca8d7
+
+	column Profile
+		dataType: string
+		lineageTag: 2e1a8095-5d10-5b52-9abc-b3a8bb8d3119
+		summarizeBy: none
+		sourceColumn: [Profile]
+		sortByColumn: 'Profile Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Profile Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c618c33a-fa57-5275-b89f-9e1f8328d03b
+		summarizeBy: none
+		sourceColumn: [Profile Order]
+
+		annotation SummarizationSetBy = User
+
+	column 'Profile Key'
+		dataType: string
+		isHidden
+		lineageTag: b80f983b-fcda-558d-a0aa-172d98fefdd9
+		summarizeBy: none
+		sourceColumn: [Profile Key]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Customer Profile' = calculated
+		mode: import
+		source = DATATABLE ( "Profile", STRING, "Profile Order", INTEGER, "Profile Key", STRING, { { "4+ service calls", 1, "calls" }, { "International plan", 2, "intl" }, { "Period charges $70+", 3, "charges" }, { "Voice mail plan", 4, "voicemail" } } )
+
+	annotation PBI_Id = 2fe2ff690b265f4d9a5eb1ad21cbe783
+

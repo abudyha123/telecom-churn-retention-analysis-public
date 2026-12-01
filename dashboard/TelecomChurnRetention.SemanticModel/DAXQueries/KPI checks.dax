@@ -1,0 +1,121 @@
+// KPI checks for the dashboard. Run all seven queries in DAX query view, copy each result table and compare
+// it with the same figures computed in SQL (sql/06_dashboard_checks.sql, checked in notebooks/04_sql_checks.ipynb).
+// Every figure except query 2 is the backtest on development customers (out-of-fold scores).
+// Money uses the base-case illustrative assumptions: $5 contact, $15 offer, 25% save rate, $200 per save.
+
+// 1. Headline KPIs, tiers, contact plans and expected value (development customers, backtest)
+EVALUATE
+ROW (
+    "Customers", [Customers],
+    "Churned customers", [Churned Customers],
+    "Churn rate", [Churn Rate],
+    "High-risk customers", [High-Risk Customers],
+    "High-risk churn rate", [High-Risk Churn Rate],
+    "Low-risk churn rate", [Low-Risk Churn Rate],
+    "Share of churners in tier", [Share of Churners in High-Risk Tier],
+    "Capacity contacts", [Capacity Contacts],
+    "Capacity churners reached", [Capacity Churners Reached],
+    "High-risk list contacts", [High-Risk List Contacts],
+    "High-risk list churners", [High-Risk List Churners Reached],
+    "High-risk beyond capacity", [High-Risk Beyond Capacity],
+    "Churners beyond capacity", [Churners Beyond Capacity],
+    "Capacity plan net value", [Capacity Plan Net Value],
+    "High-risk list net value", [High-Risk List Net Value],
+    "Net value beyond capacity", [Net Value of Contacts Beyond Capacity],
+    "Capacity break-even save rate", [Capacity Plan Break-even Save Rate],
+    "High-risk list break-even save rate", [High-Risk List Break-even Save Rate],
+    "Net value per high-risk contact", [Net Value per High-Risk Contact],
+    "Net value per low-risk contact", [Net Value per Low-Risk Contact]
+)
+
+// 2. Final evaluation: the locked model on the 667 holdout customers (from notebooks/02)
+EVALUATE
+ROW (
+    "Holdout customers", [Holdout Customers],
+    "Holdout churners", [Holdout Churners],
+    "Flagged", [Holdout Flagged],
+    "Flagged share", [Holdout Flagged Share],
+    "Churn rate among flagged", [Holdout Churn Rate Among Flagged],
+    "Churn rate among not flagged", [Holdout Churn Rate Among Not Flagged],
+    "Share of churners flagged", [Holdout Share of Churners Flagged]
+)
+
+// 3. Churn rate by risk tier (the tier chart)
+EVALUATE
+SUMMARIZECOLUMNS (
+    backtest_scores[risk_tier],
+    "Customers", [Customers],
+    "Churned", [Churned Customers],
+    "Churn rate", [Churn Rate]
+)
+ORDER BY backtest_scores[risk_tier]
+
+// 4. Lift by tenth of the ranked list
+EVALUATE
+SUMMARIZECOLUMNS (
+    backtest_scores[contact_decile],
+    "Customers", [Customers],
+    "Churned", [Churned Customers],
+    "Lift", [Lift vs Average]
+)
+ORDER BY backtest_scores[contact_decile]
+
+// 5. Sensitivity grid for the 200-contact plan (save rate x offer cost)
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Grid Save Rate'[Save rate %],
+    'Grid Offer Cost'[Offer cost],
+    "Net value", [Grid Net Value (capacity plan)]
+)
+ORDER BY 'Grid Save Rate'[Save rate %], 'Grid Offer Cost'[Offer cost]
+
+// 6. Customer profiles: high-risk tier, the 200 called within capacity and the 136 beyond it
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Customer Profile'[Profile],
+    "High-risk tier", [High-Risk Share with Profile],
+    "Called within capacity", [Share with Profile (called within capacity)],
+    "High risk beyond capacity", [Share with Profile (high risk beyond capacity)]
+)
+ORDER BY 'Customer Profile'[Profile]
+
+// 7. Driver charts and the risk-score bands (one row per bar or matrix cell)
+EVALUATE
+VAR calls =
+    SELECTCOLUMNS (
+        SUMMARIZECOLUMNS ( development_customers[service_calls_group], "n", [Customers], "k", [Churned Customers] ),
+        "Chart", "Service calls", "Group", development_customers[service_calls_group], "Customers", [n], "Churned", [k]
+    )
+VAR charges =
+    SELECTCOLUMNS (
+        SUMMARIZECOLUMNS ( development_customers[total_charge_band], "n", [Customers], "k", [Churned Customers] ),
+        "Chart", "Period charges", "Group", development_customers[total_charge_band], "Customers", [n], "Churned", [k]
+    )
+VAR intl =
+    SELECTCOLUMNS (
+        SUMMARIZECOLUMNS ( development_customers[international_plan], "n", [Customers], "k", [Churned Customers] ),
+        "Chart", "International plan", "Group", development_customers[international_plan], "Customers", [n], "Churned", [k]
+    )
+VAR voicemail =
+    SELECTCOLUMNS (
+        SUMMARIZECOLUMNS ( development_customers[voice_mail_plan], "n", [Customers], "k", [Churned Customers] ),
+        "Chart", "Voice mail plan", "Group", development_customers[voice_mail_plan], "Customers", [n], "Churned", [k]
+    )
+VAR compound =
+    SELECTCOLUMNS (
+        SUMMARIZECOLUMNS (
+            development_customers[international_plan], development_customers[service_calls_risk],
+            "n", [Customers], "k", [Churned Customers]
+        ),
+        "Chart", "Plan x calls",
+        "Group", development_customers[international_plan] & " / " & development_customers[service_calls_risk],
+        "Customers", [n], "Churned", [k]
+    )
+VAR bands =
+    SELECTCOLUMNS (
+        SUMMARIZECOLUMNS ( backtest_scores[score_band], "n", [Customers], "k", [Churned Customers] ),
+        "Chart", "Score band", "Group", backtest_scores[score_band], "Customers", [n], "Churned", [k]
+    )
+RETURN
+    UNION ( calls, charges, intl, voicemail, compound, bands )
+ORDER BY [Chart], [Group]

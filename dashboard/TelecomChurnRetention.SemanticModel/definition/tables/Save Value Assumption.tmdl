@@ -1,0 +1,23 @@
+table 'Save Value Assumption'
+	lineageTag: 0271f2c9-308e-56f8-b9a1-350f80bd72e1
+
+	column 'Value of a save'
+		dataType: int64
+		formatString: \$#,0
+		lineageTag: 3e1ee216-df04-51f4-82c9-bcc72ae60fa5
+		summarizeBy: none
+		sourceColumn: [Value of a save]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Save Value Assumption' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 50, 500, 25 ), "Value of a save", [Value] )
+
+	annotation PBI_Id = 61abe95ef00f57e5befaa9eb34d71588
+

@@ -1,0 +1,30 @@
+[Chart]	[Group]	[Customers]	[Churned]
+International plan	No	2396	270
+International plan	Yes	270	118
+Period charges	$0-49	488	57
+Period charges	$50-59	900	107
+Period charges	$60-69	864	52
+Period charges	$70-79	359	129
+Period charges	$80+	55	43
+Plan x calls	No / 0-3 calls	2208	174
+Plan x calls	No / 4+ calls	188	96
+Plan x calls	Yes / 0-3 calls	248	103
+Plan x calls	Yes / 4+ calls	22	15
+Score band	0.0–0.1	853	20
+Score band	0.1–0.2	1121	31
+Score band	0.2–0.3	261	2
+Score band	0.3–0.4	80	3
+Score band	0.4–0.5	15	1
+Score band	0.5–0.6	21	18
+Score band	0.6–0.7	38	38
+Score band	0.7–0.8	54	52
+Score band	0.8–0.9	73	73
+Score band	0.9–1.0	150	150
+Service calls	0	555	79
+Service calls	1	945	99
+Service calls	2	608	62
+Service calls	3	348	37
+Service calls	4	133	64
+Service calls	5+	77	47
+Voice mail plan	No	1933	323
+Voice mail plan	Yes	733	65

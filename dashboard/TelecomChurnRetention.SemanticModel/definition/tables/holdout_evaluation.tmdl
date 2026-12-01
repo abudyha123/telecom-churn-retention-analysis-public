@@ -1,0 +1,59 @@
+/// The locked model's one-time evaluation on the 667 holdout customers (notebooks/02). Not joined to the backtest; nothing is set from it.
+table holdout_evaluation
+	lineageTag: eb8c51f7-dca8-50e5-aedf-447d7e354272
+
+	column holdout_row
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f125dae-5833-5d3b-968f-2e9b0edcdf53
+		summarizeBy: none
+		sourceColumn: holdout_row
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_churn
+		dataType: int64
+		formatString: 0
+		lineageTag: 72e1fcda-8998-580f-a9f2-84c6f1da09c7
+		summarizeBy: sum
+		sourceColumn: actual_churn
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_churn
+		dataType: int64
+		formatString: 0
+		lineageTag: 299fefdd-ba3a-5fb7-97af-fb9d54268782
+		summarizeBy: sum
+		sourceColumn: predicted_churn
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_score
+		dataType: double
+		formatString: 0.000
+		lineageTag: 5fec2b8c-6b5d-57ea-b70e-b32ef31eef41
+		summarizeBy: none
+		sourceColumn: risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_tier = IF ( holdout_evaluation[predicted_churn] = 1, "High risk", "Low risk" )
+		lineageTag: abf4c1b5-3988-5e41-a5da-37419ddbda26
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition holdout_evaluation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "\data\processed\holdout_predictions.csv"), [Delimiter = ",", Columns = 19, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"holdout_row", "actual_churn", "predicted_churn", "risk_score"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"holdout_row", Int64.Type}, {"actual_churn", Int64.Type}, {"predicted_churn", Int64.Type}, {"risk_score", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

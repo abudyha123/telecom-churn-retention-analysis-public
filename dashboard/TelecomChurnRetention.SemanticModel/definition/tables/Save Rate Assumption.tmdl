@@ -1,0 +1,23 @@
+table 'Save Rate Assumption'
+	lineageTag: 61267beb-e285-5a84-b631-cc8bd2771908
+
+	column 'Save rate %'
+		dataType: int64
+		formatString: 0"%"
+		lineageTag: 63a504b6-94b4-5aa3-9967-92067764c82a
+		summarizeBy: none
+		sourceColumn: [Save rate %]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Save Rate Assumption' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 60, 5 ), "Save rate %", [Value] )
+
+	annotation PBI_Id = 0ec1c638f67c55d79454eadb9890d6ad
+

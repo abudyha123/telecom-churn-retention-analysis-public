@@ -1,0 +1,5 @@
+expression ProjectFolder = "C:\Projects\telecom-churn-retention-analysis" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 64fc91b9-acaf-5a29-8791-0da0b28e953e
+
+	annotation PBI_ResultType = Text
+

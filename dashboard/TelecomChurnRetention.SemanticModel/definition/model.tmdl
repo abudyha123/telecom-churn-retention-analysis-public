@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["ProjectFolder","development_customers","backtest_scores","holdout_evaluation"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table development_customers
+ref table backtest_scores
+ref table holdout_evaluation
+ref table Metrics
+ref table 'Contact Plan'
+ref table 'Customer Profile'
+ref table 'Save Rate Assumption'
+ref table 'Offer Cost Assumption'
+ref table 'Save Value Assumption'
+ref table 'Contact Cost Assumption'
+ref table 'Grid Save Rate'
+ref table 'Grid Offer Cost'
+
+ref cultureInfo en-US
+

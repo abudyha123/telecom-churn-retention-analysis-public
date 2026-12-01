@@ -1,0 +1,368 @@
+table Metrics
+	lineageTag: 1edf5c87-7462-5956-b9cf-7c2fe1a84064
+
+	measure Customers = COUNTROWS ( development_customers )
+		formatString: #,0
+		displayFolder: 1 Development customers
+		lineageTag: 6d3bcbda-e62a-53c6-8697-6d686fe8c1e0
+
+	measure 'Churned Customers' = SUM ( development_customers[churned] )
+		formatString: #,0
+		displayFolder: 1 Development customers
+		lineageTag: fa1aeca2-3302-5e1e-98b0-bdaf83a9ac7f
+
+	measure 'Churn Rate' = DIVIDE ( [Churned Customers], [Customers] )
+		formatString: 0.0%
+		displayFolder: 1 Development customers
+		lineageTag: 12b374e8-66ea-59ce-b862-55dfb56ff165
+
+	measure 'Average Churn Rate' = CALCULATE ( [Churn Rate], REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ) )
+		formatString: 0.0%
+		displayFolder: 1 Development customers
+		lineageTag: c422dfde-c74a-52a4-8a8b-0d3fb54cce8a
+
+	measure 'High-Risk Customers' = CALCULATE ( [Customers], backtest_scores[risk_tier] = "High risk" )
+		formatString: #,0
+		displayFolder: 2 Risk tiers (backtest)
+		lineageTag: c0818529-9039-5b5c-ba2e-a9bc49cd9a54
+
+	measure 'High-Risk Share of Customers' = DIVIDE ( [High-Risk Customers], [Customers] )
+		formatString: 0.0%
+		displayFolder: 2 Risk tiers (backtest)
+		lineageTag: ae0544d8-4ce3-56d0-93ab-1a39d58360a6
+
+	measure 'High-Risk Churn Rate' = CALCULATE ( [Churn Rate], backtest_scores[risk_tier] = "High risk" )
+		formatString: 0.0%
+		displayFolder: 2 Risk tiers (backtest)
+		lineageTag: da248d69-b1d0-5922-bc57-ff697d87d7b6
+
+	measure 'Low-Risk Churn Rate' = CALCULATE ( [Churn Rate], backtest_scores[risk_tier] = "Low risk" )
+		formatString: 0.0%
+		displayFolder: 2 Risk tiers (backtest)
+		lineageTag: 395ec5b6-5410-5300-9400-23e375b69ebc
+
+	measure 'Share of Churners in High-Risk Tier' = DIVIDE ( CALCULATE ( [Churned Customers], backtest_scores[risk_tier] = "High risk" ), [Churned Customers] )
+		formatString: 0.0%
+		displayFolder: 2 Risk tiers (backtest)
+		lineageTag: 303ec9c6-c0da-565c-aee0-6283570be126
+
+	measure 'Lift vs Average' = DIVIDE ( [Churn Rate], [Average Churn Rate] )
+		formatString: 0.0"x"
+		displayFolder: 2 Risk tiers (backtest)
+		lineageTag: c70d32bb-790b-5e80-a8f9-e05639242d1b
+
+	measure 'Band Start' = MIN ( backtest_scores[score_band_start] )
+		formatString: 0.0
+		displayFolder: 2 Risk tiers (backtest)
+		lineageTag: 3f090ebb-6916-5cde-bd78-ac8504bc7a63
+
+	measure 'All Customers' = CALCULATE ( [Customers], REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ) )
+		formatString: #,0
+		displayFolder: 3 Contact plans (backtest)
+		lineageTag: 2e1cc5f5-4db3-5a25-b6ec-5b9f349b9ea4
+
+	measure 'Capacity Contacts' = ROUND ( [Assumed Capacity Share] * [All Customers], 0 )
+		formatString: #,0
+		displayFolder: 3 Contact plans (backtest)
+		lineageTag: 6aad501c-5658-5b3e-8e86-ae9211769a38
+
+	measure 'High-Risk List Contacts' = CALCULATE ( COUNTROWS ( backtest_scores ), REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ), backtest_scores[risk_tier] = "High risk" )
+		formatString: #,0
+		displayFolder: 3 Contact plans (backtest)
+		lineageTag: 9f8d95e1-9e7c-5a25-afc3-a91b7002242e
+
+	measure 'All Churners' = CALCULATE ( SUM ( development_customers[churned] ), REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ) )
+		formatString: #,0
+		displayFolder: 3 Contact plans (backtest)
+		lineageTag: e25716f9-1a76-51eb-9af9-9d8aea1ab7b7
+
+	measure 'Capacity Churners Reached' =
+			VAR capacity = [Capacity Contacts]
+			RETURN
+			    CALCULATE ( SUM ( development_customers[churned] ), REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ), backtest_scores[contact_rank] <= capacity )
+		formatString: #,0
+		displayFolder: 3 Contact plans (backtest)
+		lineageTag: a75fb10e-950e-5a42-9d96-df65c53967bb
+
+	measure 'High-Risk List Churners Reached' = CALCULATE ( SUM ( development_customers[churned] ), REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ), backtest_scores[risk_tier] = "High risk" )
+		formatString: #,0
+		displayFolder: 3 Contact plans (backtest)
+		lineageTag: b6c7f07d-b114-5cef-ab0a-21db0c9cd9ea
+
+	measure 'Capacity Hit Rate' = DIVIDE ( [Capacity Churners Reached], [Capacity Contacts] )
+		formatString: 0.0%
+		displayFolder: 3 Contact plans (backtest)
+		lineageTag: 0213166d-b68b-5618-b18d-9c601910bc5b
+
+	measure 'High-Risk List Hit Rate' = DIVIDE ( [High-Risk List Churners Reached], [High-Risk List Contacts] )
+		formatString: 0.0%
+		displayFolder: 3 Contact plans (backtest)
+		lineageTag: b729d833-5c44-5a45-916c-c6808aedf888
+
+	measure 'Capacity Share of Churners' = DIVIDE ( [Capacity Churners Reached], [All Churners] )
+		formatString: 0.0%
+		displayFolder: 3 Contact plans (backtest)
+		lineageTag: 22ef4965-74da-5efa-b89d-da8bf2f135e6
+
+	measure 'High-Risk List Share of Churners' = DIVIDE ( [High-Risk List Churners Reached], [All Churners] )
+		formatString: 0.0%
+		displayFolder: 3 Contact plans (backtest)
+		lineageTag: 7035403b-ff2e-56e6-a603-60c45eff51b5
+
+	measure 'High-Risk Beyond Capacity' =
+			VAR capacity = [Capacity Contacts]
+			RETURN
+			    CALCULATE ( COUNTROWS ( backtest_scores ), REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ), backtest_scores[risk_tier] = "High risk", backtest_scores[contact_rank] > capacity )
+		formatString: #,0
+		displayFolder: 3 Contact plans (backtest)
+		lineageTag: f164a99a-d50a-56cb-835d-420da89dbfb3
+
+	measure 'Churners Beyond Capacity' =
+			VAR capacity = [Capacity Contacts]
+			RETURN
+			    CALCULATE ( SUM ( development_customers[churned] ), REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ), backtest_scores[risk_tier] = "High risk", backtest_scores[contact_rank] > capacity )
+		formatString: #,0
+		displayFolder: 3 Contact plans (backtest)
+		lineageTag: d5fc510f-9aa9-5317-8597-e7d819d41810
+
+	measure 'Backtest High-Risk Churn Rate' = CALCULATE ( [Churn Rate], REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ), backtest_scores[risk_tier] = "High risk" )
+		formatString: 0.0%
+		displayFolder: 3 Contact plans (backtest)
+		lineageTag: 7178b86f-3381-5144-b254-45529413edc2
+
+	measure 'Backtest Low-Risk Churn Rate' = CALCULATE ( [Churn Rate], REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ), backtest_scores[risk_tier] = "Low risk" )
+		formatString: 0.0%
+		displayFolder: 3 Contact plans (backtest)
+		lineageTag: de510c27-5d70-562a-a8cb-60dee9d015e2
+
+	measure 'Assumed Capacity Share' = 0.075
+		formatString: 0.0%
+		displayFolder: 4 Illustrative assumptions
+		lineageTag: 991e6833-1a76-5868-bd15-ee21c0296fa4
+
+	measure 'Assumed Save Rate' = SELECTEDVALUE ( 'Save Rate Assumption'[Save rate %], 25 ) / 100
+		formatString: 0%
+		displayFolder: 4 Illustrative assumptions
+		lineageTag: bdb28a05-e246-5e06-b4da-ef6f1e6524af
+
+	measure 'Assumed Offer Cost' = SELECTEDVALUE ( 'Offer Cost Assumption'[Offer cost], 15 )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Illustrative assumptions
+		lineageTag: bb49ede9-092a-56b1-bfa4-49b0f025b82b
+
+	measure 'Assumed Value of a Save' = SELECTEDVALUE ( 'Save Value Assumption'[Value of a save], 200 )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Illustrative assumptions
+		lineageTag: b916c1c8-b6bb-500d-82e8-cb7cded7f82f
+
+	measure 'Assumed Contact Cost' = SELECTEDVALUE ( 'Contact Cost Assumption'[Contact cost], 5 )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Illustrative assumptions
+		lineageTag: 5962543b-dfda-55a6-b7af-a685175a14a9
+
+	measure 'Assumed Cost per Contact' = [Assumed Contact Cost] + [Assumed Offer Cost]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Illustrative assumptions
+		lineageTag: e5d26b52-afb2-5855-ad5f-fd3a30e84396
+
+	measure 'Capacity Plan Net Value' =
+			[Capacity Churners Reached] * [Assumed Save Rate] * [Assumed Value of a Save]
+			    - [Capacity Contacts] * [Assumed Cost per Contact]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5 Expected value (illustrative)
+		lineageTag: ec6bb0b6-a45a-5318-9299-95e4afc30310
+
+	measure 'High-Risk List Net Value' =
+			[High-Risk List Churners Reached] * [Assumed Save Rate] * [Assumed Value of a Save]
+			    - [High-Risk List Contacts] * [Assumed Cost per Contact]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5 Expected value (illustrative)
+		lineageTag: ceb403e2-accf-5857-8bdf-ca3dd19f7f6b
+
+	measure 'Net Value of Contacts Beyond Capacity' = [High-Risk List Net Value] - [Capacity Plan Net Value]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5 Expected value (illustrative)
+		lineageTag: 87609d61-3a57-5976-8a24-583ebc5cf305
+
+	measure 'Capacity Plan Break-even Save Rate' = DIVIDE ( [Capacity Contacts] * [Assumed Cost per Contact], [Capacity Churners Reached] * [Assumed Value of a Save] )
+		formatString: 0.0%
+		displayFolder: 5 Expected value (illustrative)
+		lineageTag: 7acf2edb-a11e-5e2a-89d5-230ac4de31bb
+
+	measure 'High-Risk List Break-even Save Rate' = DIVIDE ( [High-Risk List Contacts] * [Assumed Cost per Contact], [High-Risk List Churners Reached] * [Assumed Value of a Save] )
+		formatString: 0.0%
+		displayFolder: 5 Expected value (illustrative)
+		lineageTag: 60a1cf3f-67f5-56f7-bb88-dc4297cd1b26
+
+	measure 'Net Value per High-Risk Contact' = [Backtest High-Risk Churn Rate] * [Assumed Save Rate] * [Assumed Value of a Save] - [Assumed Cost per Contact]
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 5 Expected value (illustrative)
+		lineageTag: d7909ad0-f38f-52f8-862f-6e557f8c8e7f
+
+	measure 'Net Value per Low-Risk Contact' = [Backtest Low-Risk Churn Rate] * [Assumed Save Rate] * [Assumed Value of a Save] - [Assumed Cost per Contact]
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 5 Expected value (illustrative)
+		lineageTag: a28e4b02-8bb6-5557-8b88-425b13ecc21c
+
+	measure 'Cumulative Churners Reached' =
+			VAR last_rank = MAX ( backtest_scores[contact_rank] )
+			RETURN
+			    CALCULATE ( SUM ( development_customers[churned] ), REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ), backtest_scores[contact_rank] <= last_rank )
+		formatString: #,0
+		displayFolder: 6 Gains and value curves
+		lineageTag: ad1b6988-ee78-51a1-bdb5-66c49920d4d4
+
+	measure 'Cumulative Share of Churners' = DIVIDE ( [Cumulative Churners Reached], [All Churners] )
+		formatString: 0%
+		displayFolder: 6 Gains and value curves
+		lineageTag: 0b40058f-9360-5eee-9d2a-26071d9ad2f8
+
+	measure 'Random Contact Baseline' = DIVIDE ( MAX ( backtest_scores[contact_rank] ), [All Customers] )
+		formatString: 0%
+		displayFolder: 6 Gains and value curves
+		lineageTag: bd70952d-e885-54ba-924e-464043876030
+
+	measure 'Net Value at List Size' =
+			VAR contacts = MAX ( backtest_scores[contact_rank] )
+			RETURN
+			    [Cumulative Churners Reached] * [Assumed Save Rate] * [Assumed Value of a Save]
+			        - contacts * [Assumed Cost per Contact]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 6 Gains and value curves
+		lineageTag: 3a4490bf-6615-5dc2-b247-0554dc4c4ea5
+
+	measure 'Plan Contacts' =
+			SWITCH ( SELECTEDVALUE ( 'Contact Plan'[Plan Key] ),
+			    "capacity", [Capacity Contacts],
+			    "high_risk", [High-Risk List Contacts] )
+		formatString: #,0
+		displayFolder: 7 Plan comparison
+		lineageTag: 2eabc410-f752-5e96-a562-dcb20b84e495
+
+	measure 'Plan Churners Reached' =
+			SWITCH ( SELECTEDVALUE ( 'Contact Plan'[Plan Key] ),
+			    "capacity", [Capacity Churners Reached],
+			    "high_risk", [High-Risk List Churners Reached] )
+		formatString: #,0
+		displayFolder: 7 Plan comparison
+		lineageTag: a01dcb47-dd71-505c-b131-15ff7a6d69e6
+
+	measure 'Plan Hit Rate' = DIVIDE ( [Plan Churners Reached], [Plan Contacts] )
+		formatString: 0.0%
+		displayFolder: 7 Plan comparison
+		lineageTag: 72ada275-3069-53f7-9f67-26acb8a4e8e8
+
+	measure 'Plan Share of Churners' = DIVIDE ( [Plan Churners Reached], [All Churners] )
+		formatString: 0.0%
+		displayFolder: 7 Plan comparison
+		lineageTag: 718746a6-bffb-5522-9ddd-c17ba1af7f8d
+
+	measure 'Plan Net Value' = [Plan Churners Reached] * [Assumed Save Rate] * [Assumed Value of a Save] - [Plan Contacts] * [Assumed Cost per Contact]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 7 Plan comparison
+		lineageTag: 297796d6-e2c4-500d-a4e7-f346637845ed
+
+	measure 'Customers with Profile' =
+			SWITCH ( SELECTEDVALUE ( 'Customer Profile'[Profile Key] ),
+			    "calls", CALCULATE ( [Customers], development_customers[customer_service_calls] >= 4 ),
+			    "intl", CALCULATE ( [Customers], development_customers[international_plan] = "Yes" ),
+			    "charges", CALCULATE ( [Customers], development_customers[total_charge] >= 70 ),
+			    "voicemail", CALCULATE ( [Customers], development_customers[voice_mail_plan] = "Yes" ) )
+		formatString: #,0
+		displayFolder: 8 Customer profile
+		lineageTag: c6eaefc6-f5ea-535d-b645-1f5a03a802b0
+
+	measure 'High-Risk Share with Profile' = DIVIDE ( CALCULATE ( [Customers with Profile], backtest_scores[risk_tier] = "High risk" ), [High-Risk Customers] )
+		formatString: 0%
+		displayFolder: 8 Customer profile
+		lineageTag: 0c0fef02-609b-5981-9e7a-a4a7f920d4f9
+
+	measure 'Share with Profile (called within capacity)' =
+			VAR capacity = [Capacity Contacts]
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Customers with Profile], REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ), backtest_scores[contact_rank] <= capacity ),
+			        CALCULATE ( [Customers], REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ), backtest_scores[contact_rank] <= capacity )
+			    )
+		formatString: 0%
+		displayFolder: 8 Customer profile
+		lineageTag: 57cec4e8-69e3-5ded-8e90-792d7793d898
+
+	measure 'Share with Profile (high risk beyond capacity)' =
+			VAR capacity = [Capacity Contacts]
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Customers with Profile], REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ), backtest_scores[risk_tier] = "High risk", backtest_scores[contact_rank] > capacity ),
+			        CALCULATE ( [Customers], REMOVEFILTERS ( development_customers ), REMOVEFILTERS ( backtest_scores ), backtest_scores[risk_tier] = "High risk", backtest_scores[contact_rank] > capacity )
+			    )
+		formatString: 0%
+		displayFolder: 8 Customer profile
+		lineageTag: c2663887-2dda-5a15-ae45-f383dcb7d053
+
+	measure 'Grid Net Value (capacity plan)' =
+			VAR save_rate = SELECTEDVALUE ( 'Grid Save Rate'[Save rate %] ) / 100
+			VAR offer_cost = SELECTEDVALUE ( 'Grid Offer Cost'[Offer cost] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( save_rate ) && NOT ISBLANK ( offer_cost ),
+			        [Capacity Churners Reached] * save_rate * [Assumed Value of a Save]
+			            - [Capacity Contacts] * ( [Assumed Contact Cost] + offer_cost )
+			    )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 9 Sensitivity grid
+		lineageTag: 82b397c2-48d3-5609-beae-ea475b2f1221
+
+	measure 'Holdout Customers' = COUNTROWS ( holdout_evaluation )
+		formatString: #,0
+		displayFolder: 10 Holdout final evaluation (locked model)
+		lineageTag: c1874777-4bc3-5f81-873e-f09f402ed4a1
+
+	measure 'Holdout Churners' = SUM ( holdout_evaluation[actual_churn] )
+		formatString: #,0
+		displayFolder: 10 Holdout final evaluation (locked model)
+		lineageTag: 1c5f4726-5e66-5de9-b18b-5d42bff51a79
+
+	measure 'Holdout Flagged' = CALCULATE ( [Holdout Customers], holdout_evaluation[predicted_churn] = 1 )
+		formatString: #,0
+		displayFolder: 10 Holdout final evaluation (locked model)
+		lineageTag: 89fb2e6c-80a6-51fd-a9dd-4b7e4a84b4a4
+
+	measure 'Holdout Flagged Share' = DIVIDE ( [Holdout Flagged], [Holdout Customers] )
+		formatString: 0.0%
+		displayFolder: 10 Holdout final evaluation (locked model)
+		lineageTag: a58d9443-dcdb-5519-bdb9-dfc80597edb0
+
+	measure 'Holdout Churn Rate Among Flagged' = DIVIDE ( CALCULATE ( [Holdout Churners], holdout_evaluation[predicted_churn] = 1 ), [Holdout Flagged] )
+		formatString: 0.0%
+		displayFolder: 10 Holdout final evaluation (locked model)
+		lineageTag: b3cef611-18a3-5d46-ae32-08989e3813b6
+
+	measure 'Holdout Churn Rate Among Not Flagged' =
+			DIVIDE (
+			    CALCULATE ( [Holdout Churners], holdout_evaluation[predicted_churn] = 0 ),
+			    CALCULATE ( [Holdout Customers], holdout_evaluation[predicted_churn] = 0 )
+			)
+		formatString: 0.0%
+		displayFolder: 10 Holdout final evaluation (locked model)
+		lineageTag: d1ac61cd-b9e8-5c83-88e6-f13c60b42ccf
+
+	measure 'Holdout Share of Churners Flagged' = DIVIDE ( CALCULATE ( [Holdout Churners], holdout_evaluation[predicted_churn] = 1 ), [Holdout Churners] )
+		formatString: 0.0%
+		displayFolder: 10 Holdout final evaluation (locked model)
+		lineageTag: d3c5530f-5d56-5713-941e-ca741290230e
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: 0b434dff-5725-5def-9c27-4fe7f5504d36
+		summarizeBy: none
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = User
+
+	partition Metrics = calculated
+		mode: import
+		source = ROW ( "Placeholder", 0 )
+
+	annotation PBI_Id = 458fd2b521dd55b7a266397d891edb19
+

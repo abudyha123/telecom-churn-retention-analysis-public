@@ -1,0 +1,3 @@
+backtest_scores[risk_tier]	[Customers]	[Churned]	[Churn rate]
+High risk	336	331	0.9851190476190477
+Low risk	2330	57	0.024463519313304722

@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 568,
+            "y": 25
+          },
+          "nodeIndex": "Metrics",
+          "nodeLineageTag": "1edf5c87-7462-5956-b9cf-7c2fe1a84064",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334,
+            "y": -25
+          },
+          "nodeIndex": "backtest_scores",
+          "nodeLineageTag": "b7990a16-5ea0-5b14-afa1-218d1414ad32",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 75
+          },
+          "nodeIndex": "Contact Cost Assumption",
+          "nodeLineageTag": "93e1635c-dce2-5a66-8419-83a008e8014c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 99
+          },
+          "nodeIndex": "Contact Plan",
+          "nodeLineageTag": "9154514e-e76a-518e-81d9-459f419aae91",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 99
+          },
+          "nodeIndex": "Customer Profile",
+          "nodeLineageTag": "01741d3e-7cf6-5b00-93f0-a247a2cca8d7",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -25
+          },
+          "nodeIndex": "development_customers",
+          "nodeLineageTag": "9f49d7c6-4364-5163-a52e-bdad4a2b567f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 75
+          },
+          "nodeIndex": "Grid Offer Cost",
+          "nodeLineageTag": "d0c54438-6f97-5492-b7db-0c6ab57c248d",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 75
+          },
+          "nodeIndex": "Grid Save Rate",
+          "nodeLineageTag": "e47d84e5-99e8-5da7-bdd3-d265d9d4e8e5",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 75
+          },
+          "nodeIndex": "holdout_evaluation",
+          "nodeLineageTag": "eb8c51f7-dca8-50e5-aedf-447d7e354272",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 75
+          },
+          "nodeIndex": "Offer Cost Assumption",
+          "nodeLineageTag": "21d075d4-3ac9-57df-b566-465db0ef2a89",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3408,
+            "y": 75
+          },
+          "nodeIndex": "Save Rate Assumption",
+          "nodeLineageTag": "61267beb-e285-5a84-b631-cc8bd2771908",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3692,
+            "y": 75
+          },
+          "nodeIndex": "Save Value Assumption",
+          "nodeLineageTag": "0271f2c9-308e-56f8-b9a1-350f80bd72e1",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

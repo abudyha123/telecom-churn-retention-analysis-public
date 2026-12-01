@@ -1,0 +1,97 @@
+/// Out-of-fold risk scores, tiers and contact ranks for the development customers (notebooks/03).
+table backtest_scores
+	lineageTag: b7990a16-5ea0-5b14-afa1-218d1414ad32
+
+	column customer_id
+		dataType: string
+		lineageTag: 40fcb8c1-4c77-55fd-a2a8-0998bd16acee
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cv_fold
+		dataType: int64
+		formatString: 0
+		lineageTag: 261b71b5-45ff-5176-b984-f6c722e64556
+		summarizeBy: none
+		sourceColumn: cv_fold
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_score
+		dataType: double
+		formatString: 0.000
+		lineageTag: 12437cf3-5ac4-54d3-bc13-03800047bfe5
+		summarizeBy: none
+		sourceColumn: risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_tier
+		dataType: string
+		lineageTag: e440b592-028e-549b-9f7d-4f1b9253d0d8
+		summarizeBy: none
+		sourceColumn: risk_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_rank
+		dataType: int64
+		formatString: #,0
+		lineageTag: 90c839c7-f657-5f19-9919-28134ca67ba7
+		summarizeBy: none
+		sourceColumn: contact_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_percentile
+		dataType: int64
+		formatString: 0
+		lineageTag: 010bd3e2-bd06-538d-a1da-7f4c1581dfe8
+		summarizeBy: none
+		sourceColumn: contact_percentile
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_band_start = INT ( backtest_scores[risk_score] * 10 ) / 10
+		isHidden
+		formatString: 0.0
+		lineageTag: 8e2b235e-f8af-541c-8f01-3ab0a6df334e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_band = FORMAT ( backtest_scores[score_band_start], "0.0" ) & "–" & FORMAT ( backtest_scores[score_band_start] + 0.1, "0.0" )
+		lineageTag: 25713456-ba5e-58db-93f1-5f3c98526b45
+		summarizeBy: none
+		sortByColumn: score_band_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_decile = INT ( ( backtest_scores[contact_percentile] - 1 ) / 10 ) + 1
+		formatString: 0
+		lineageTag: 6d245193-aa7c-51c6-9e8e-5da918356b04
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_of_customers_contacted = DIVIDE ( backtest_scores[contact_rank], COUNTROWS ( ALL ( backtest_scores ) ) )
+		formatString: 0%
+		lineageTag: 4db3a33a-53f1-5813-bcf8-8888049bae71
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition backtest_scores = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "\data\processed\backtest_scores.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_id", type text}, {"cv_fold", Int64.Type}, {"risk_score", type number}, {"risk_tier", type text}, {"contact_rank", Int64.Type}, {"contact_percentile", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

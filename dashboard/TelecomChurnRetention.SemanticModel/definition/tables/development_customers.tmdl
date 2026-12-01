@@ -1,0 +1,276 @@
+/// Development customers only (80% file): every analysis and the business-case backtest. The holdout is used only in holdout_evaluation.
+table development_customers
+	lineageTag: 9f49d7c6-4364-5163-a52e-bdad4a2b567f
+
+	column customer_id
+		dataType: string
+		lineageTag: 7e4c3e46-ca56-55ac-915b-04a2a11d34aa
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column dataset
+		dataType: string
+		lineageTag: 7c8a8984-0a90-51b9-8a8e-60d588b393fd
+		summarizeBy: none
+		sourceColumn: dataset
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: f87461ed-99f8-5575-8691-509fc2cdcd03
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_name
+		dataType: string
+		lineageTag: 7e6c0eaa-c08c-562f-b877-4c4e9879ee46
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_length
+		dataType: int64
+		formatString: 0
+		lineageTag: 538a18da-4d3b-5d6b-9507-36c2dd46d03d
+		summarizeBy: none
+		sourceColumn: account_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column international_plan
+		dataType: string
+		lineageTag: 22958337-1539-5ee9-9071-76ceb1724ecc
+		summarizeBy: none
+		sourceColumn: international_plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column voice_mail_plan
+		dataType: string
+		lineageTag: b4e826bd-486c-505f-bae2-a6e43d9a98f2
+		summarizeBy: none
+		sourceColumn: voice_mail_plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column voice_mail_messages
+		dataType: int64
+		formatString: 0
+		lineageTag: c4f4dcb1-ddbf-5efe-ae5e-a0cc5509e549
+		summarizeBy: none
+		sourceColumn: voice_mail_messages
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_minutes
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2afc7244-4ca9-5bda-847f-db07e4235963
+		summarizeBy: none
+		sourceColumn: day_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_calls
+		dataType: int64
+		formatString: 0
+		lineageTag: f4ed87fa-2d7f-5e51-a06e-c253ac3e8008
+		summarizeBy: none
+		sourceColumn: day_calls
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_charge
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 70e38854-55b4-5bb1-a4c9-42588a2e263b
+		summarizeBy: sum
+		sourceColumn: day_charge
+
+		annotation SummarizationSetBy = Automatic
+
+	column eve_minutes
+		dataType: double
+		formatString: 0.0
+		lineageTag: d180709e-177a-5a7c-bd01-52edcda78b0b
+		summarizeBy: none
+		sourceColumn: eve_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column eve_calls
+		dataType: int64
+		formatString: 0
+		lineageTag: d3b05ceb-3d51-5edf-bfe9-f170f905bd7a
+		summarizeBy: none
+		sourceColumn: eve_calls
+
+		annotation SummarizationSetBy = Automatic
+
+	column eve_charge
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 31cdb4ff-91c7-520a-822c-1ae25f01276d
+		summarizeBy: sum
+		sourceColumn: eve_charge
+
+		annotation SummarizationSetBy = Automatic
+
+	column night_minutes
+		dataType: double
+		formatString: 0.0
+		lineageTag: c16ae820-6f79-51db-8e34-f46bf92ac615
+		summarizeBy: none
+		sourceColumn: night_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column night_calls
+		dataType: int64
+		formatString: 0
+		lineageTag: 054a0414-bc99-5d6b-9cfc-bf2883cef77f
+		summarizeBy: none
+		sourceColumn: night_calls
+
+		annotation SummarizationSetBy = Automatic
+
+	column night_charge
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 755b333a-2d32-52db-9f9d-c888736e96ba
+		summarizeBy: sum
+		sourceColumn: night_charge
+
+		annotation SummarizationSetBy = Automatic
+
+	column intl_minutes
+		dataType: double
+		formatString: 0.0
+		lineageTag: 943e70b8-9bc2-5f73-944c-1bf9085efa89
+		summarizeBy: none
+		sourceColumn: intl_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column intl_calls
+		dataType: int64
+		formatString: 0
+		lineageTag: cd21df51-ff3d-50d5-b89f-94a3e8110e90
+		summarizeBy: none
+		sourceColumn: intl_calls
+
+		annotation SummarizationSetBy = Automatic
+
+	column intl_charge
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c5c7270c-4194-5885-b776-88d407e04bc3
+		summarizeBy: sum
+		sourceColumn: intl_charge
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_minutes
+		dataType: double
+		formatString: 0.0
+		lineageTag: 731fac4e-5d58-5272-ab80-4900fd3245f9
+		summarizeBy: none
+		sourceColumn: total_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_calls
+		dataType: int64
+		formatString: 0
+		lineageTag: c3b436c5-ef27-558c-8410-3f8989098a7c
+		summarizeBy: none
+		sourceColumn: total_calls
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_charge
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: efdf7e4e-54da-5181-91e7-78d5a41b6542
+		summarizeBy: sum
+		sourceColumn: total_charge
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_service_calls
+		dataType: int64
+		formatString: 0
+		lineageTag: 5eed02b3-929d-57b6-8aaf-3ea93adb1172
+		summarizeBy: none
+		sourceColumn: customer_service_calls
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_calls_group
+		dataType: string
+		lineageTag: 7f7c9955-bc80-5a90-8549-64d6db61f96c
+		summarizeBy: none
+		sourceColumn: service_calls_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_calls_risk
+		dataType: string
+		lineageTag: bb70b39b-6bad-5f7e-83aa-51d8c03fbdd6
+		summarizeBy: none
+		sourceColumn: service_calls_risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_charge_band
+		dataType: string
+		lineageTag: 0dafcf83-9cd1-5e96-8fff-a55509704e54
+		summarizeBy: none
+		sourceColumn: total_charge_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_minutes_band
+		dataType: string
+		lineageTag: 8ddb4547-d06e-59a6-aaa4-929edb266a66
+		summarizeBy: none
+		sourceColumn: day_minutes_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column churned
+		dataType: int64
+		formatString: 0
+		lineageTag: ac804be5-315a-5d4c-9a92-ae90f59b16f7
+		summarizeBy: sum
+		sourceColumn: churned
+
+		annotation SummarizationSetBy = Automatic
+
+	column churn_status
+		dataType: string
+		lineageTag: 3edeede1-55e8-5fb8-a22a-233d1ec5f243
+		summarizeBy: none
+		sourceColumn: churn_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition development_customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "\data\processed\customers.csv"), [Delimiter = ",", Columns = 30, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_id", type text}, {"dataset", type text}, {"state", type text}, {"state_name", type text}, {"account_length", Int64.Type}, {"international_plan", type text}, {"voice_mail_plan", type text}, {"voice_mail_messages", Int64.Type}, {"day_minutes", type number}, {"day_calls", Int64.Type}, {"day_charge", type number}, {"eve_minutes", type number}, {"eve_calls", Int64.Type}, {"eve_charge", type number}, {"night_minutes", type number}, {"night_calls", Int64.Type}, {"night_charge", type number}, {"intl_minutes", type number}, {"intl_calls", Int64.Type}, {"intl_charge", type number}, {"total_minutes", type number}, {"total_calls", Int64.Type}, {"total_charge", type number}, {"customer_service_calls", Int64.Type}, {"service_calls_group", type text}, {"service_calls_risk", type text}, {"total_charge_band", type text}, {"day_minutes_band", type text}, {"churned", Int64.Type}, {"churn_status", type text}}, "en-US"),
+				    Filtered = Table.SelectRows(Typed, each [dataset] = "Development")
+				in
+				    Filtered
+
+	annotation PBI_ResultType = Table
+

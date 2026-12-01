@@ -1,0 +1,18 @@
+table 'Grid Offer Cost'
+	lineageTag: d0c54438-6f97-5492-b7db-0c6ab57c248d
+
+	column 'Offer cost'
+		dataType: int64
+		formatString: \$#,0
+		lineageTag: 42709d4f-72ad-5eac-8585-0008c3781ab6
+		summarizeBy: none
+		sourceColumn: [Offer cost]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Grid Offer Cost' = calculated
+		mode: import
+		source = DATATABLE ( "Offer cost", INTEGER, { { 0 }, { 5 }, { 10 }, { 15 }, { 20 }, { 30 }, { 40 } } )
+
+	annotation PBI_Id = 1b8dfcd10823589097c8ee4782cedc00
+

@@ -1,0 +1,6 @@
+relationship f55e7f66-7386-5baf-9d44-3bc05f19f82f
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: backtest_scores.customer_id
+	toColumn: development_customers.customer_id
+
