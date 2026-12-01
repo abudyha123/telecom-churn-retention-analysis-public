@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telecom churn: risk scoring and retention targeting</title>
+<meta name="description" content="A churn analysis of 3,333 telecom customers: a locked Random Forest risk score, a capacity-limited contact plan priced under illustrative assumptions, DuckDB SQL checks and a five-page Power BI dashboard.">
+<meta name="author" content="Abudy">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Telecom churn: who to call first, and what it could be worth">
+<meta property="og:description" content="The 12.6% of customers with the highest risk scores held 85.3% of churners (backtest). Python, a locked Random Forest, DuckDB SQL and Power BI.">
+<meta property="og:url" content="https://abudyha123.github.io/telecom-churn-retention-analysis-public/">
+<meta property="og:image" content="https://abudyha123.github.io/telecom-churn-retention-analysis-public/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");</script>
+<style>
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --paper: #ffffff;
+  --mist: #f4f5f4;
+  --ink: #18202b;
+  --ink-2: #4f5866;
+  --hair: #dfe2e0;
+  --hair-strong: #c9cecb;
+  --orange: #eb6834;
+  --orange-tint: #fbe2d7;
+  --blue: #2a78d6;
+  --link: #1f63b8;
+  --grey: #c3c2b7;
+  --grey-mark: #8a897f;
+  --focus: #2a78d6;
+  --wrap: 1120px;
+  --gutter: clamp(20px, 4vw, 32px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+p { margin: 0 0 1em; }
+h1, h2, h3 { font-weight: 600; color: var(--ink); margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 1.25rem + 1.6vw, 2.4rem); line-height: 1.12; letter-spacing: -0.018em; margin-bottom: 16px; }
+h3 { font-size: 1.125rem; line-height: 1.35; margin-bottom: 8px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--mist); padding: 0.1em 0.35em; border-radius: 4px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.nowrap { white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 16px; top: -64px; z-index: 10; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 8px; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* Header */
+.site-head { border-bottom: 1px solid var(--hair); }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; color: var(--ink); text-decoration: none; }
+.brand svg { width: 22px; height: 22px; }
+.nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
+.nav a { color: var(--ink-2); text-decoration: none; }
+.nav a:hover { color: var(--ink); }
+.nav .nav-gh { color: var(--ink); font-weight: 500; padding: 6px 12px; border: 1px solid var(--hair-strong); border-radius: 8px; }
+@media (max-width: 920px) { .nav a:not(.nav-gh) { display: none; } }
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 8px; font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid transparent; line-height: 1.3; cursor: pointer; font-family: inherit; }
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: #2b3543; }
+.btn-secondary { background: var(--paper); color: var(--ink); border-color: var(--hair-strong); }
+.btn-secondary:hover { border-color: var(--ink-2); }
+.btn svg { width: 16px; height: 16px; flex: none; }
+
+/* Hero */
+.hero { padding: clamp(44px, 6vw, 80px) 0 clamp(56px, 7vw, 88px); }
+.hero h1 { font-size: clamp(2.3rem, 1.4rem + 3vw, 3.55rem); line-height: 1.06; letter-spacing: -0.026em; margin-bottom: clamp(24px, 3vw, 36px); }
+.br-wide { display: none; }
+@media (min-width: 900px) { .br-wide { display: inline; } }
+.hero-sub { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px clamp(32px, 5vw, 72px); align-items: end; margin-bottom: clamp(36px, 4.5vw, 56px); }
+.lead { font-size: clamp(1.06rem, 1rem + 0.3vw, 1.2rem); line-height: 1.55; color: var(--ink-2); max-width: 58ch; margin: 0; }
+.hero-cta { justify-self: end; }
+.byline { margin: 14px 0 0; font-size: 14px; color: var(--ink-2); max-width: 27rem; }
+@media (max-width: 900px) { .hero-sub { grid-template-columns: 1fr; } .hero-cta { justify-self: start; } }
+
+/* Concentration figure */
+.conc { margin: 0; background: var(--mist); border-radius: 14px; padding: clamp(20px, 3vw, 32px); }
+.conc-title { font-size: 15px; font-weight: 600; margin: 0 0 22px; }
+.conc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; color: var(--ink-2); }
+.conc-row.top { margin-bottom: 10px; }
+.conc-row.bottom { margin-top: 10px; }
+.conc-row b { font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem); font-weight: 600; color: var(--ink); letter-spacing: -0.015em; margin-right: 6px; }
+.conc-row .count { font-size: 14px; text-align: right; }
+.conc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 40px; margin-top: 22px; }
+.conc-foot .legend { margin: 0; }
+.conc-foot figcaption { margin: 0; max-width: 36rem; }
+@media (max-width: 600px) { .conc-row { flex-wrap: wrap; gap: 0 12px; } .conc-row .count { text-align: left; } }
+.bar { display: flex; gap: 2px; height: 28px; }
+.seg { border-radius: 4px; min-width: 2px; }
+.seg.hi { background: var(--orange); }
+.seg.lo { background: var(--grey); }
+.band { width: 100%; height: clamp(52px, 6vw, 72px); margin: 3px 0; }
+.band polygon { fill: var(--orange-tint); }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 0; margin: 22px 0 0; font-size: 14px; color: var(--ink-2); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.swatch.hi { background: var(--orange); }
+.swatch.lo { background: var(--grey); }
+.conc figcaption { font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+@media (prefers-reduced-motion: no-preference) {
+  .conc .band { animation: reveal 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms both; }
+  .conc .bar.churners .seg.hi { transform-origin: left center; animation: grow 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 500ms both; }
+  .conc .conc-row.bottom { animation: fade 500ms ease 1150ms both; }
+}
+@keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes grow { from { transform: scaleX(0.148); } to { transform: scaleX(1); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Sections */
+.section { padding: clamp(56px, 8vw, 96px) 0; }
+.section.mist { background: var(--mist); }
+.section.rule { border-top: 1px solid var(--hair); }
+.sec-head { max-width: 46rem; margin-bottom: clamp(32px, 4vw, 48px); }
+.sec-head p { color: var(--ink-2); font-size: 1.06rem; margin: 0; }
+.note { color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+
+/* Business problem */
+.questions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
+.question { border-top: 2px solid var(--ink); padding-top: 18px; }
+.question h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.question p { color: var(--ink-2); font-size: 16px; margin: 0; }
+.data-note { margin: 40px 0 0; max-width: 46rem; }
+@media (max-width: 820px) { .questions { grid-template-columns: 1fr; } }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin: 0; }
+.kpi { padding: 28px 24px 30px; border-left: 1px solid var(--hair); display: flex; flex-direction: column; }
+.kpi:first-child { border-left: 0; padding-left: 0; }
+.kpi .value { font-size: clamp(2.1rem, 1.5rem + 1.7vw, 2.85rem); line-height: 1; font-weight: 600; letter-spacing: -0.022em; margin: 0 0 14px; }
+.kpi-text { font-size: 15px; color: var(--ink-2); line-height: 1.5; margin: 0 0 16px; }
+.kpi .basis { margin: auto 0 0; }
+.basis span { display: inline-block; font-size: 13px; font-weight: 500; color: var(--ink); background: var(--mist); border-radius: 999px; padding: 3px 10px; }
+@media (max-width: 960px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:nth-child(3) { border-left: 0; padding-left: 0; }
+  .kpi:nth-child(n + 3) { border-top: 1px solid var(--hair); }
+}
+@media (max-width: 560px) {
+  .kpis { grid-template-columns: 1fr; }
+  .kpi { border-left: 0; padding-left: 0; padding-right: 0; }
+  .kpi + .kpi { border-top: 1px solid var(--hair); }
+}
+
+/* Tables */
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+caption { text-align: left; font-weight: 600; font-size: 1.125rem; padding-bottom: 14px; }
+th, td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--hair); vertical-align: middle; }
+thead th { font-size: 13px; font-weight: 500; color: var(--ink-2); padding-top: 0; vertical-align: bottom; }
+tbody th { font-weight: 400; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:last-child, td:last-child { padding-right: 0; }
+tr.emph th, tr.emph td { font-weight: 600; }
+
+/* Churn rate bars */
+.drivers-block { margin-top: clamp(48px, 6vw, 72px); }
+.drivers td.rate-cell { width: 52%; min-width: 150px; padding-right: 0; }
+.table-note { margin: 12px 0 0; }
+.rate { display: flex; align-items: center; gap: 12px; }
+.rate-track { position: relative; flex: 1; height: 12px; }
+.rate-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 1%); background: var(--orange); border-radius: 0 4px 4px 0; }
+.rate-avg { position: absolute; top: -6px; bottom: -6px; left: 14.6%; border-left: 1.5px dashed var(--ink-2); }
+tr.ref .rate-fill { background: var(--grey); }
+.rate-value { width: 3.4em; text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+.points { list-style: none; padding: 0; margin: 0; }
+.points li { padding: 0 0 18px; margin: 0 0 18px; border-bottom: 1px solid var(--hair); font-size: 16px; color: var(--ink-2); }
+.points li:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.points strong { color: var(--ink); font-weight: 600; }
+.points.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 40px); margin-top: clamp(32px, 4vw, 44px); }
+.points.cols li, .points.cols li:last-child { margin: 0; padding: 16px 0 0; border-bottom: 0; border-top: 1px solid var(--hair-strong); }
+@media (max-width: 820px) {
+  .points.cols { grid-template-columns: 1fr; }
+  .points.cols li, .points.cols li:last-child { padding: 16px 0; }
+}
+@media (max-width: 600px) {
+  .drivers thead { display: none; }
+  .drivers tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+  .drivers th, .drivers td { border: 0; padding: 0; }
+  .drivers td.num { grid-column: 2; grid-row: 1; font-size: 13px; color: var(--ink-2); align-self: center; }
+  .drivers td.num::after { content: " customers"; }
+  .drivers td.rate-cell { grid-column: 1 / -1; width: auto; min-width: 0; padding-top: 8px; }
+}
+
+/* Dashboard tabs */
+.tablist { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--hair-strong); margin-bottom: 24px; scrollbar-width: thin; }
+.tab { flex: none; font: inherit; font-size: 15px; font-weight: 500; color: var(--ink-2); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 10px 14px; cursor: pointer; border-radius: 6px 6px 0 0; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+html:not(.js) .tablist { display: none; }
+@media (max-width: 600px) {
+  .tablist { flex-wrap: wrap; gap: 8px; border-bottom: 0; overflow: visible; }
+  .tab { border: 1px solid var(--hair-strong); border-radius: 999px; margin: 0; padding: 6px 14px; background: var(--paper); }
+  .tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+}
+.panel + .panel { margin-top: 40px; }
+.js .panel + .panel { margin-top: 0; }
+.shot { display: block; border: 1px solid var(--hair-strong); border-radius: 10px; overflow: hidden; background: #fff; }
+.panel p { margin: 16px 0 0; color: var(--ink-2); font-size: 16px; max-width: 52rem; }
+.panel p strong { color: var(--ink); font-weight: 600; }
+.js .panel-name { display: none; }
+.dash-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--hair-strong); font-size: 15px; }
+.dash-links p { margin: 0; color: var(--ink-2); flex: 1 1 22rem; }
+
+/* Targeting */
+.target-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
+.chart-figure { margin: 0; }
+.chart-figure img { border: 1px solid var(--hair); border-radius: 10px; }
+.chart-figure figcaption { margin-top: 10px; }
+.steps-list { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps-list li { position: relative; padding: 0 0 18px 44px; margin-bottom: 18px; border-bottom: 1px solid var(--hair); counter-increment: step; font-size: 16px; color: var(--ink-2); }
+.steps-list li:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.steps-list li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--hair-strong); display: grid; place-items: center; font-size: 14px; font-weight: 600; color: var(--ink); }
+.steps-list strong { color: var(--ink); font-weight: 600; }
+.plans { margin-top: clamp(48px, 6vw, 72px); }
+@media (max-width: 900px) { .target-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  table.stack-sm thead { display: none; }
+  table.stack-sm tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+  table.stack-sm th, table.stack-sm td { display: flex; justify-content: space-between; gap: 16px; border: 0; padding: 2px 0; text-align: right; white-space: normal; }
+  table.stack-sm tbody th { display: block; text-align: left; font-weight: 600; padding-bottom: 6px; }
+  table.stack-sm td::before { content: attr(data-label); color: var(--ink-2); font-weight: 400; text-align: left; }
+}
+
+/* Calculator */
+.assumption-flag { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; margin: 0 0 18px; padding: 8px 14px 8px 12px; border-left: 3px solid var(--orange); background: var(--paper); border-radius: 0 8px 8px 0; }
+.calc { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); background: var(--paper); border: 1px solid var(--hair); border-radius: 14px; padding: clamp(20px, 3vw, 36px); }
+.controls h3, .outputs h3 { font-size: 1rem; margin-bottom: 18px; }
+.control { margin-bottom: 22px; }
+.control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.control label { font-weight: 500; font-size: 15px; }
+.control output { font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
+.control input[type="range"] { width: 100%; margin: 4px 0; accent-color: var(--ink); cursor: pointer; }
+.range-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--hair); }
+.result { padding: 18px 20px 18px 0; border-bottom: 1px solid var(--hair); min-width: 0; }
+.result:nth-child(even) { padding: 18px 0 18px 20px; border-left: 1px solid var(--hair); }
+.result-label { font-size: 14px; color: var(--ink-2); margin: 0 0 8px; }
+.result-value { font-size: clamp(1.6rem, 1.25rem + 1.1vw, 2.1rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.1; }
+.result-sub { font-size: 13px; color: var(--ink-2); margin: 8px 0 0; }
+.pair { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; color: var(--ink-2); }
+.pair + .pair { margin-top: 6px; }
+.pair span:last-child { font-size: 1.35rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.calc-chart { grid-column: 1 / -1; }
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 8px; }
+.chart-head h3 { margin: 0; font-size: 1rem; }
+.chart-key { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--ink-2); }
+.chart-key li { display: flex; align-items: center; gap: 7px; }
+.key-line { width: 18px; height: 2px; background: var(--ink); }
+.key-dot { width: 10px; height: 10px; border-radius: 50%; }
+.chart-box { position: relative; }
+.chart-box svg { width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.chart-box text { font-family: inherit; }
+.tooltip { position: absolute; top: 8px; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tooltip[hidden] { display: none; }
+.formula { margin: 14px 0 0; }
+.reset { margin-top: 4px; }
+.after-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); margin-top: clamp(40px, 5vw, 56px); }
+.after-calc p { color: var(--ink-2); font-size: 16px; }
+.pilot { margin: 0; }
+.pilot div { padding: 12px 0; border-top: 1px solid var(--hair-strong); display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 16px; }
+.pilot dt { font-weight: 600; font-size: 15px; }
+.pilot dd { margin: 0; color: var(--ink-2); font-size: 15px; }
+@media (max-width: 900px) { .calc, .after-calc { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  .results { grid-template-columns: 1fr; }
+  .result, .result:nth-child(even) { padding: 16px 0; border-left: 0; }
+  .pilot div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* Methodology */
+.pipeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; counter-reset: stage; border-top: 1px solid var(--hair); }
+.pipeline li { counter-increment: stage; padding: 24px 24px 26px 0; border-bottom: 1px solid var(--hair); }
+.pipeline li:not(:nth-child(3n + 1)) { padding-left: 24px; border-left: 1px solid var(--hair); }
+.pipeline li::before { content: counter(stage); width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--hair-strong); display: grid; place-items: center; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.pipeline li.last::before { border-color: var(--orange); background: var(--orange-tint); }
+.pipeline p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.method-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 64px); margin-top: clamp(48px, 6vw, 72px); align-items: start; }
+@media (max-width: 900px) {
+  .pipeline { grid-template-columns: 1fr; }
+  .pipeline li, .pipeline li:not(:nth-child(3n + 1)) { padding: 20px 0; border-left: 0; }
+  .method-grid { grid-template-columns: 1fr; }
+}
+
+/* Tech stack */
+.stack { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); margin: 0; }
+.stack div { border-top: 2px solid var(--ink); padding-top: 16px; }
+.stack dt { font-weight: 600; margin-bottom: 8px; }
+.stack dd { margin: 0; color: var(--ink-2); font-size: 15px; }
+@media (max-width: 900px) { .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .stack { grid-template-columns: 1fr; } }
+
+/* Limitations */
+.limits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 5vw, 64px); }
+.limits li { padding: 18px 0; border-top: 1px solid var(--hair-strong); color: var(--ink-2); font-size: 16px; }
+.limits strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 820px) { .limits { grid-template-columns: 1fr; } }
+
+/* GitHub band and footer */
+.cta { background: var(--ink); color: #fff; padding: clamp(64px, 8vw, 104px) 0; }
+.cta h2 { color: #fff; }
+.cta p { color: #c8ced6; max-width: 44rem; font-size: 1.06rem; margin-bottom: 30px; }
+.cta code { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.cta .btn-primary { background: #fff; color: var(--ink); }
+.cta .btn-primary:hover { background: #e9ecef; }
+.cta .btn-secondary { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+.cta .btn-secondary:hover { border-color: #fff; }
+.cta :focus-visible { outline-color: #8fbaf0; }
+.site-foot { background: var(--ink); color: #aeb6c0; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 14px; padding: 24px 0 32px; }
+.site-foot p { margin: 0; }
+.site-foot a { color: #dfe6ee; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Telecom churn, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#18202b"/><rect x="6" y="9" width="5" height="14" rx="1.5" fill="#eb6834"/><rect x="13.5" y="15" width="5" height="8" rx="1.5" fill="#c3c2b7"/><rect x="21" y="19" width="5" height="4" rx="1.5" fill="#c3c2b7"/></svg>
+      Telecom churn
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#problem">Problem</a>
+      <a href="#results">Results</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#targeting">Targeting</a>
+      <a href="#impact">Impact</a>
+      <a href="#method">Method</a>
+      <a href="#limitations">Limitations</a>
+      <a class="nav-gh" href="https://github.com/abudyha123/telecom-churn-retention-analysis-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap">
+    <h1 id="hero-title">Telecom churn: who to call first,<br class="br-wide"> and what it could be worth</h1>
+    <div class="hero-sub">
+      <p class="lead">A retention team can call only a small share of its customers each cycle. This analysis of 3,333 telecom customers ranks them with a churn risk score, turns the ranking into a <span class="nowrap">capacity-limited</span> contact plan, and prices it under illustrative assumptions.</p>
+      <div class="hero-cta">
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/abudyha123/telecom-churn-retention-analysis-public">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View the code on GitHub
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/reports/business_case.md">Read the business case</a>
+      </div>
+      <p class="byline">Analysis, model and dashboard by Abudy. Python, DuckDB SQL and Power BI.</p>
+      </div>
+    </div>
+
+    <figure class="conc" aria-labelledby="conc-title">
+      <p class="conc-title" id="conc-title">Churn is concentrated at the top of the risk ranking</p>
+      <div class="conc-row top">
+        <span><b>12.6%</b>of customers</span>
+        <span class="count">2,666 customers, ranked by risk score</span>
+      </div>
+      <div class="bar customers" aria-hidden="true">
+        <span class="seg hi" style="flex: 12.6 1 0"></span>
+        <span class="seg lo" style="flex: 87.4 1 0"></span>
+      </div>
+      <svg class="band" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="0,0 12.6,0 85.3,100 0,100"/></svg>
+      <div class="bar churners" aria-hidden="true">
+        <span class="seg hi" style="flex: 85.3 1 0"></span>
+        <span class="seg lo" style="flex: 14.7 1 0"></span>
+      </div>
+      <div class="conc-row bottom">
+        <span><b>85.3%</b>of churners</span>
+        <span class="count">388 churners</span>
+      </div>
+      <div class="conc-foot">
+        <ul class="legend">
+          <li><span class="swatch hi"></span>High-risk tier: 336 customers with a score of 0.50 or more</li>
+          <li><span class="swatch lo"></span>Other customers</li>
+        </ul>
+        <figcaption>Backtest on development customers: each was scored by a model trained without them, and outcomes are already known.</figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section rule" id="problem" aria-labelledby="problem-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="problem-title">The business problem</h2>
+      <p>About one customer in seven churned: 14.6% of the 2,666 development customers. A retention team can contact only part of the base each cycle; this case assumes 7.5% of customers, or 200 calls per 2,666 customers. Three questions decide the campaign.</p>
+    </div>
+    <div class="questions">
+      <div class="question">
+        <h3>Whom should we call first?</h3>
+        <p>Customers in order of a risk score from a locked Random Forest, highest first.</p>
+      </div>
+      <div class="question">
+        <h3>How many should we call?</h3>
+        <p>The high-risk tier: the 336 customers with a score of 0.50 or more. Below it, customers churn at 2.4%: under the base-case assumptions, too rarely to cover the cost of a call.</p>
+      </div>
+      <div class="question">
+        <h3>Will the campaign pay for itself?</h3>
+        <p>Only if enough contacted customers stay. Under illustrative assumptions the 200-call plan is worth $6,000 per cycle and breaks even at a 10% save rate. Only a pilot can measure the real save rate.</p>
+      </div>
+    </div>
+    <p class="note data-note">Data: the public BigML 80/20 split of an artificial telecom churn dataset. The 2,666 development customers drive every decision; the 667 holdout customers were used once, for the final model check.</p>
+  </div>
+</section>
+
+<section class="section rule" id="results" aria-labelledby="results-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="results-title">Key results</h2>
+      <p>Each figure carries its basis: a backtest on outcomes already in the data, illustrative business assumptions, or the one-time holdout evaluation.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi">
+        <p class="value">98.5%</p>
+        <p class="kpi-text">of the 336 high-risk customers churned, 6.8 times the 14.6% average</p>
+        <p class="basis"><span>Backtest</span></p>
+      </div>
+      <div class="kpi">
+        <p class="value">100%</p>
+        <p class="kpi-text">of the 200 highest risk scores churned: 51.5% of all churners from 7.5% of customers</p>
+        <p class="basis"><span>Backtest</span></p>
+      </div>
+      <div class="kpi">
+        <p class="value">$6,000</p>
+        <p class="kpi-text">per cycle for those 200 calls; $9,830 for the whole high-risk tier</p>
+        <p class="basis"><span>Illustrative assumptions</span></p>
+      </div>
+      <div class="kpi">
+        <p class="value">0.933</p>
+        <p class="kpi-text">F1 on 667 holdout customers, used once: 83 flagged, all of whom churned</p>
+        <p class="basis"><span>Holdout</span></p>
+      </div>
+    </div>
+
+    <div class="drivers-block">
+      <div class="table-scroll">
+        <table class="drivers">
+          <caption>What is associated with churn</caption>
+          <thead>
+            <tr><th scope="col">Customer group</th><th scope="col" class="num">Customers</th><th scope="col">Churn rate</th></tr>
+          </thead>
+          <tbody>
+            <tr class="ref"><th scope="row">All development customers</th><td class="num">2,666</td><td class="rate-cell"><div class="rate"><div class="rate-track"><span class="rate-fill" style="--v: 14.6"></span><span class="rate-avg"></span></div><span class="rate-value">14.6%</span></div></td></tr>
+            <tr><th scope="row">International plan and 4+ service calls</th><td class="num">22</td><td class="rate-cell"><div class="rate"><div class="rate-track"><span class="rate-fill" style="--v: 68.2"></span><span class="rate-avg"></span></div><span class="rate-value">68.2%</span></div></td></tr>
+            <tr><th scope="row">4 or more customer service calls</th><td class="num">210</td><td class="rate-cell"><div class="rate"><div class="rate-track"><span class="rate-fill" style="--v: 52.9"></span><span class="rate-avg"></span></div><span class="rate-value">52.9%</span></div></td></tr>
+            <tr><th scope="row">International plan</th><td class="num">270</td><td class="rate-cell"><div class="rate"><div class="rate-track"><span class="rate-fill" style="--v: 43.7"></span><span class="rate-avg"></span></div><span class="rate-value">43.7%</span></div></td></tr>
+            <tr><th scope="row">Period charges of $70 or more</th><td class="num">414</td><td class="rate-cell"><div class="rate"><div class="rate-track"><span class="rate-fill" style="--v: 41.5"></span><span class="rate-avg"></span></div><span class="rate-value">41.5%</span></div></td></tr>
+            <tr><th scope="row">Neither an international plan nor 4+ calls</th><td class="num">2,208</td><td class="rate-cell"><div class="rate"><div class="rate-track"><span class="rate-fill" style="--v: 7.9"></span><span class="rate-avg"></span></div><span class="rate-value">7.9%</span></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note table-note">Dashed line: the 14.6% average. Observed rates among development customers: associations in one snapshot of data, not causes.</p>
+      <ul class="points cols">
+        <li><strong>Customer service calls are the strongest single signal.</strong> Churn stays at 10–14% for 0–3 calls and jumps to 48% at 4. The 7.9% of customers with 4+ calls account for 28.6% of churners.</li>
+        <li><strong>Churn rises sharply with period charges:</strong> 6.0% at $60–69, 35.9% at $70–79 and 78.2% at $80 or more.</li>
+        <li><strong>Voice mail plan holders churn less</strong> (8.9% against 16.7%). No detectable association with area code, account length or state.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section mist" id="dashboard" aria-labelledby="dashboard-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="dashboard-title">The Power BI dashboard</h2>
+      <p>Five pages for a retention manager: who churns, where the risk score separates churners, whom to call with limited capacity, and what a campaign could be worth.</p>
+    </div>
+
+    <div class="tablist" role="tablist" aria-label="Dashboard pages">
+      <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Overview</button>
+      <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Risk drivers</button>
+      <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">High-risk tier</button>
+      <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">Contact plans</button>
+      <button class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1">Value &amp; sensitivity</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+      <a class="shot" href="assets/dashboard/01_overview.webp"><img src="assets/dashboard/01_overview.webp" width="1437" height="800" alt="Overview page: headline figures, churn rate by risk tier, the two contact plans, the gains curve and a summary of what the numbers mean" loading="lazy" decoding="async"></a>
+      <p><strong class="panel-name">Overview. </strong>How big is churn, how well does the ranked list find churners, and how do the two contact plans compare?</p>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0">
+      <a class="shot" href="assets/dashboard/02_risk_drivers.webp"><img src="assets/dashboard/02_risk_drivers.webp" width="1437" height="800" alt="Risk drivers page: churn rates by customer service calls, period charges and plans, and how the signals combine" loading="lazy" decoding="async"></a>
+      <p><strong class="panel-name">Risk drivers. </strong>Which customer groups churn most (service calls, period charges, plans), and do the signals compound? The page also explains why there is no state chart.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0">
+      <a class="shot" href="assets/dashboard/03_high_risk_tier.webp"><img src="assets/dashboard/03_high_risk_tier.webp" width="1437" height="800" alt="High-risk tier page: churn rate by risk score band, the profile of high-risk customers and the holdout evaluation" loading="lazy" decoding="async"></a>
+      <p><strong class="panel-name">High-risk tier. </strong>Where does the risk score separate churners, what do high-risk customers have in common, and how did the locked model do on the holdout?</p>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0">
+      <a class="shot" href="assets/dashboard/04_contact_plans.webp"><img src="assets/dashboard/04_contact_plans.webp" width="1437" height="800" alt="Contact plans page: the 200-call capacity plan against the whole high-risk tier, the customers outside capacity, gains and lift" loading="lazy" decoding="async"></a>
+      <p><strong class="panel-name">Contact plans. </strong>The 200-call capacity plan against the whole 336-customer high-risk tier, the 136 customers left outside capacity, gains and lift.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" tabindex="0">
+      <a class="shot" href="assets/dashboard/05_value_sensitivity.webp"><img src="assets/dashboard/05_value_sensitivity.webp" width="1437" height="800" alt="Value and sensitivity page: net value under adjustable assumptions and a grid of save rate against offer cost" loading="lazy" decoding="async"></a>
+      <p><strong class="panel-name">Value &amp; sensitivity. </strong>Net value under adjustable assumptions (save rate, offer cost, value of a save, contact cost) and a save rate × offer cost grid.</p>
+    </div>
+
+    <div class="dash-links">
+      <p>Saved as a Power BI project: the TMDL model and the PBIR report are plain text, so all 59 measures can be reviewed in the repository.</p>
+      <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/dashboard/TelecomChurnRetention.pdf">All five pages as a PDF</a>
+      <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/dashboard/TelecomChurnRetention.pbix">Power BI file (PBIX)</a>
+      <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/dashboard/README.md">Dashboard notes</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="targeting" aria-labelledby="targeting-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="targeting-title">Targeting strategy</h2>
+      <p>Call in order of risk score and stop at the high-risk tier. The lists below are a backtest: the churners they reach are outcomes already in the data.</p>
+    </div>
+    <div class="target-grid">
+      <figure class="chart-figure">
+        <img src="assets/charts/cumulative_gains.webp" width="1060" height="790" alt="Cumulative gains chart: the top 12.6% of risk scores reach 85.3% of churners and the top 7.5% reach 51.5%; contacting more customers adds little" loading="lazy" decoding="async">
+        <figcaption class="note">Cumulative gains from the <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/notebooks/03_retention_targeting.ipynb">targeting notebook</a>: the share of churners reached as more customers are called, highest scores first.</figcaption>
+      </figure>
+      <div>
+        <h3>Recommended approach</h3>
+        <ol class="steps-list">
+          <li><strong>Score active customers</strong> at the start of each cycle and call in order of risk score, highest first.</li>
+          <li><strong>Treat a score of 0.50 or more as the contact pool:</strong> the high-risk tier.</li>
+          <li><strong>Do not fill spare capacity with low-risk customers:</strong> at 2.4% churn, a call costs more than it can return under every assumption tested.</li>
+          <li><strong>Run the first cycle as a controlled pilot</strong> before committing a budget.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="plans">
+      <div class="table-scroll">
+        <table class="stack-sm">
+          <caption>Contact plans compared</caption>
+          <thead>
+            <tr><th scope="col">Plan</th><th scope="col" class="num">Calls</th><th scope="col" class="num">Churners reached</th><th scope="col" class="num">Net value, base case (illustrative)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Capacity plan: the 200 highest scores</th><td class="num" data-label="Calls">200</td><td class="num" data-label="Churners reached">200</td><td class="num" data-label="Net value, base case">$6,000</td></tr>
+            <tr class="emph"><th scope="row">Whole high-risk tier (score of 0.50 or more)</th><td class="num" data-label="Calls">336</td><td class="num" data-label="Churners reached">331</td><td class="num" data-label="Net value, base case">$9,830</td></tr>
+            <tr><th scope="row">High-risk customers beyond capacity</th><td class="num" data-label="Calls">136</td><td class="num" data-label="Churners reached">131</td><td class="num" data-label="Net value, base case">$3,830</td></tr>
+            <tr><th scope="row">Rule list: any of the three signals</th><td class="num" data-label="Calls">784</td><td class="num" data-label="Churners reached">339</td><td class="num" data-label="Net value, base case">$1,270</td></tr>
+            <tr><th scope="row">Everyone</th><td class="num" data-label="Calls">2,666</td><td class="num" data-label="Churners reached">388</td><td class="num" data-label="Net value, base case">−$33,920</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="points cols">
+        <li><strong>The best list ends exactly at the high-risk tier.</strong> A high-risk call is worth about $29 on average; a low-risk call loses about $19, because low-risk customers churn at only 2.4%.</li>
+        <li><strong>The score beats rules built from the same signals.</strong> Calling everyone with 4+ service calls, an international plan or period charges of $70 or more takes 784 calls to reach 339 churners; the score reaches 331 with 336.</li>
+        <li><strong>Capacity trade-off.</strong> 200 calls reach 51.5% of churners. The 136 high-risk customers beyond capacity are worth about $28 per call, and 71% of them hold the international plan (against 11% of the top 200): a case for a second wave with a different offer.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section mist" id="impact" aria-labelledby="impact-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="impact-title">Business impact scenario</h2>
+      <p class="assumption-flag">Illustrative business assumptions — not observed in the dataset</p>
+      <p>Change the assumptions to see what each plan could be worth. The defaults are the base case used throughout the project, and the slider ranges and steps match the dashboard. Churners reached are observed in the backtest; every dollar figure is illustrative.</p>
+    </div>
+
+    <div class="calc" id="calculator">
+      <div class="controls" role="group" aria-labelledby="controls-title">
+        <h3 id="controls-title">Assumptions</h3>
+        <div class="control">
+          <div class="control-head"><label for="save-rate">Save rate</label><output for="save-rate" id="save-rate-out">25%</output></div>
+          <input type="range" id="save-rate" min="0" max="60" step="5" value="25" data-default="25">
+          <div class="range-ends" aria-hidden="true"><span>0%</span><span>60%</span></div>
+        </div>
+        <div class="control">
+          <div class="control-head"><label for="save-value">Value of a save</label><output for="save-value" id="save-value-out">$200</output></div>
+          <input type="range" id="save-value" min="50" max="500" step="25" value="200" data-default="200">
+          <div class="range-ends" aria-hidden="true"><span>$50</span><span>$500</span></div>
+        </div>
+        <div class="control">
+          <div class="control-head"><label for="offer-cost">Offer cost per call</label><output for="offer-cost" id="offer-cost-out">$15</output></div>
+          <input type="range" id="offer-cost" min="0" max="50" step="5" value="15" data-default="15">
+          <div class="range-ends" aria-hidden="true"><span>$0</span><span>$50</span></div>
+        </div>
+        <div class="control">
+          <div class="control-head"><label for="contact-cost">Contact cost per call</label><output for="contact-cost" id="contact-cost-out">$5</output></div>
+          <input type="range" id="contact-cost" min="0" max="20" step="1" value="5" data-default="5">
+          <div class="range-ends" aria-hidden="true"><span>$0</span><span>$20</span></div>
+        </div>
+        <button type="button" class="btn btn-secondary reset" id="reset">Reset to base case</button>
+        <noscript><p class="note">Turn on JavaScript to change the assumptions. The figures shown are the base case.</p></noscript>
+      </div>
+
+      <div class="outputs">
+        <h3>Net value per cycle</h3>
+        <div class="results" aria-live="polite">
+          <div class="result">
+            <p class="result-label">Capacity plan: the 200 highest scores</p>
+            <div class="result-value" id="out-capacity">$6,000</div>
+            <p class="result-sub">200 calls reach 200 churners</p>
+          </div>
+          <div class="result">
+            <p class="result-label">Whole high-risk tier</p>
+            <div class="result-value" id="out-tier">$9,830</div>
+            <p class="result-sub">336 calls reach 331 churners</p>
+          </div>
+          <div class="result">
+            <p class="result-label">Value per call</p>
+            <div class="pair"><span>High-risk customer</span><span id="out-high-call">+$29.26</span></div>
+            <div class="pair"><span>Low-risk customer</span><span id="out-low-call">−$18.78</span></div>
+          </div>
+          <div class="result">
+            <p class="result-label">Break-even save rate</p>
+            <div class="pair"><span>Capacity plan</span><span id="out-be-capacity">10.0%</span></div>
+            <div class="pair"><span>Whole tier</span><span id="out-be-tier">10.2%</span></div>
+          </div>
+        </div>
+        <p class="note formula">A low-risk call pays only if save rate × value of a save is above <strong id="out-threshold">$818</strong>.</p>
+      </div>
+
+      <div class="calc-chart">
+        <div class="chart-head">
+          <h3 id="curve-title">Net value by number of calls, highest risk scores first</h3>
+          <ul class="chart-key" aria-hidden="true">
+            <li><span class="key-line"></span>Ranked list</li>
+            <li><span class="key-dot" style="background: var(--orange)"></span>Capacity plan and whole tier</li>
+            <li><span class="key-dot" style="background: var(--grey-mark)"></span>Rule list</li>
+          </ul>
+        </div>
+        <div class="chart-box" id="curve">
+          <svg id="curve-svg" role="img" aria-labelledby="curve-title curve-desc"><desc id="curve-desc">Line chart of net value against the number of customers called in risk-score order, under the assumptions above. At the base case it peaks at the end of the high-risk tier, 336 calls.</desc></svg>
+          <div class="tooltip" id="curve-tip" hidden></div>
+        </div>
+        <p class="note formula">Net value of a list = churners on the list × save rate × value of a save − calls × (contact cost + offer cost).</p>
+      </div>
+    </div>
+
+    <div class="after-calc">
+      <div>
+        <h3>What holds across assumptions</h3>
+        <p>At base costs and value, a contact list pays only if at least 40% of the customers on it are churners. At $20 per call, across save rates of 5–50% and values per save of $50–500, a campaign that pays at all pays by calling the high-risk tier. The assumptions decide whether to run the campaign and what it is worth, not whom to call.</p>
+      </div>
+      <div>
+        <h3>How to test this in reality</h3>
+        <dl class="pilot">
+          <div><dt>Design</dt><dd>Score active customers, randomly hold back a control group inside the high-risk tier (for example one in four) and call the rest in score order, up to capacity.</dd></div>
+          <div><dt>Measure</dt><dd>Churn in the called and control groups over the next period. The relative reduction is the save rate; offer take-up and handling time give the real cost per call.</dd></div>
+          <div><dt>Decide</dt><dd>Scale up if the measured save rate clears the 10% break-even with a margin; otherwise revise the offer or stop.</dd></div>
+          <div><dt>Monitor</dt><dd>Churn in each tier, the share of churners the tier captures, offer cost, and complaints or opt-outs from called customers.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="method" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="method-title">Methodology</h2>
+      <p>Decisions are made on development data only, the holdout is used once, and an independent SQL layer checks both the analysis and the dashboard.</p>
+    </div>
+    <ol class="pipeline">
+      <li><h3>Raw data</h3><p>BigML's 80/20 split: 2,666 development customers for every decision and 667 holdout customers for the final check.</p></li>
+      <li><h3>Python analysis</h3><p>Signals associated with churn on development data, with significance tests and confidence intervals.</p></li>
+      <li><h3>Machine learning</h3><p>Random Forest, decision tree and logistic regression tuned with stratified 5-fold cross-validation. The Random Forest and its 0.50 threshold were locked, then evaluated once on the holdout.</p></li>
+      <li><h3>DuckDB SQL</h3><p>30 queries, one business question each, checked against independent pandas calculations (21 checks).</p></li>
+      <li><h3>Power BI</h3><p>Five pages and 59 DAX measures in a PBIP project. All 189 dashboard values match SQL to within 1e-9.</p></li>
+      <li class="last"><h3>Retention decision</h3><p>A capacity-limited contact plan, illustrative economics and a pilot design, written up as a memo to a retention manager.</p></li>
+    </ol>
+
+    <div class="method-grid">
+      <div class="table-scroll">
+        <table class="stack-sm">
+          <caption>Model evaluation (churn = positive class)</caption>
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col" class="num">Development, 5-fold cross-validation</th><th scope="col" class="num">Holdout, used once</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Precision</th><td class="num" data-label="Cross-validation">0.985</td><td class="num" data-label="Holdout, used once">1.000 (95% CI 0.957–1.000)</td></tr>
+            <tr><th scope="row">Recall</th><td class="num" data-label="Cross-validation">0.853</td><td class="num" data-label="Holdout, used once">0.874 (95% CI 0.790–0.933)</td></tr>
+            <tr><th scope="row">F1</th><td class="num" data-label="Cross-validation">0.914</td><td class="num" data-label="Holdout, used once">0.933</td></tr>
+            <tr><th scope="row">ROC-AUC</th><td class="num" data-label="Cross-validation">0.921</td><td class="num" data-label="Holdout, used once">0.932</td></tr>
+            <tr><th scope="row">Accuracy</th><td class="num" data-label="Cross-validation">0.977</td><td class="num" data-label="Holdout, used once">0.982</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top: 12px">Always predicting "no churn" would score 85.8% accuracy on the holdout. Tuned alternatives scored lower in cross-validation (decision tree F1 0.907, logistic regression F1 0.619).</p>
+      </div>
+      <ul class="points">
+        <li><strong>Rules fixed in advance:</strong> highest cross-validated F1 for the hyperparameters and the model, highest out-of-fold F1 for the threshold.</li>
+        <li><strong>Backtest, not forecast:</strong> tiers, plans and values use out-of-fold scores, so each customer is scored by a model trained without them.</li>
+        <li><strong>The risk score ranks customers;</strong> it is not a calibrated probability.</li>
+        <li><strong>Reproducible:</strong> <code>python run_all.py</code> re-runs every notebook from the raw files in under two minutes. <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/reports/methodology.md">Full methodology</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section mist" id="stack" aria-labelledby="stack-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="stack-title">Tech stack</h2>
+    </div>
+    <dl class="stack">
+      <div><dt>Python 3.13</dt><dd>pandas, NumPy, SciPy, scikit-learn, matplotlib, seaborn and Jupyter for the analysis, model and charts</dd></div>
+      <div><dt>DuckDB SQL</dt><dd>30 queries, one business question each, and the checks against pandas and the dashboard</dd></div>
+      <div><dt>Power BI Desktop</dt><dd>PBIP project with a TMDL semantic model, 59 DAX measures and a PBIR report</dd></div>
+      <div><dt>Reproducibility</dt><dd>One script re-runs the four notebooks in order; package versions are pinned</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="limitations" aria-labelledby="limitations-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="limitations-title">Limitations</h2>
+      <p>What the data can and cannot support.</p>
+    </div>
+    <ul class="limits">
+      <li><strong>Artificial benchmark data:</strong> patterns are cleaner than real customer data, which flatters both the model and the separation between tiers.</li>
+      <li><strong>One snapshot, no dates:</strong> the score identifies customers who resemble those who churned; the data cannot show that it flags churn in advance, and some service calls may be made while customers are already leaving.</li>
+      <li><strong>No intervention data:</strong> the save rate and the value of a save are assumptions, so every money figure is illustrative until a pilot measures them.</li>
+      <li><strong>Small samples:</strong> 388 development churners and 95 holdout churners, so results could move a few points on new data.</li>
+      <li><strong>Offers to customers who would have stayed:</strong> their cost is included, but repeated offers may teach customers to threaten to leave.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta" id="github" aria-labelledby="github-title">
+  <div class="wrap">
+    <h2 id="github-title">Explore the project on GitHub</h2>
+    <p>The repository holds the four notebooks, the SQL layer, the Power BI report as PBIX and PBIP, the business case memo and the methodology. One command, <code>python run_all.py</code>, rebuilds every output from the raw data.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/abudyha123/telecom-churn-retention-analysis-public">Open the repository</a>
+      <a class="btn btn-secondary" href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/reports/business_case.md">Business case memo</a>
+      <a class="btn btn-secondary" href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/notebooks/02_churn_model.ipynb">Model notebook</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Abudy, 2026. Code and written analysis under the MIT licence; the data files are not. Data: BigML's public, artificial telecom churn dataset (<a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/data/README.md">source and licence notes</a>).</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Dashboard tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+  function selectTab(i, focus) {
+    tabs.forEach(function (t, j) {
+      var on = i === j;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      panels[j].hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(i, false); });
+    t.addEventListener("keydown", function (e) {
+      var n = null;
+      if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") n = 0;
+      else if (e.key === "End") n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+  if (tabs.length) selectTab(0, false);
+
+  /* Impact calculator.
+     Churn flags of the 2,666 development customers in contact order (out-of-fold risk score descending,
+     customer_id ascending), from data/processed/backtest_scores.csv and customers.csv. */
+  var FLAGS = "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110111111111111111111111011111111111111111111111111111111111111111111111111111111111100111111111111101100000001000000000000010000000000000000000010001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010001000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000100000000000000000000000001000000000000000000000000000000000000000000000000000000000000000010000000000000000001000000000000000000000000000000000000000000000000000000000000000000000100000000100100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001010000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000010000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000100000000000000000000010000000000000000001000000000000000000000000000000000010100000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000001000000000000000000000000000000000000000000010000000001000000000000000000000000000110000001000000000000000000000000000000000011000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000010000000000000000000100000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000001000000000000000000000000000000000000000100100000000000000000000000000000001000000000000000000001000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000100000000100000000000000000000000000000000000000000000100000000000000000000000000000000000";
+  var N = FLAGS.length, CAPACITY = 200, TIER = 336, RULE_CALLS = 784, RULE_CHURNERS = 339;
+  var cum = new Int32Array(N + 1);
+  for (var k = 0; k < N; k++) cum[k + 1] = cum[k] + (FLAGS.charCodeAt(k) === 49 ? 1 : 0);
+  var LOW_CALLS = N - TIER, LOW_CHURNERS = cum[N] - cum[TIER];
+
+  var inputs = {
+    rate: document.getElementById("save-rate"),
+    value: document.getElementById("save-value"),
+    offer: document.getElementById("offer-cost"),
+    contact: document.getElementById("contact-cost")
+  };
+  var usd0 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  var usd2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function signed(text, v, plus) { return (v < 0 ? "−" : (plus && v > 0 ? "+" : "")) + text; }
+  function money(v) { var r = Math.round(v); return signed(usd0.format(Math.abs(r)), r, false); }
+  function money2(v) { var r = Math.round(v * 100) / 100; return signed(usd2.format(Math.abs(r)), r, true); }
+  function breakEven(calls, churners, cost, value) {
+    var be = calls * cost / (churners * value);
+    return be > 1 ? "Above 100%" : (be * 100).toFixed(1) + "%";
+  }
+  function state() {
+    return {
+      s: Number(inputs.rate.value) / 100,
+      v: Number(inputs.value.value),
+      cost: Number(inputs.offer.value) + Number(inputs.contact.value)
+    };
+  }
+  function net(churners, calls, a) { return churners * a.s * a.v - calls * a.cost; }
+
+  var el = function (id) { return document.getElementById(id); };
+  function update() {
+    var a = state();
+    el("save-rate-out").textContent = inputs.rate.value + "%";
+    el("save-value-out").textContent = "$" + inputs.value.value;
+    el("offer-cost-out").textContent = "$" + inputs.offer.value;
+    el("contact-cost-out").textContent = "$" + inputs.contact.value;
+    inputs.rate.setAttribute("aria-valuetext", inputs.rate.value + " percent");
+    inputs.value.setAttribute("aria-valuetext", inputs.value.value + " dollars");
+    inputs.offer.setAttribute("aria-valuetext", inputs.offer.value + " dollars");
+    inputs.contact.setAttribute("aria-valuetext", inputs.contact.value + " dollars");
+
+    el("out-capacity").textContent = money(net(cum[CAPACITY], CAPACITY, a));
+    el("out-tier").textContent = money(net(cum[TIER], TIER, a));
+    el("out-high-call").textContent = money2(net(cum[TIER], TIER, a) / TIER);
+    el("out-low-call").textContent = money2(net(LOW_CHURNERS, LOW_CALLS, a) / LOW_CALLS);
+    el("out-be-capacity").textContent = breakEven(CAPACITY, cum[CAPACITY], a.cost, a.v);
+    el("out-be-tier").textContent = breakEven(TIER, cum[TIER], a.cost, a.v);
+    el("out-threshold").textContent = money(a.cost / (LOW_CHURNERS / LOW_CALLS));
+    drawCurve(a);
+  }
+
+  /* Value curve */
+  var box = el("curve"), svg = el("curve-svg"), tip = el("curve-tip");
+  var NS = "http://www.w3.org/2000/svg";
+  var geom = null;
+  function node(name, attrs, text) {
+    var n = document.createElementNS(NS, name);
+    for (var key in attrs) n.setAttribute(key, attrs[key]);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function niceTicks(lo, hi, count) {
+    if (hi - lo < 2000) { lo -= 1000; hi += 1000; }
+    var raw = (hi - lo) / count, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var step = [1, 2, 2.5, 5, 10].map(function (f) { return f * mag; }).filter(function (st) { return st >= raw; })[0];
+    var out = [];
+    for (var t = Math.floor(lo / step) * step; t <= Math.ceil(hi / step) * step + step / 2; t += step) out.push(Math.round(t));
+    return out;
+  }
+  function shortMoney(v) {
+    if (v === 0) return "$0";
+    var abs = Math.abs(v), text = abs >= 1000 ? (abs / 1000).toFixed(abs % 1000 ? 1 : 0) + "k" : String(abs);
+    return (v < 0 ? "−$" : "$") + text;
+  }
+  function drawCurve(a) {
+    var W = Math.max(280, Math.round(box.getBoundingClientRect().width));
+    var narrow = W < 560, H = narrow ? 250 : 310;
+    var m = { top: 14, right: narrow ? 10 : 16, bottom: 46, left: narrow ? 48 : 60 };
+    var iw = W - m.left - m.right, ih = H - m.top - m.bottom;
+    var vals = new Float64Array(N + 1), lo = 0, hi = 0;
+    for (var i = 0; i <= N; i++) { vals[i] = net(cum[i], i, a); if (vals[i] < lo) lo = vals[i]; if (vals[i] > hi) hi = vals[i]; }
+    var ruleValue = net(RULE_CHURNERS, RULE_CALLS, a);
+    lo = Math.min(lo, ruleValue); hi = Math.max(hi, ruleValue);
+    hi += (hi - lo) * 0.06;
+    var ticks = niceTicks(lo, hi, narrow ? 4 : 5), y0 = ticks[0], y1 = ticks[ticks.length - 1];
+    var X = function (c) { return m.left + c / N * iw; };
+    var Y = function (v) { return m.top + (1 - (v - y0) / (y1 - y0)) * ih; };
+
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("width", W); svg.setAttribute("height", H);
+    while (svg.lastChild && svg.lastChild.nodeName !== "desc") svg.removeChild(svg.lastChild);
+
+    ticks.forEach(function (t) {
+      svg.appendChild(node("line", { x1: m.left, x2: W - m.right, y1: Y(t), y2: Y(t), stroke: t === 0 ? "#9aa1a9" : "#e6e8e6", "stroke-width": 1 }));
+      svg.appendChild(node("text", { x: m.left - 8, y: Y(t) + 4, "text-anchor": "end", "font-size": 12, fill: "#4f5866" }, shortMoney(t)));
+    });
+    [0, 500, 1000, 1500, 2000, 2500].forEach(function (c, idx) {
+      if (narrow && idx % 2) return;
+      svg.appendChild(node("text", { x: X(c), y: H - m.bottom + 18, "text-anchor": idx === 0 ? "start" : "middle", "font-size": 12, fill: "#4f5866" }, c.toLocaleString("en-US")));
+    });
+    svg.appendChild(node("text", { x: m.left + iw / 2, y: H - 6, "text-anchor": "middle", "font-size": 12.5, fill: "#4f5866" }, "Customers called, highest risk scores first"));
+
+    svg.appendChild(node("line", { x1: X(CAPACITY), x2: X(CAPACITY), y1: m.top, y2: m.top + ih, stroke: "#8a897f", "stroke-dasharray": "4 4", "stroke-width": 1 }));
+    svg.appendChild(node("text", { x: X(CAPACITY) + 6, y: m.top + ih - 8, "font-size": 12, fill: "#4f5866" }, "Capacity: 200 calls"));
+
+    var d = "";
+    for (var j = 0; j <= N; j++) d += (j ? "L" : "M") + X(j).toFixed(1) + " " + Y(vals[j]).toFixed(1);
+    svg.appendChild(node("path", { d: d, fill: "none", stroke: "#18202b", "stroke-width": 2, "stroke-linejoin": "round" }));
+
+    function marker(c, v, color, label, dx, dy) {
+      svg.appendChild(node("circle", { cx: X(c), cy: Y(v), r: 5.5, fill: color, stroke: "#ffffff", "stroke-width": 2 }));
+      if (label) svg.appendChild(node("text", { x: X(c) + dx, y: Y(v) + dy, "font-size": 12.5, "font-weight": 500, fill: "#18202b" }, label));
+    }
+    var tierY = Y(vals[TIER]);
+    marker(TIER, vals[TIER], "#eb6834", narrow ? "" : "Whole high-risk tier", 10, tierY < m.top + 18 ? 18 : -9);
+    marker(CAPACITY, vals[CAPACITY], "#eb6834", narrow ? "" : "Capacity plan", 8, 20);
+    marker(RULE_CALLS, ruleValue, "#8a897f", narrow ? "" : "Rule list", 8, -10);
+
+    var hoverLine = node("line", { y1: m.top, y2: m.top + ih, stroke: "#18202b", "stroke-width": 1, opacity: 0 });
+    var hoverDot = node("circle", { r: 4.5, fill: "#18202b", stroke: "#ffffff", "stroke-width": 2, opacity: 0 });
+    svg.appendChild(hoverLine); svg.appendChild(hoverDot);
+    var hit = node("rect", { x: m.left, y: m.top, width: iw, height: ih, fill: "transparent" });
+    svg.appendChild(hit);
+    geom = { X: X, Y: Y, vals: vals, m: m, iw: iw, W: W, hoverLine: hoverLine, hoverDot: hoverDot, hit: hit };
+    hit.addEventListener("pointermove", hover);
+    hit.addEventListener("pointerdown", hover);
+    hit.addEventListener("pointerleave", function () { hoverLine.setAttribute("opacity", 0); hoverDot.setAttribute("opacity", 0); tip.hidden = true; });
+  }
+  function hover(e) {
+    var g = geom, rect = svg.getBoundingClientRect();
+    var x = (e.clientX - rect.left) * (g.W / rect.width);
+    var c = Math.max(0, Math.min(N, Math.round((x - g.m.left) / g.iw * N)));
+    g.hoverLine.setAttribute("x1", g.X(c)); g.hoverLine.setAttribute("x2", g.X(c)); g.hoverLine.setAttribute("opacity", 0.35);
+    g.hoverDot.setAttribute("cx", g.X(c)); g.hoverDot.setAttribute("cy", g.Y(g.vals[c])); g.hoverDot.setAttribute("opacity", 1);
+    tip.innerHTML = "<strong>" + c.toLocaleString("en-US") + " calls</strong><br>" + cum[c].toLocaleString("en-US") + " churners reached<br>Net value " + money(g.vals[c]);
+    tip.hidden = false;
+    var px = g.X(c) * rect.width / g.W, tw = tip.offsetWidth;
+    tip.style.left = Math.max(0, Math.min(rect.width - tw, px + (px + tw + 16 > rect.width ? -tw - 12 : 12))) + "px";
+  }
+
+  Object.keys(inputs).forEach(function (key) { inputs[key].addEventListener("input", update); });
+  el("reset").addEventListener("click", function () {
+    Object.keys(inputs).forEach(function (key) { inputs[key].value = inputs[key].getAttribute("data-default"); });
+    update();
+  });
+  var resizeTimer = null;
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { drawCurve(state()); }, 60); }).observe(box);
+  }
+  update();
+})();
+</script>
+</body>
+</html>
