@@ -6,7 +6,7 @@
 
 An end-to-end analysis of 3,333 telecom customers: churn drivers in Python, a locked Random Forest risk score, a DuckDB SQL layer and a Power BI dashboard that turn the ranking into a contact plan.
 
-[Dashboard](dashboard/README.md) &nbsp;·&nbsp; [Business case](reports/business_case.md) &nbsp;·&nbsp; [Model notebook](notebooks/02_churn_model.ipynb) &nbsp;·&nbsp; [SQL](sql/README.md) &nbsp;·&nbsp; [Methodology](reports/methodology.md)
+[Website](https://abudyha123.github.io/telecom-churn-retention-analysis-public/) &nbsp;·&nbsp; [Dashboard](dashboard/README.md) &nbsp;·&nbsp; [Business case](reports/business_case.md) &nbsp;·&nbsp; [Model notebook](notebooks/02_churn_model.ipynb) &nbsp;·&nbsp; [SQL](sql/README.md) &nbsp;·&nbsp; [Methodology](reports/methodology.md)
 
 </div>
 
