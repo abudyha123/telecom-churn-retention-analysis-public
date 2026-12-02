@@ -1,7 +1,7 @@
 # Memo: targeting the next retention cycle
 
 **To:** Retention manager
-**From:** Abudy, customer analytics
+**From:** Abudy Hamawy, customer analytics
 **Date:** December 2026
 **Basis:** a backtest on 2,666 development customers, each scored by a model that never saw them. The 667 holdout customers were used only for the model's one-time final evaluation. Every money figure rests on illustrative business assumptions that are not observed in the data.
 

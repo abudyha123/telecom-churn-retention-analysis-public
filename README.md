@@ -91,7 +91,7 @@ Tuned alternatives scored lower in cross-validation (decision tree F1 0.907, log
 ## Recommendations
 
 1. **Rank customers by risk score each cycle and call from the top.** Treat a score of 0.50 or more as the contact pool; at 200 calls per cycle, carry the remaining high-risk customers into a second wave or add capacity.
-2. **Do not spend spare capacity on low-risk customers.** At 2.4% churn, they cost more to contact than they could return under any assumption tested.
+2. **Do not spend spare capacity on low-risk customers.** Under the base case and the tested sensitivity grid, contacting low-risk customers (2.4% churn) does not generate positive net value.
 3. **Run the first cycle as a pilot.** Hold back a random control group inside the high-risk tier, measure the save rate, and scale only if it clears the 10% break-even with margin.
 4. **Test the operational signals separately:** escalation at the 4th customer service call, the value of the international plan for light and heavy users, and offers for customers with high period charges, each against a control group.
 5. **Re-validate the score on a later period** before using it routinely.

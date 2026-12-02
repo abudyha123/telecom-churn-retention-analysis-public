@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Telecom churn: risk scoring and retention targeting</title>
 <meta name="description" content="A churn analysis of 3,333 telecom customers: a locked Random Forest risk score, a capacity-limited contact plan priced under illustrative assumptions, DuckDB SQL checks and a five-page Power BI dashboard.">
-<meta name="author" content="Abudy">
+<meta name="author" content="Abudy Hamawy">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
@@ -376,7 +376,7 @@ html:not(.js) .tablist { display: none; }
         </a>
         <a class="btn btn-secondary" href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/reports/business_case.md">Read the business case</a>
       </div>
-      <p class="byline">Analysis, model and dashboard by Abudy. Python, DuckDB SQL and Power BI.</p>
+      <p class="byline">Analysis, model and dashboard by Abudy Hamawy. Python, <span class="nowrap">DuckDB SQL</span> and Power BI.</p>
       </div>
     </div>
 
@@ -423,7 +423,7 @@ html:not(.js) .tablist { display: none; }
       </div>
       <div class="question">
         <h3>How many should we call?</h3>
-        <p>The high-risk tier: the 336 customers with a score of 0.50 or more. Below it, customers churn at 2.4%: under the base-case assumptions, too rarely to cover the cost of a call.</p>
+        <p>The high-risk tier: the 336 customers with a score of 0.50 or more. Below it, customers churn at 2.4%; under the base case and the tested sensitivity grid, contacting them does not generate positive net value.</p>
       </div>
       <div class="question">
         <h3>Will the campaign pay for itself?</h3>
@@ -551,7 +551,7 @@ html:not(.js) .tablist { display: none; }
         <ol class="steps-list">
           <li><strong>Score active customers</strong> at the start of each cycle and call in order of risk score, highest first.</li>
           <li><strong>Treat a score of 0.50 or more as the contact pool:</strong> the high-risk tier.</li>
-          <li><strong>Do not fill spare capacity with low-risk customers:</strong> at 2.4% churn, a call costs more than it can return under every assumption tested.</li>
+          <li><strong>Do not fill spare capacity with low-risk customers:</strong> under the base case and the tested sensitivity grid, contacting low-risk customers (2.4% churn) does not generate positive net value.</li>
           <li><strong>Run the first cycle as a controlled pilot</strong> before committing a budget.</li>
         </ol>
       </div>
@@ -767,7 +767,7 @@ html:not(.js) .tablist { display: none; }
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>Abudy, 2026. Code and written analysis under the MIT licence; the data files are not. Data: BigML's public, artificial telecom churn dataset (<a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/data/README.md">source and licence notes</a>).</p>
+    <p>Abudy Hamawy, 2026. Code and written analysis under the MIT licence; the data files are not. Data: BigML's public, artificial telecom churn dataset (<a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/data/README.md">source and licence notes</a>).</p>
   </div>
 </footer>
 
