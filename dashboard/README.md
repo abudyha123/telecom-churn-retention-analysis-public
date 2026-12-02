@@ -2,7 +2,7 @@
 
 A five-page Power BI report for a retention manager: who churns, where the risk score separates churners, which customers to call with limited capacity, and what a campaign could be worth under illustrative business assumptions.
 
-The report is saved as a Power BI project (`TelecomChurnRetention.pbip`). The data model is plain-text TMDL and the report is PBIR JSON, so every measure and visual can be read and reviewed in the repository. `TelecomChurnRetention.pbix` is the same report as a single file, and `TelecomChurnRetention.pdf` has the five pages as images.
+The editable source is a Power BI project (`TelecomChurnRetention.pbip`). The data model is plain-text TMDL and the report is PBIR JSON, so every measure and visual can be read and reviewed in the repository. The rendered report is `TelecomChurnRetention.pdf`, with the five pages as images.
 
 ![Overview page](screenshots/01_overview.png)
 
@@ -34,8 +34,7 @@ The report is saved as a Power BI project (`TelecomChurnRetention.pbip`). The da
 
 ## Opening the report
 
-- **As a single file:** open `TelecomChurnRetention.pbix` in Power BI Desktop. It includes the data, so no refresh is needed.
-- **From the project files:** open `TelecomChurnRetention.pbip`, set the `ProjectFolder` parameter (Transform data → Edit parameters) to the folder that holds your copy of the repository, and select **Refresh**. The data cache is not stored with the project files, so the visuals stay empty until the first refresh.
+Open `TelecomChurnRetention.pbip` in Power BI Desktop, set the `ProjectFolder` parameter (Transform data → Edit parameters) to the folder that holds your copy of the repository, and select **Refresh**. The data cache is not stored with the project files, so the visuals stay empty until the first refresh. To view the report without Power BI Desktop, open `TelecomChurnRetention.pdf`.
 
 The data source path is a parameter (default `C:\Projects\telecom-churn-retention-analysis`), so no personal folder path is stored in the project.
 

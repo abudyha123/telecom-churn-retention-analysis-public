@@ -7,9 +7,10 @@ venv/
 # Jupyter
 .ipynb_checkpoints/
 
-# Power BI project caches and local settings
+# Power BI project caches, local settings and binary report files
 **/.pbi/cache.abf
 **/.pbi/localSettings.json
+*.pbix
 *.pbix.bak
 
 # Downloaded packages and archives never belong in the repository

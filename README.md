@@ -23,7 +23,7 @@ An end-to-end analysis of 3,333 telecom customers: churn drivers in Python, a lo
   <img src="docs/assets/dashboard-walkthrough.gif" alt="Walkthrough of the five Power BI dashboard pages">
 </p>
 
-<p align="center"><sub>Power BI dashboard: <a href="dashboard/screenshots/01_overview.png">Overview</a> · <a href="dashboard/screenshots/02_risk_drivers.png">Risk drivers</a> · <a href="dashboard/screenshots/03_high_risk_tier.png">High-risk tier</a> · <a href="dashboard/screenshots/04_contact_plans.png">Contact plans</a> · <a href="dashboard/screenshots/05_value_sensitivity.png">Value &amp; sensitivity</a> · <a href="dashboard/TelecomChurnRetention.pdf">PDF</a> · <a href="dashboard/TelecomChurnRetention.pbix">PBIX</a></sub></p>
+<p align="center"><sub>Power BI dashboard: <a href="dashboard/screenshots/01_overview.png">Overview</a> · <a href="dashboard/screenshots/02_risk_drivers.png">Risk drivers</a> · <a href="dashboard/screenshots/03_high_risk_tier.png">High-risk tier</a> · <a href="dashboard/screenshots/04_contact_plans.png">Contact plans</a> · <a href="dashboard/screenshots/05_value_sensitivity.png">Value &amp; sensitivity</a> · <a href="dashboard/TelecomChurnRetention.pdf">PDF</a> · <a href="dashboard">PBIP project</a></sub></p>
 
 ## How it works
 
@@ -144,7 +144,7 @@ Python 3.13 (pandas, NumPy, SciPy, scikit-learn, matplotlib, seaborn, Jupyter) �
 │   └── 04_sql_checks.ipynb           # runs the SQL layer; checks it against pandas and the dashboard
 ├── sql/                      # DuckDB queries, one business question each
 ├── models/                   # locked Random Forest and its lock file (settings, threshold, metrics)
-├── dashboard/                # Power BI report (PBIX and PBIP), page images, PDF and DAX check results
+├── dashboard/                # Power BI report (PBIP project and PDF), page images and DAX check results
 ├── reports/
 │   ├── business_case.md      # memo to a retention manager
 │   ├── methodology.md        # data split, scoring, validation and development history
@@ -165,7 +165,7 @@ python run_all.py
 
 `run_all.py` re-runs the four notebooks in order from the raw files: it rebuilds the model, the processed data and the figures, and notebook 04 re-runs every SQL and dashboard check. A full run takes under two minutes.
 
-To open the dashboard, open `dashboard/TelecomChurnRetention.pbix` in Power BI Desktop. To rebuild it from the project files instead, open `dashboard/TelecomChurnRetention.pbip`, point the `ProjectFolder` parameter to your copy of the repository (Transform data → Edit parameters) and refresh.
+The dashboard is provided as an editable Power BI project (`dashboard/TelecomChurnRetention.pbip`) and as a rendered PDF (`dashboard/TelecomChurnRetention.pdf`). To open the project, open the `.pbip` file in Power BI Desktop, point the `ProjectFolder` parameter to your copy of the repository (Transform data → Edit parameters) and refresh.
 
 ## Data and licence
 
