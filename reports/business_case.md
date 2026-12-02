@@ -20,7 +20,7 @@ About one customer in seven churned (14.6% of the 2,666 development customers). 
 
 1. Score active customers at the start of each cycle and call in order of risk score, highest first.
 2. Treat a score of 0.50 or more as the contact pool (the high-risk tier).
-3. Do not fill spare capacity with low-risk customers: at 2.4% churn, a call costs more than it can return under every assumption tested below.
+3. Do not fill spare capacity with low-risk customers: under the base case and the tested sensitivity grid, contacting low-risk customers (2.4% churn) does not generate positive net value.
 4. Run the first cycle as a controlled pilot before committing a budget.
 
 ## Capacity trade-off
