@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Telecom churn: risk scoring and retention targeting</title>
-<meta name="description" content="A churn analysis of 3,333 telecom customers: a locked Random Forest risk score, a capacity-limited contact plan priced under illustrative assumptions, DuckDB SQL checks and a five-page Power BI dashboard.">
+<title>Telecom Churn &amp; Customer Retention Analytics | Abudy Hamawy</title>
+<meta name="description" content="Telecom churn and customer retention analytics for 3,333 customers: a Random Forest risk score, a capacity-limited contact plan with illustrative value estimates, DuckDB SQL checks and a five-page Power BI dashboard.">
 <meta name="author" content="Abudy Hamawy">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Telecom churn: who to call first, and what it could be worth">
-<meta property="og:description" content="The 12.6% of customers with the highest risk scores held 85.3% of churners (backtest). Python, a locked Random Forest, DuckDB SQL and Power BI.">
+<meta property="og:title" content="Telecom Churn &amp; Customer Retention Analytics">
+<meta property="og:description" content="In a backtest, the 12.6% of customers with the highest risk scores held 85.3% of churners. Built with Python, scikit-learn, DuckDB SQL and Power BI.">
 <meta property="og:url" content="https://abudyha123.github.io/telecom-churn-retention-analysis-public/">
 <meta property="og:image" content="https://abudyha123.github.io/telecom-churn-retention-analysis-public/assets/social-preview.png">
 <meta property="og:image:width" content="1200">
@@ -614,7 +614,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
       <a href="#results">Results</a>
       <a href="#dashboard">Dashboard</a>
       <a href="#explorer">Explorer</a>
-      <a href="#targeting">Targeting</a>
+      <a href="#targeting">Strategy</a>
       <a href="#impact">Impact</a>
       <a href="#method">Method</a>
       <a href="#limitations">Limitations</a>
@@ -637,9 +637,9 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
 
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
-    <h1 id="hero-title">Telecom churn: who to call first,<br class="br-wide"> and what it could be worth</h1>
+    <h1 id="hero-title">Telecom Churn &amp; Customer Retention Analytics</h1>
     <div class="hero-copy">
-      <p class="lead">A retention team can call only a small share of its customers each cycle. This analysis of 3,333 telecom customers ranks them with a churn risk score, turns the ranking into a <span class="nowrap">capacity-limited</span> contact plan, and prices it under illustrative assumptions.</p>
+      <p class="lead">A retention team can only call a small share of its customers each cycle. This project ranks 3,333 telecom customers by churn risk, shows who to call first and estimates what the calls could be worth under illustrative assumptions.</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://github.com/abudyha123/telecom-churn-retention-analysis-public">
           <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -647,7 +647,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
         </a>
         <a class="btn btn-secondary" href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/reports/business_case.md">Read the business case</a>
       </div>
-      <p class="byline">Analysis, model and dashboard by <strong>Abudy Hamawy</strong>. Python, <span class="nowrap">DuckDB SQL</span> and Power BI.</p>
+      <p class="byline">Analysis, model and dashboard by <strong>Abudy Hamawy</strong>, using Python, <span class="nowrap">DuckDB SQL</span> and Power BI.</p>
     </div>
 
     <figure class="conc" aria-labelledby="conc-title">
@@ -674,7 +674,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
           <li><span class="swatch hi"></span>High-risk tier: 336 customers with a score of 0.50 or more</li>
           <li><span class="swatch lo"></span>Other customers</li>
         </ul>
-        <figcaption>Backtest on development customers: each was scored by a model trained without them, and outcomes are already known.</figcaption>
+        <figcaption>Backtest on development customers. Each customer was scored by a model trained without them, and their outcomes are already known.</figcaption>
       </div>
     </figure>
   </div>
@@ -684,23 +684,23 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
   <div class="wrap">
     <div class="sec-head">
       <h2 id="problem-title">The business problem</h2>
-      <p>About one customer in seven churned: 14.6% of the 2,666 development customers. A retention team can contact only part of the base each cycle; this case assumes 7.5% of customers, or 200 calls per 2,666 customers. Three questions decide the campaign.</p>
+      <p>About one in seven of the 2,666 development customers churned, a rate of 14.6%. A retention team can contact only part of the customer base each cycle. This case assumes 7.5% of customers, or 200 calls. Three questions shape the campaign.</p>
     </div>
     <div class="questions">
       <div class="question">
-        <h3>Whom should we call first?</h3>
-        <p>Customers in order of a risk score from a locked Random Forest, highest first.</p>
+        <h3>Who should we call first?</h3>
+        <p>Customers ranked by the risk score of a locked Random Forest model, highest first.</p>
       </div>
       <div class="question">
         <h3>How many should we call?</h3>
-        <p>The high-risk tier: the 336 customers with a score of 0.50 or more. Below it, customers churn at 2.4%; under the base case and the tested sensitivity grid, contacting them does not generate positive net value.</p>
+        <p>The high-risk tier of 336 customers with a score of 0.50 or more. Customers below it churn at 2.4%. Under the base case and the tested sensitivity grid, contacting them does not generate positive net value.</p>
       </div>
       <div class="question">
         <h3>Will the campaign pay for itself?</h3>
-        <p>Only if enough contacted customers stay. Under illustrative assumptions the 200-call plan is worth $6,000 per cycle and breaks even at a 10% save rate. Only a pilot can measure the real save rate.</p>
+        <p>Only if enough contacted customers stay. Under illustrative assumptions, the 200-call plan has an estimated net value of $6,000 per cycle and breaks even at a 10% save rate. Only a pilot can measure the real save rate.</p>
       </div>
     </div>
-    <p class="note data-note">Data: the public BigML 80/20 split of an artificial telecom churn dataset. The 2,666 development customers drive every decision; the 667 holdout customers were used once, for the final model check.</p>
+    <p class="note data-note">Data: the public BigML 80/20 split of an artificial telecom churn dataset. In the final workflow, the 2,666 development customers drive every decision, and the 667 holdout customers are used only for the locked model's final evaluation.</p>
   </div>
 </section>
 
@@ -708,7 +708,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
   <div class="wrap">
     <div class="sec-head">
       <h2 id="results-title">Key results</h2>
-      <p>Each figure carries its basis: a backtest on outcomes already in the data, illustrative business assumptions, or the one-time holdout evaluation.</p>
+      <p>Each figure shows its basis: a backtest on known outcomes, illustrative business assumptions or the final holdout evaluation.</p>
     </div>
     <div class="kpis">
       <div class="kpi">
@@ -718,17 +718,17 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
       </div>
       <div class="kpi">
         <p class="value">100%</p>
-        <p class="kpi-text">of the 200 highest risk scores churned: 51.5% of all churners from 7.5% of customers</p>
+        <p class="kpi-text">of the 200 highest-risk customers churned, 51.5% of all churners from 7.5% of customers</p>
         <p class="basis"><span>Backtest</span></p>
       </div>
       <div class="kpi">
         <p class="value">$6,000</p>
-        <p class="kpi-text">per cycle for those 200 calls; $9,830 for the whole high-risk tier</p>
+        <p class="kpi-text">estimated net value per cycle for those 200 calls, or $9,830 for the whole high-risk tier</p>
         <p class="basis"><span class="illus">Illustrative assumptions</span></p>
       </div>
       <div class="kpi">
         <p class="value">0.933</p>
-        <p class="kpi-text">F1 on 667 holdout customers, used once: 83 flagged, all of whom churned</p>
+        <p class="kpi-text">F1 score on 667 holdout customers in the final evaluation, where all 83 flagged customers churned</p>
         <p class="basis"><span>Holdout</span></p>
       </div>
     </div>
@@ -736,7 +736,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
     <div class="drivers-block">
       <div class="table-scroll">
         <table class="drivers">
-          <caption>What is associated with churn</caption>
+          <caption>Key churn drivers</caption>
           <thead>
             <tr><th scope="col">Customer group</th><th scope="col" class="num">Customers</th><th scope="col">Churn rate</th></tr>
           </thead>
@@ -750,11 +750,11 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
           </tbody>
         </table>
       </div>
-      <p class="note table-note">Dashed line: the 14.6% average. Observed rates among development customers: associations in one snapshot of data, not causes.</p>
+      <p class="note table-note">The dashed line marks the 14.6% average. These are observed rates among development customers, so they show associations in one snapshot of data, not causes.</p>
       <ul class="points cols">
         <li><strong>Customer service calls are the strongest single signal.</strong> Churn stays at 10–14% for 0–3 calls and jumps to 48% at 4. The 7.9% of customers with 4+ calls account for 28.6% of churners.</li>
         <li><strong>Churn rises sharply with period charges:</strong> 6.0% at $60–69, 35.9% at $70–79 and 78.2% at $80 or more.</li>
-        <li><strong>Voice mail plan holders churn less</strong> (8.9% against 16.7%). No detectable association with area code, account length or state.</li>
+        <li><strong>Voice mail plan holders churn less</strong>, at 8.9% against 16.7%. Area code, account length and state show no detectable association.</li>
       </ul>
     </div>
   </div>
@@ -764,8 +764,8 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
   <div class="wrap">
     <div class="sec-head">
       <h2 id="dashboard-title">Power BI Dashboard Preview</h2>
-      <p>Five pages for a retention manager: who churns, where the risk score separates churners, whom to call with limited capacity, and what a campaign could be worth.</p>
-      <p class="note pbi-note">The full report was built in Power BI. Public interactive embedding is restricted by the organization account, so the portfolio site provides the rendered report plus a browser-based <a href="#explorer">interactive explorer</a> built from the same verified project outputs.</p>
+      <p>Five report pages for a retention manager, covering who churns, where the risk score separates churners, who to call with limited capacity and what a campaign could be worth.</p>
+      <p class="note pbi-note">The full report was built in Power BI. This site shows previews of the five report pages and a browser-based <a href="#explorer">interactive explorer</a> built from the same project outputs.</p>
     </div>
 
     <div class="pbi-frame">
@@ -777,33 +777,33 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
         <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">Contact plans</button>
         <button class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1">Value &amp; sensitivity</button>
       </div>
-      <span class="app-meta">Rendered report, 5 pages</span>
+      <span class="app-meta">Report preview, 5 pages</span>
     </div>
 
     <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
       <a class="shot" href="assets/dashboard/01_overview.webp"><img src="assets/dashboard/01_overview.webp" width="1437" height="800" alt="Overview page: headline figures, churn rate by risk tier, the two contact plans, the gains curve and a summary of what the numbers mean" loading="lazy" decoding="async"></a>
-      <p><strong class="panel-name">Overview. </strong>How big is churn, how well does the ranked list find churners, and how do the two contact plans compare?</p>
+      <p><strong class="panel-name">Overview. </strong>How big is churn, how well does the ranked list find churners and how do the two contact plans compare?</p>
     </div>
     <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0">
       <a class="shot" href="assets/dashboard/02_risk_drivers.webp"><img src="assets/dashboard/02_risk_drivers.webp" width="1437" height="800" alt="Risk drivers page: churn rates by customer service calls, period charges and plans, and how the signals combine" loading="lazy" decoding="async"></a>
-      <p><strong class="panel-name">Risk drivers. </strong>Which customer groups churn most (service calls, period charges, plans), and do the signals compound? The page also explains why there is no state chart.</p>
+      <p><strong class="panel-name">Risk drivers. </strong>Which customer groups churn most by service calls, period charges and plans, and how do the signals combine? The page also explains why there is no state chart.</p>
     </div>
     <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0">
       <a class="shot" href="assets/dashboard/03_high_risk_tier.webp"><img src="assets/dashboard/03_high_risk_tier.webp" width="1437" height="800" alt="High-risk tier page: churn rate by risk score band, the profile of high-risk customers and the holdout evaluation" loading="lazy" decoding="async"></a>
-      <p><strong class="panel-name">High-risk tier. </strong>Where does the risk score separate churners, what do high-risk customers have in common, and how did the locked model do on the holdout?</p>
+      <p><strong class="panel-name">High-risk tier. </strong>Where does the risk score separate churners, what do high-risk customers have in common and how did the locked model perform on the holdout?</p>
     </div>
     <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0">
       <a class="shot" href="assets/dashboard/04_contact_plans.webp"><img src="assets/dashboard/04_contact_plans.webp" width="1437" height="800" alt="Contact plans page: the 200-call capacity plan against the whole high-risk tier, the customers outside capacity, gains and lift" loading="lazy" decoding="async"></a>
-      <p><strong class="panel-name">Contact plans. </strong>The 200-call capacity plan against the whole 336-customer high-risk tier, the 136 customers left outside capacity, gains and lift.</p>
+      <p><strong class="panel-name">Contact plans. </strong>The 200-call capacity plan compared with the whole 336-customer high-risk tier, plus the 136 customers left outside capacity, gains and lift.</p>
     </div>
     <div class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" tabindex="0">
       <a class="shot" href="assets/dashboard/05_value_sensitivity.webp"><img src="assets/dashboard/05_value_sensitivity.webp" width="1437" height="800" alt="Value and sensitivity page: net value under adjustable assumptions and a grid of save rate against offer cost" loading="lazy" decoding="async"></a>
-      <p><strong class="panel-name">Value &amp; sensitivity. </strong>Net value under adjustable assumptions (save rate, offer cost, value of a save, contact cost) and a save rate × offer cost grid.</p>
+      <p><strong class="panel-name">Value &amp; sensitivity. </strong>Estimated net value under adjustable assumptions for the save rate, offer cost, value per retained customer and contact cost, with a save rate × offer cost grid.</p>
     </div>
     </div>
 
     <div class="dash-links">
-      <p>Saved as a Power BI project: the TMDL model and the PBIR report are plain text, so all 59 measures can be reviewed in the repository.</p>
+      <p>The report is saved as a Power BI project in plain-text TMDL and PBIR files, so all 59 measures can be reviewed in the repository.</p>
       <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/dashboard/TelecomChurnRetention.pdf">All five pages as a PDF</a>
       <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/tree/main/dashboard">Power BI project (PBIP)</a>
       <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/dashboard/README.md">Dashboard notes</a>
@@ -815,7 +815,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
   <div class="wrap">
     <div class="sec-head">
       <h2 id="explorer-title">Interactive Retention Explorer</h2>
-      <p>Interactive exploration of the project backtest. The underlying dataset is fixed; controls recompute the displayed results in the browser.</p>
+      <p>Explore the project backtest. The dataset is fixed, and the controls recalculate the results in your browser.</p>
     </div>
     <noscript><p class="note">Turn on JavaScript to use the explorer.</p></noscript>
 
@@ -833,7 +833,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
 
       <div class="xp-panel" role="tabpanel" id="xp-panel-1" aria-labelledby="xp-tab-1" tabindex="0">
         <div class="xp-intro">
-          <p>Customers whose out-of-fold risk score is at or above the threshold form the high-risk tier. A lower threshold catches more churners but adds customers who stayed; a higher one does the reverse.</p>
+          <p>Customers with an out-of-fold risk score at or above the threshold form the high-risk tier. A lower threshold catches more churners but also includes more customers who stayed. A higher threshold does the opposite.</p>
           <p class="basis"><span>Development-data backtest</span></p>
         </div>
         <div class="xp-controls">
@@ -850,8 +850,8 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
           <div class="xp-kpi"><p class="xp-label">High-risk customers</p><p class="xp-value" id="t-customers">—</p><p class="xp-sub">score at or above the threshold</p></div>
           <div class="xp-kpi"><p class="xp-label">Share of customers</p><p class="xp-value" id="t-share">—</p><p class="xp-sub">of <span data-fill="n">2,666</span> development customers</p></div>
           <div class="xp-kpi"><p class="xp-label">Churners in the tier</p><p class="xp-value" id="t-churners">—</p><p class="xp-sub">observed outcomes</p></div>
-          <div class="xp-kpi"><p class="xp-label"><span class="kpi-key k-accent" aria-hidden="true"></span>Churn rate in the tier <button type="button" class="info" aria-label="About precision" aria-describedby="tt-precision">i</button></p><p class="xp-value" id="t-precision">—</p><p class="xp-sub">precision</p><span class="sr-only" id="tt-precision">Precision: the share of customers in the high-risk tier who churned.</span></div>
-          <div class="xp-kpi"><p class="xp-label"><span class="kpi-key k-ink" aria-hidden="true"></span>Churners captured <button type="button" class="info" aria-label="About recall" aria-describedby="tt-recall">i</button></p><p class="xp-value" id="t-recall">—</p><p class="xp-sub" id="t-recall-sub">recall</p><span class="sr-only" id="tt-recall">Recall: the share of all development churners that the high-risk tier contains.</span></div>
+          <div class="xp-kpi"><p class="xp-label"><span class="kpi-key k-accent" aria-hidden="true"></span>Churn rate in the tier <button type="button" class="info" aria-label="About precision" aria-describedby="tt-precision">i</button></p><p class="xp-value" id="t-precision">—</p><p class="xp-sub">precision</p><span class="sr-only" id="tt-precision">Precision is the share of customers in the high-risk tier who churned.</span></div>
+          <div class="xp-kpi"><p class="xp-label"><span class="kpi-key k-ink" aria-hidden="true"></span>Churners captured <button type="button" class="info" aria-label="About recall" aria-describedby="tt-recall">i</button></p><p class="xp-value" id="t-recall">—</p><p class="xp-sub" id="t-recall-sub">recall</p><span class="sr-only" id="tt-recall">Recall is the share of all development churners who are in the high-risk tier.</span></div>
           <div class="xp-kpi"><p class="xp-label">Churn rate below the threshold</p><p class="xp-value" id="t-low">—</p><p class="xp-sub">customers left out of the tier</p></div>
         </div>
         <div class="xp-chart">
@@ -872,7 +872,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
 
       <div class="xp-panel" role="tabpanel" id="xp-panel-2" aria-labelledby="xp-tab-2" tabindex="0">
         <div class="xp-intro">
-          <p>Customers are contacted in order of out-of-fold risk score, highest first. Churners reached are observed in the backtest; every dollar figure is illustrative and uses the assumptions shared with the business impact scenario.</p>
+          <p>Customers are contacted in order of out-of-fold risk score, highest first. Churners reached are observed in the backtest. Dollar figures are illustrative and use the same assumptions as the business impact scenario.</p>
           <p class="basis"><span>Development-data backtest</span><span class="illus">Illustrative dollar figures</span></p>
         </div>
         <div class="xp-controls">
@@ -886,7 +886,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
             <button type="button" class="chip" id="xp-plan-tier" aria-pressed="false">Whole high-risk tier (<span data-fill="tier">336</span>)</button>
           </div>
           <details class="xp-assume">
-            <summary><strong>Illustrative assumptions:</strong> <span id="xp-assume-summary">25% save rate, $200 per save, $15 offer and $5 contact per call</span></summary>
+            <summary><strong>Illustrative assumptions:</strong> <span id="xp-assume-summary">25% save rate, $200 per retained customer, $15 offer and $5 contact cost per call</span></summary>
             <div class="xp-assume-grid" role="group" aria-label="Illustrative assumptions">
               <div class="control">
                 <div class="control-head"><label for="xp-save-rate">Save rate</label><output for="xp-save-rate">25%</output></div>
@@ -894,7 +894,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
                 <div class="range-ends" aria-hidden="true"><span>0%</span><span>60%</span></div>
               </div>
               <div class="control">
-                <div class="control-head"><label for="xp-save-value">Value of a save</label><output for="xp-save-value">$200</output></div>
+                <div class="control-head"><label for="xp-save-value">Value per retained customer</label><output for="xp-save-value">$200</output></div>
                 <input type="range" id="xp-save-value" min="50" max="500" step="25" value="200" data-default="200" data-assume="value">
                 <div class="range-ends" aria-hidden="true"><span>$50</span><span>$500</span></div>
               </div>
@@ -909,22 +909,22 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
                 <div class="range-ends" aria-hidden="true"><span>$0</span><span>$20</span></div>
               </div>
             </div>
-            <p class="xp-assume-foot note"><span>Shared with the <a href="#impact">business impact scenario</a>: a change in either place updates both.</span><button type="button" class="btn btn-secondary" data-reset-assumptions>Reset to base case</button></p>
+            <p class="xp-assume-foot note"><span>These assumptions are shared with the <a href="#impact">business impact scenario</a>, so a change in either place updates both.</span><button type="button" class="btn btn-secondary" data-reset-assumptions>Reset to base case</button></p>
           </details>
         </div>
         <div class="xp-kpis k5">
           <div class="xp-kpi"><p class="xp-label">Customers contacted</p><p class="xp-value" id="c-contacts">—</p><p class="xp-sub" id="c-contacts-sub">of development customers</p></div>
           <div class="xp-kpi"><p class="xp-label">Churners reached</p><p class="xp-value" id="c-churners">—</p><p class="xp-sub">observed outcomes</p></div>
           <div class="xp-kpi"><p class="xp-label">Share of all churners reached</p><p class="xp-value" id="c-share">—</p><p class="xp-sub" id="c-share-sub">of all churners</p></div>
-          <div class="xp-kpi"><p class="xp-label">Hit rate <button type="button" class="info" aria-label="About the hit rate" aria-describedby="tt-hit">i</button></p><p class="xp-value" id="c-hit">—</p><p class="xp-sub">churners per customer contacted</p><span class="sr-only" id="tt-hit">Hit rate: churners reached divided by customers contacted.</span></div>
-          <div class="xp-kpi"><p class="xp-label">Net value per cycle <button type="button" class="info" aria-label="About net value" aria-describedby="tt-net">i</button></p><p class="xp-value" id="c-net">—</p><p class="xp-sub">illustrative</p><span class="sr-only" id="tt-net">Net value = churners reached × save rate × value of a save − customers contacted × (offer cost + contact cost). Illustrative: the assumptions are not observed in the data.</span></div>
+          <div class="xp-kpi"><p class="xp-label">Hit rate <button type="button" class="info" aria-label="About the hit rate" aria-describedby="tt-hit">i</button></p><p class="xp-value" id="c-hit">—</p><p class="xp-sub">churners per customer contacted</p><span class="sr-only" id="tt-hit">Hit rate is the number of churners reached divided by the number of customers contacted.</span></div>
+          <div class="xp-kpi"><p class="xp-label">Estimated net value <button type="button" class="info" aria-label="About estimated net value" aria-describedby="tt-net">i</button></p><p class="xp-value" id="c-net">—</p><p class="xp-sub">per cycle, illustrative</p><span class="sr-only" id="tt-net">Estimated net value = churners reached × save rate × value per retained customer − customers contacted × (offer cost + contact cost). The assumptions are illustrative and not observed in the data.</span></div>
         </div>
         <div class="xp-chart">
           <div class="chart-head">
-            <h3 id="xp-cap-title">Net value by number of customers contacted, highest risk scores first (illustrative)</h3>
+            <h3 id="xp-cap-title">Estimated net value by number of customers contacted (illustrative)</h3>
           </div>
           <div class="chart-box" id="xp-cap">
-            <svg id="xp-cap-svg" role="img" aria-labelledby="xp-cap-title xp-cap-desc"><desc id="xp-cap-desc">Line chart of illustrative net value for 50 to 500 customers contacted in risk-score order.</desc></svg>
+            <svg id="xp-cap-svg" role="img" aria-labelledby="xp-cap-title xp-cap-desc"><desc id="xp-cap-desc">Line chart of estimated net value for 50 to 500 customers contacted in risk-score order, under illustrative assumptions.</desc></svg>
             <div class="tooltip" id="xp-cap-tip" hidden></div>
           </div>
         </div>
@@ -933,7 +933,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
 
       <div class="xp-panel" role="tabpanel" id="xp-panel-3" aria-labelledby="xp-tab-3" tabindex="0">
         <div class="xp-intro">
-          <p>Choose one or more groups to see how many development customers they hold and how often those customers churned, against the overall development churn rate.</p>
+          <p>Choose one or more groups to see how many development customers they include and how their churn rate compares with the overall rate.</p>
           <p class="basis"><span>Development sample</span></p>
         </div>
         <div class="xp-filters">
@@ -974,9 +974,9 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
         <div class="xp-kpis">
           <div class="xp-kpi"><p class="xp-label">Customers in the selected group</p><p class="xp-value" id="d-customers">—</p><p class="xp-sub" id="d-customers-sub">of development customers</p></div>
           <div class="xp-kpi"><p class="xp-label">Observed churn rate</p><p class="xp-value" id="d-rate">—</p><p class="xp-sub" id="d-rate-sub">churned</p></div>
-          <div class="xp-kpi"><p class="xp-label">Compared with the overall rate <button type="button" class="info" aria-label="About percentage points" aria-describedby="tt-points">i</button></p><p class="xp-value" id="d-diff">—</p><p class="xp-sub" id="d-diff-sub">overall development churn rate</p><span class="sr-only" id="tt-points">The difference between the group's churn rate and the overall development churn rate, in percentage points, and the ratio of the two rates.</span></div>
+          <div class="xp-kpi"><p class="xp-label">Compared with the overall rate <button type="button" class="info" aria-label="About percentage points" aria-describedby="tt-points">i</button></p><p class="xp-value" id="d-diff">—</p><p class="xp-sub" id="d-diff-sub">overall development churn rate</p><span class="sr-only" id="tt-points">The difference between the group's churn rate and the overall development churn rate in percentage points. The line below gives the ratio of the two rates.</span></div>
         </div>
-        <p class="note xp-assoc">Observed association in the development sample: these groups churn at different rates, which does not show that the plan, the calls or the charges cause churn.</p>
+        <p class="note xp-assoc">These are observed associations in the development sample. A higher churn rate in a group does not show that the plan, the calls or the charges cause churn.</p>
         <p class="note xp-caution" id="d-caution" hidden></p>
         <div class="table-scroll">
           <table class="drivers xp-drivers">
@@ -987,11 +987,11 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
             <tbody id="d-rows"></tbody>
           </table>
         </div>
-        <p class="note table-note">Dashed line: the overall development churn rate (<span data-fill="overall">14.6%</span>). Highlighted rows are the groups in the current selection.</p>
+        <p class="note table-note">The dashed line marks the overall development churn rate of <span data-fill="overall">14.6%</span>. Highlighted rows are the groups in your selection.</p>
         <p class="sr-only" aria-live="polite" id="xp-drivers-live"></p>
       </div>
 
-      <p class="note xp-foot">Data: the <span data-fill="n">2,666</span> development customers with <span class="nowrap">out-of-fold</span> risk scores <button type="button" class="info" aria-label="About out-of-fold scores" aria-describedby="tt-oof">i</button><span class="sr-only" id="tt-oof">Out-of-fold: each customer was scored by a model trained on the other four cross-validation folds, never on that customer.</span>, from the project's processed outputs (<a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/docs/assets/data/backtest.json">backtest.json</a>, built by <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/docs/build_site_data.py">build_site_data.py</a>). The holdout customers are not used here.</p>
+      <p class="note xp-foot">Data: the <span data-fill="n">2,666</span> development customers and their <span class="nowrap">out-of-fold</span> risk scores <button type="button" class="info" aria-label="About out-of-fold scores" aria-describedby="tt-oof">i</button><span class="sr-only" id="tt-oof">Out-of-fold means each customer was scored by a model trained on the other four cross-validation folds, never on that customer.</span>, from <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/docs/assets/data/backtest.json">backtest.json</a>, which <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/docs/build_site_data.py">build_site_data.py</a> creates from the project's processed outputs. Holdout customers are not used here.</p>
       </div>
     </div>
   </div>
@@ -1000,20 +1000,20 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
 <section class="section" id="targeting" aria-labelledby="targeting-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="targeting-title">Targeting strategy</h2>
-      <p>Call in order of risk score and stop at the high-risk tier. The lists below are a backtest: the churners they reach are outcomes already in the data.</p>
+      <h2 id="targeting-title">Customer retention strategy</h2>
+      <p>Call customers in order of risk score and stop at the end of the high-risk tier. The plans below are a backtest. Churners reached are outcomes already in the data, and dollar values use the illustrative base case.</p>
     </div>
     <div class="target-grid">
       <figure class="chart-figure">
-        <img src="assets/charts/cumulative_gains.webp" width="1060" height="790" alt="Cumulative gains chart: the top 12.6% of risk scores reach 85.3% of churners and the top 7.5% reach 51.5%; contacting more customers adds little" loading="lazy" decoding="async">
-        <figcaption class="note">Cumulative gains from the <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/notebooks/03_retention_targeting.ipynb">targeting notebook</a>: the share of churners reached as more customers are called, highest scores first.</figcaption>
+        <img src="assets/charts/cumulative_gains.webp" width="1060" height="790" alt="Cumulative gains chart: the top 12.6% of risk scores reach 85.3% of churners and the top 7.5% reach 51.5%. Contacting more customers adds little." loading="lazy" decoding="async">
+        <figcaption class="note">Cumulative gains from the <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/notebooks/03_retention_targeting.ipynb">targeting notebook</a>, showing the share of churners reached as more customers are called, highest scores first.</figcaption>
       </figure>
       <div>
         <h3>Recommended approach</h3>
         <ol class="steps-list">
           <li><strong>Score active customers</strong> at the start of each cycle and call in order of risk score, highest first.</li>
-          <li><strong>Treat a score of 0.50 or more as the contact pool:</strong> the high-risk tier.</li>
-          <li><strong>Do not fill spare capacity with low-risk customers:</strong> under the base case and the tested sensitivity grid, contacting low-risk customers (2.4% churn) does not generate positive net value.</li>
+          <li><strong>Use the high-risk tier as the contact pool</strong>, meaning customers with a score of 0.50 or more.</li>
+          <li><strong>Do not fill spare capacity with low-risk customers.</strong> They churn at only 2.4%. Under the base case and the tested sensitivity grid, contacting them does not generate positive net value.</li>
           <li><strong>Run the first cycle as a controlled pilot</strong> before committing a budget.</li>
         </ol>
       </div>
@@ -1024,21 +1024,21 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
         <table class="stack-sm">
           <caption>Contact plans compared</caption>
           <thead>
-            <tr><th scope="col">Plan</th><th scope="col" class="num">Calls</th><th scope="col" class="num">Churners reached</th><th scope="col" class="num">Net value, base case (illustrative)</th></tr>
+            <tr><th scope="col">Plan</th><th scope="col" class="num">Calls</th><th scope="col" class="num">Churners reached</th><th scope="col" class="num">Estimated net value, base case</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Capacity plan: the 200 highest scores</th><td class="num" data-label="Calls">200</td><td class="num" data-label="Churners reached">200</td><td class="num" data-label="Net value, base case">$6,000</td></tr>
-            <tr class="emph"><th scope="row">Whole high-risk tier (score of 0.50 or more)</th><td class="num" data-label="Calls">336</td><td class="num" data-label="Churners reached">331</td><td class="num" data-label="Net value, base case">$9,830</td></tr>
-            <tr><th scope="row">High-risk customers beyond capacity</th><td class="num" data-label="Calls">136</td><td class="num" data-label="Churners reached">131</td><td class="num" data-label="Net value, base case">$3,830</td></tr>
-            <tr><th scope="row">Rule list: any of the three signals</th><td class="num" data-label="Calls">784</td><td class="num" data-label="Churners reached">339</td><td class="num" data-label="Net value, base case">$1,270</td></tr>
-            <tr><th scope="row">Everyone</th><td class="num" data-label="Calls">2,666</td><td class="num" data-label="Churners reached">388</td><td class="num" data-label="Net value, base case">−$33,920</td></tr>
+            <tr><th scope="row">Capacity plan: the 200 highest scores</th><td class="num" data-label="Calls">200</td><td class="num" data-label="Churners reached">200</td><td class="num" data-label="Estimated net value, base case">$6,000</td></tr>
+            <tr class="emph"><th scope="row">Whole high-risk tier (score of 0.50 or more)</th><td class="num" data-label="Calls">336</td><td class="num" data-label="Churners reached">331</td><td class="num" data-label="Estimated net value, base case">$9,830</td></tr>
+            <tr><th scope="row">High-risk customers beyond capacity</th><td class="num" data-label="Calls">136</td><td class="num" data-label="Churners reached">131</td><td class="num" data-label="Estimated net value, base case">$3,830</td></tr>
+            <tr><th scope="row">Rule list: any of the three signals</th><td class="num" data-label="Calls">784</td><td class="num" data-label="Churners reached">339</td><td class="num" data-label="Estimated net value, base case">$1,270</td></tr>
+            <tr><th scope="row">Everyone</th><td class="num" data-label="Calls">2,666</td><td class="num" data-label="Churners reached">388</td><td class="num" data-label="Estimated net value, base case">−$33,920</td></tr>
           </tbody>
         </table>
       </div>
       <ul class="points cols">
-        <li><strong>The best list ends exactly at the high-risk tier.</strong> A high-risk call is worth about $29 on average; a low-risk call loses about $19, because low-risk customers churn at only 2.4%.</li>
-        <li><strong>The score beats rules built from the same signals.</strong> Calling everyone with 4+ service calls, an international plan or period charges of $70 or more takes 784 calls to reach 339 churners; the score reaches 331 with 336.</li>
-        <li><strong>Capacity trade-off.</strong> 200 calls reach 51.5% of churners. The 136 high-risk customers beyond capacity are worth about $28 per call, and 71% of them hold the international plan (against 11% of the top 200): a case for a second wave with a different offer.</li>
+        <li><strong>The best list ends exactly at the high-risk tier.</strong> On average, a high-risk call is worth about $29 and a low-risk call loses about $19, because low-risk customers churn at only 2.4%.</li>
+        <li><strong>The score beats rules built from the same signals.</strong> Calling everyone with 4+ service calls, an international plan or period charges of $70 or more takes 784 calls to reach 339 churners. The score reaches 331 churners with 336 calls.</li>
+        <li><strong>Capacity trade-off.</strong> 200 calls reach 51.5% of churners. The 136 high-risk customers beyond capacity are worth about $28 per call, and 71% of them have the international plan, compared with 11% of the top 200. This supports a second wave with a different offer.</li>
       </ul>
     </div>
   </div>
@@ -1048,8 +1048,8 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
   <div class="wrap">
     <div class="sec-head">
       <h2 id="impact-title">Business impact scenario</h2>
-      <p class="assumption-flag">Illustrative business assumptions — not observed in the dataset</p>
-      <p>Change the assumptions to see what each plan could be worth. The defaults are the base case used throughout the project, and the slider ranges and steps match the dashboard. Churners reached are observed in the backtest; every dollar figure is illustrative.</p>
+      <p class="assumption-flag">Illustrative business assumptions, not observed in the dataset</p>
+      <p>Change the assumptions to see what each plan could be worth. The defaults are the project's base case, and the slider ranges and steps match the Power BI dashboard. Churners reached are observed in the backtest, while every dollar figure is illustrative.</p>
     </div>
 
     <div class="calc" id="calculator">
@@ -1061,7 +1061,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
           <div class="range-ends" aria-hidden="true"><span>0%</span><span>60%</span></div>
         </div>
         <div class="control">
-          <div class="control-head"><label for="save-value">Value of a save</label><output for="save-value" id="save-value-out">$200</output></div>
+          <div class="control-head"><label for="save-value">Value per retained customer</label><output for="save-value" id="save-value-out">$200</output></div>
           <input type="range" id="save-value" min="50" max="500" step="25" value="200" data-default="200" data-assume="value">
           <div class="range-ends" aria-hidden="true"><span>$50</span><span>$500</span></div>
         </div>
@@ -1080,7 +1080,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
       </div>
 
       <div class="outputs">
-        <h3>Net value per cycle</h3>
+        <h3>Estimated net value per cycle</h3>
         <div class="results" aria-live="polite">
           <div class="result">
             <p class="result-label">Capacity plan: the 200 highest scores</p>
@@ -1103,12 +1103,12 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
             <div class="pair"><span>Whole tier</span><span id="out-be-tier">10.2%</span></div>
           </div>
         </div>
-        <p class="note formula">A low-risk call pays only if save rate × value of a save is above <strong id="out-threshold">$818</strong>.</p>
+        <p class="note formula">A low-risk call pays off only if save rate × value per retained customer is above <strong id="out-threshold">$818</strong>.</p>
       </div>
 
       <div class="calc-chart">
         <div class="chart-head">
-          <h3 id="curve-title">Net value by number of calls, highest risk scores first</h3>
+          <h3 id="curve-title">Estimated net value by number of calls, highest risk scores first</h3>
           <ul class="chart-key" aria-hidden="true">
             <li><span class="key-line"></span>Ranked list</li>
             <li><span class="key-dot accent"></span>Capacity plan and whole tier</li>
@@ -1116,25 +1116,25 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
           </ul>
         </div>
         <div class="chart-box" id="curve">
-          <svg id="curve-svg" role="img" aria-labelledby="curve-title curve-desc"><desc id="curve-desc">Line chart of net value against the number of customers called in risk-score order, under the assumptions above. At the base case it peaks at the end of the high-risk tier, 336 calls.</desc></svg>
+          <svg id="curve-svg" role="img" aria-labelledby="curve-title curve-desc"><desc id="curve-desc">Line chart of estimated net value against the number of customers called in risk-score order, under the assumptions above. At the base case it peaks at the end of the high-risk tier, at 336 calls.</desc></svg>
           <div class="tooltip" id="curve-tip" hidden></div>
         </div>
-        <p class="note formula">Net value of a list = churners on the list × save rate × value of a save − calls × (contact cost + offer cost).</p>
+        <p class="note formula">Estimated net value of a list = churners on the list × save rate × value per retained customer − calls × (contact cost + offer cost).</p>
       </div>
     </div>
 
     <div class="after-calc">
       <div>
         <h3>What holds across assumptions</h3>
-        <p>At base costs and value, a contact list pays only if at least 40% of the customers on it are churners. At $20 per call, across save rates of 5–50% and values per save of $50–500, a campaign that pays at all pays by calling the high-risk tier. The assumptions decide whether to run the campaign and what it is worth, not whom to call.</p>
+        <p>At base costs and value, a contact list pays off only if at least 40% of the customers on it are churners. At $20 per call, across save rates of 5–50% and values of $50–500 per retained customer, any campaign that pays off does so by calling the high-risk tier. The assumptions decide whether to run the campaign and what it is worth, not who to call.</p>
       </div>
       <div>
-        <h3>How to test this in reality</h3>
+        <h3>How to test this in practice</h3>
         <dl class="pilot">
-          <div><dt>Design</dt><dd>Score active customers, randomly hold back a control group inside the high-risk tier (for example one in four) and call the rest in score order, up to capacity.</dd></div>
-          <div><dt>Measure</dt><dd>Churn in the called and control groups over the next period. The relative reduction is the save rate; offer take-up and handling time give the real cost per call.</dd></div>
-          <div><dt>Decide</dt><dd>Scale up if the measured save rate clears the 10% break-even with a margin; otherwise revise the offer or stop.</dd></div>
-          <div><dt>Monitor</dt><dd>Churn in each tier, the share of churners the tier captures, offer cost, and complaints or opt-outs from called customers.</dd></div>
+          <div><dt>Design</dt><dd>Score active customers, randomly hold back a control group inside the high-risk tier, for example one in four, and call the rest in score order up to capacity.</dd></div>
+          <div><dt>Measure</dt><dd>Compare churn in the called and control groups over the next period. The relative reduction is the save rate, and offer take-up and handling time give the real cost per call.</dd></div>
+          <div><dt>Decide</dt><dd>Scale up if the measured save rate is clearly above the 10% break-even. Otherwise, revise the offer or stop.</dd></div>
+          <div><dt>Monitor</dt><dd>Track churn in each tier, the share of churners the tier captures, offer cost and any complaints or opt-outs from called customers.</dd></div>
         </dl>
       </div>
     </div>
@@ -1145,14 +1145,14 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
   <div class="wrap">
     <div class="sec-head">
       <h2 id="method-title">Methodology</h2>
-      <p>Decisions are made on development data only, the holdout is used once, and an independent SQL layer checks both the analysis and the dashboard.</p>
+      <p>In the final workflow, decisions use development data only, the locked model is evaluated once on the holdout and an independent SQL layer checks both the analysis and the dashboard.</p>
     </div>
     <ol class="pipeline">
-      <li><h3>Raw data</h3><p>BigML's 80/20 split: 2,666 development customers for every decision and 667 holdout customers for the final check.</p></li>
+      <li><h3>Raw data</h3><p>BigML's 80/20 split, with 2,666 development customers for every decision and 667 holdout customers for the final evaluation.</p></li>
       <li><h3>Python analysis</h3><p>Signals associated with churn on development data, with significance tests and confidence intervals.</p></li>
-      <li><h3>Machine learning</h3><p>Random Forest, decision tree and logistic regression tuned with stratified 5-fold cross-validation. The Random Forest and its 0.50 threshold were locked, then evaluated once on the holdout.</p></li>
-      <li><h3>DuckDB SQL</h3><p>30 queries, one business question each, checked against independent pandas calculations (21 checks).</p></li>
-      <li><h3>Power BI</h3><p>Five pages and 59 DAX measures in a PBIP project. All 189 dashboard values match SQL to within 1e-9.</p></li>
+      <li><h3>Machine learning</h3><p>Random Forest, decision tree and logistic regression tuned with stratified 5-fold cross-validation. The Random Forest and its 0.50 threshold were locked before the final holdout evaluation.</p></li>
+      <li><h3>DuckDB SQL</h3><p>30 queries, one business question each, verified by 21 checks against independent pandas calculations.</p></li>
+      <li><h3>Power BI</h3><p>Five report pages and 59 DAX measures in a PBIP project. All 189 dashboard values match the SQL results to within 1e-9.</p></li>
       <li class="last"><h3>Retention decision</h3><p>A capacity-limited contact plan, illustrative economics and a pilot design, written up as a memo to a retention manager.</p></li>
     </ol>
 
@@ -1161,22 +1161,23 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
         <table class="stack-sm">
           <caption>Model evaluation (churn = positive class)</caption>
           <thead>
-            <tr><th scope="col">Metric</th><th scope="col" class="num">Development, 5-fold cross-validation</th><th scope="col" class="num">Holdout, used once</th></tr>
+            <tr><th scope="col">Metric</th><th scope="col" class="num">Development, 5-fold cross-validation</th><th scope="col" class="num">Holdout, final evaluation</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Precision</th><td class="num" data-label="Cross-validation">0.985</td><td class="num" data-label="Holdout, used once">1.000 (95% CI 0.957–1.000)</td></tr>
-            <tr><th scope="row">Recall</th><td class="num" data-label="Cross-validation">0.853</td><td class="num" data-label="Holdout, used once">0.874 (95% CI 0.790–0.933)</td></tr>
-            <tr><th scope="row">F1</th><td class="num" data-label="Cross-validation">0.914</td><td class="num" data-label="Holdout, used once">0.933</td></tr>
-            <tr><th scope="row">ROC-AUC</th><td class="num" data-label="Cross-validation">0.921</td><td class="num" data-label="Holdout, used once">0.932</td></tr>
-            <tr><th scope="row">Accuracy</th><td class="num" data-label="Cross-validation">0.977</td><td class="num" data-label="Holdout, used once">0.982</td></tr>
+            <tr><th scope="row">Precision</th><td class="num" data-label="Cross-validation">0.985</td><td class="num" data-label="Holdout, final evaluation">1.000 (95% CI 0.957–1.000)</td></tr>
+            <tr><th scope="row">Recall</th><td class="num" data-label="Cross-validation">0.853</td><td class="num" data-label="Holdout, final evaluation">0.874 (95% CI 0.790–0.933)</td></tr>
+            <tr><th scope="row">F1</th><td class="num" data-label="Cross-validation">0.914</td><td class="num" data-label="Holdout, final evaluation">0.933</td></tr>
+            <tr><th scope="row">ROC-AUC</th><td class="num" data-label="Cross-validation">0.921</td><td class="num" data-label="Holdout, final evaluation">0.932</td></tr>
+            <tr><th scope="row">Accuracy</th><td class="num" data-label="Cross-validation">0.977</td><td class="num" data-label="Holdout, final evaluation">0.982</td></tr>
           </tbody>
         </table>
-        <p class="note" style="margin-top: 12px">Always predicting "no churn" would score 85.8% accuracy on the holdout. Tuned alternatives scored lower in cross-validation (decision tree F1 0.907, logistic regression F1 0.619).</p>
+        <p class="note" style="margin-top: 12px">Always predicting "no churn" would score 85.8% accuracy on the holdout. The tuned alternatives scored lower in cross-validation, with an F1 of 0.907 for the decision tree and 0.619 for logistic regression.</p>
       </div>
       <ul class="points">
-        <li><strong>Rules fixed in advance:</strong> highest cross-validated F1 for the hyperparameters and the model, highest out-of-fold F1 for the threshold.</li>
+        <li><strong>Selection rules:</strong> the highest cross-validated F1 chose the model and its hyperparameters, and the highest out-of-fold F1 chose the threshold. In the final workflow, the model and threshold were locked before the holdout file was opened.</li>
+        <li><strong>Development history:</strong> holdout results were visible in earlier development runs, and the threshold search range was widened after they had been seen. The selected threshold stayed at 0.50. The <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/reports/methodology.md#appendix-development-history">methodology appendix</a> documents these steps.</li>
         <li><strong>Backtest, not forecast:</strong> tiers, plans and values use out-of-fold scores, so each customer is scored by a model trained without them.</li>
-        <li><strong>The risk score ranks customers;</strong> it is not a calibrated probability.</li>
+        <li><strong>The risk score ranks customers.</strong> It is not a calibrated probability.</li>
         <li><strong>Reproducible:</strong> <code>python run_all.py</code> re-runs every notebook from the raw files in under two minutes. <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/reports/methodology.md">Full methodology</a></li>
       </ul>
     </div>
@@ -1189,10 +1190,10 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
       <h2 id="stack-title">Tech stack</h2>
     </div>
     <dl class="stack">
-      <div><dt>Python 3.13</dt><dd>pandas, NumPy, SciPy, scikit-learn, matplotlib, seaborn and Jupyter for the analysis, model and charts</dd></div>
+      <div><dt>Python 3.13</dt><dd>pandas, NumPy, SciPy, scikit-learn, matplotlib, seaborn and Jupyter for the analysis, model and charts, with pinned package versions</dd></div>
       <div><dt>DuckDB SQL</dt><dd>30 queries, one business question each, and the checks against pandas and the dashboard</dd></div>
       <div><dt>Power BI Desktop</dt><dd>PBIP project with a TMDL semantic model, 59 DAX measures and a PBIR report</dd></div>
-      <div><dt>Reproducibility</dt><dd>One script re-runs the four notebooks in order; package versions are pinned</dd></div>
+      <div><dt>HTML, CSS and JavaScript</dt><dd>This GitHub Pages website and its interactive explorer, redesigned from a concept made with Google Stitch, an AI-assisted UI/UX design tool</dd></div>
     </dl>
   </div>
 </section>
@@ -1205,9 +1206,9 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
     </div>
     <ul class="limits">
       <li><strong>Artificial benchmark data:</strong> patterns are cleaner than real customer data, which flatters both the model and the separation between tiers.</li>
-      <li><strong>One snapshot, no dates:</strong> the score identifies customers who resemble those who churned; the data cannot show that it flags churn in advance, and some service calls may be made while customers are already leaving.</li>
-      <li><strong>No intervention data:</strong> the save rate and the value of a save are assumptions, so every money figure is illustrative until a pilot measures them.</li>
-      <li><strong>Small samples:</strong> 388 development churners and 95 holdout churners, so results could move a few points on new data.</li>
+      <li><strong>One snapshot, no dates:</strong> the score identifies customers who resemble those who churned. The data cannot show that it flags churn in advance, and some service calls may happen while customers are already leaving.</li>
+      <li><strong>No intervention data:</strong> the save rate and the value per retained customer are assumptions, so every dollar figure is illustrative until a pilot measures them.</li>
+      <li><strong>Small samples:</strong> with 388 development churners and 95 holdout churners, results could shift by a few points on new data.</li>
       <li><strong>Offers to customers who would have stayed:</strong> their cost is included, but repeated offers may teach customers to threaten to leave.</li>
     </ul>
   </div>
@@ -1229,7 +1230,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>Abudy Hamawy, 2026. Code and written analysis under the MIT licence; the data files are not. Data: BigML's public, artificial telecom churn dataset (<a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/data/README.md">source and licence notes</a>).</p>
+    <p>© 2026 Abudy Hamawy. Code and written analysis are under the MIT License, but the data files are not. Data: BigML's public, artificial telecom churn dataset (<a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/data/README.md">source and license notes</a>).</p>
   </div>
 </footer>
 
@@ -1472,7 +1473,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
       inp.setAttribute("aria-valuetext", key === "rate" ? A[key] + " percent" : A[key] + " dollars");
     });
     var summary = el("xp-assume-summary");
-    if (summary) summary.textContent = A.rate + "% save rate, $" + A.value + " per save, $" + A.offer + " offer and $" + A.contact + " contact per call";
+    if (summary) summary.textContent = A.rate + "% save rate, $" + A.value + " per retained customer, $" + A.offer + " offer and $" + A.contact + " contact cost per call";
   }
   function assumptionsChanged() { renderAssumptions(); assumeListeners.forEach(function (fn) { fn(); }); }
   assumeInputs.forEach(function (inp) {
@@ -1612,7 +1613,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
       var c = Math.max(0, Math.min(N, Math.round((x - g.mg.left) / g.iw * N)));
       g.hoverLine.setAttribute("x1", g.X(c)); g.hoverLine.setAttribute("x2", g.X(c)); g.hoverLine.setAttribute("opacity", 0.35);
       g.hoverDot.setAttribute("cx", g.X(c)); g.hoverDot.setAttribute("cy", g.Y(g.vals[c])); g.hoverDot.setAttribute("opacity", 1);
-      tipContent(tip, count(c) + " calls", [{ value: count(cum[c]), label: "churners reached" }, { value: money(g.vals[c]), label: "net value" }]);
+      tipContent(tip, count(c) + " calls", [{ value: count(cum[c]), label: "churners reached" }, { value: money(g.vals[c]), label: "estimated net value" }]);
       tip.hidden = false;
       placeTip(tip, box, g.X(c), g.W);
     }
@@ -1742,7 +1743,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
       setValue(el("c-net"), net(c, n, a), money);
       drawCapacity();
       announce("xp-capacity-live", count(n) + " customers contacted reach " + count(c) + " churners, " + pct(c / m.churners) +
-        " of all churners, a hit rate of " + pct(c / n) + ". Illustrative net value " + money(net(c, n, a)) + " per cycle.");
+        " of all churners, a hit rate of " + pct(c / n) + ". Estimated net value " + money(net(c, n, a)) + " per cycle, based on illustrative assumptions.");
     }
     function drawCapacity() {
       var W = Math.round(capBox.getBoundingClientRect().width);
@@ -1793,15 +1794,15 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
         hoverDot.setAttribute("cx", X(n)); hoverDot.setAttribute("cy", Y(vals[n])); hoverDot.setAttribute("opacity", 1);
         tipContent(capTip, count(n) + " customers contacted", [
           { value: count(m.cum[n]), label: "churners reached" },
-          { value: money(vals[n]), label: "net value (illustrative)" }
+          { value: money(vals[n]), label: "estimated net value" }
         ]);
         capTip.hidden = false;
         placeTip(capTip, capBox, X(n), W);
       });
       hit.addEventListener("pointerleave", function () { hoverLine.setAttribute("opacity", 0); hoverDot.setAttribute("opacity", 0); capTip.hidden = true; });
       hit.addEventListener("click", function (e) { cap.value = String(nAt(e)); renderCapacity(); });
-      el("xp-cap-desc").textContent = "Line chart of illustrative net value for " + count(CAP_MIN) + " to " + count(CAP_MAX) +
-        " customers contacted in risk-score order, under the current assumptions. Selected: " + count(cur) + " customers, " + money(vals[cur]) + ".";
+      el("xp-cap-desc").textContent = "Line chart of estimated net value for " + count(CAP_MIN) + " to " + count(CAP_MAX) +
+        " customers contacted in risk-score order, under the current illustrative assumptions. Selected: " + count(cur) + " customers, " + money(vals[cur]) + ".";
     }
     cap.addEventListener("input", renderCapacity);
     planCap.addEventListener("click", function () { cap.value = String(CAPACITY); renderCapacity(); });
@@ -1889,7 +1890,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
       var caution = el("d-caution");
       caution.hidden = s.customers >= 50;
       caution.textContent = s.customers === 0 ? "No development customers match this combination." :
-        "Small group: with fewer than 50 customers, a few churners more or less move the rate a lot.";
+        "Small group: with fewer than 50 customers, a few churners can change the rate a lot.";
       announce("xp-drivers-live", "Selected group, " + describe(f) + ": " + count(s.customers) + " customers, observed churn rate " + pct(s.rate) +
         (s.rate === null ? "." : ", " + points(s.rate - overall) + " against the overall " + pct(overall) + "."));
     }
@@ -1920,7 +1921,7 @@ html:not(.js) input[type="range"] { width: 100%; margin: 4px 0; accent-color: va
     each(el("calculator").querySelectorAll("input, button"), function (n) { n.disabled = true; });
     var note = document.createElement("p");
     note.className = "note";
-    note.textContent = "The interactive figures could not load; the values shown are the base case.";
+    note.textContent = "The interactive figures could not load. The values shown are the base case.";
     el("calculator").querySelector(".controls").appendChild(note);
   }
 
