@@ -1,13 +1,13 @@
 -- =============================================================================
 -- 06_dashboard_checks.sql: the figures the Power BI dashboard shows, computed independently in SQL
 -- notebooks/04_sql_checks.ipynb compares each result with the DAX results exported from the dashboard
--- (dashboard/checks/). Money uses the illustrative business assumptions in 00_setup.sql.
+-- (dashboard/checks/). Dollar figures use the illustrative business assumptions in 00_setup.sql.
 -- Every figure except the holdout evaluation is the backtest on development customers (out-of-fold scores).
 -- =============================================================================
 
 -- name: dashboard_kpis
--- Question: Do the dashboard's headline cards, contact plans and money figures match SQL?
---           (development customers; money at the base-case illustrative assumptions)
+-- Question: Do the dashboard's headline cards, contact plans and dollar figures match SQL?
+--           (development customers, with dollar figures at the base-case illustrative assumptions)
 WITH base AS (
     SELECT
         COUNT(*)                                                                      AS customers,
@@ -99,7 +99,7 @@ ORDER BY contact_decile;
 
 -- name: dashboard_sensitivity_grid
 -- Question: Does the dashboard's sensitivity grid (200-contact plan, save rate x offer cost) match SQL?
---           The value of a save and the contact cost stay at their base-case values.
+--           The value per retained customer and the contact cost stay at their base-case values.
 WITH save_rates AS (
     SELECT * FROM (VALUES (5), (10), (15), (20), (25), (30), (40), (50)) AS t(save_rate_pct)
 ),

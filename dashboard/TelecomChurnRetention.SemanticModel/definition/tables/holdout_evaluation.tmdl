@@ -1,4 +1,4 @@
-/// The locked model's one-time evaluation on the 667 holdout customers (notebooks/02). Not joined to the backtest; nothing is set from it.
+/// The locked model's final evaluation on the 667 holdout customers (notebooks/02). Not joined to the backtest; nothing is set from it.
 table holdout_evaluation
 	lineageTag: eb8c51f7-dca8-50e5-aedf-447d7e354272
 

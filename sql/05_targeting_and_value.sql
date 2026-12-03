@@ -1,7 +1,7 @@
 -- =============================================================================
 -- 05_targeting_and_value.sql: who should the retention team call, how many, and is it worth it?
 -- Business-case backtest on the 2,666 development customers, ranked by out-of-fold score.
--- Money uses the illustrative business assumptions in 00_setup.sql (not observed in the dataset).
+-- Dollar figures use the illustrative business assumptions in 00_setup.sql (not observed in the dataset).
 -- Churners on a list are outcomes observed in this dataset, so list results are a backtest, not a forecast.
 -- =============================================================================
 
@@ -132,7 +132,7 @@ ORDER BY r.contact_rank;
 
 -- name: sensitivity_grid
 -- Question: How does the net value of calling the high-risk tier change with the two least certain inputs,
---           the save rate (rows) and the value of a save (columns)? (base costs)
+--           the save rate (rows) and the value per retained customer (columns)? (base costs)
 WITH high_risk AS (
     SELECT COUNT(*) AS contacts, SUM(churned) AS churners
     FROM backtest

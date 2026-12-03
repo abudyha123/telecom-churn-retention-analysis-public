@@ -23,7 +23,7 @@ SELECT
 
 -- name: split_check
 -- Question: Is the holdout comparable to the development data? (size and churn rate only, as in the
---           final evaluation in notebooks/02; no other holdout outcome is analysed)
+--           final evaluation in notebooks/02; no other holdout outcome is analyzed)
 SELECT
     dataset,
     COUNT(*)                                  AS customers,

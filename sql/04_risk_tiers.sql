@@ -98,9 +98,9 @@ JOIN model_curve AS c ON c.list_position = l.contacts
 ORDER BY l.contacts;
 
 -- name: holdout_final_evaluation
--- Question: How did the locked model do on the 667 holdout customers it never saw? This is its one-time
---           evaluation from notebooks/02 at the 0.50 threshold, by tier: the high-risk churn rate is the
---           precision and the high-risk share of churners is the recall. Nothing is set or changed from it.
+-- Question: How did the locked model perform on the 667 holdout customers it was not trained on? This is
+--           its final evaluation from notebooks/02 at the 0.50 threshold, by tier: the high-risk churn rate
+--           is the precision and the high-risk share of churners is the recall. Nothing is set or changed from it.
 SELECT
     risk_tier,
     COUNT(*)                                                                  AS customers,
