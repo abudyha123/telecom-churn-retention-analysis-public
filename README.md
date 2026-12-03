@@ -149,8 +149,8 @@ Python 3.13 (pandas, NumPy, SciPy, scikit-learn, matplotlib, seaborn, Jupyter) �
 │   ├── business_case.md      # memo to a retention manager
 │   ├── methodology.md        # data split, scoring, validation and development history
 │   └── figures/              # charts saved by the notebooks
-├── docs/                     # one-page project website and the images used in this README
-├── run_all.py                # re-runs every notebook in order
+├── docs/                     # one-page project website, its data file and the images used in this README
+├── run_all.py                # re-runs every notebook in order, then rebuilds the website's data file
 └── requirements.txt          # pinned package versions
 ```
 
@@ -163,7 +163,7 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-`run_all.py` re-runs the four notebooks in order from the raw files: it rebuilds the model, the processed data and the figures, and notebook 04 re-runs every SQL and dashboard check. A full run takes under two minutes.
+`run_all.py` re-runs the four notebooks in order from the raw files: it rebuilds the model, the processed data and the figures, and notebook 04 re-runs every SQL and dashboard check. It then rebuilds `docs/assets/data/backtest.json`, the website's data file, from the processed data. A full run takes under two minutes.
 
 The dashboard is provided as an editable Power BI project (`dashboard/TelecomChurnRetention.pbip`) and as a rendered PDF (`dashboard/TelecomChurnRetention.pdf`). To open the project, open the `.pbip` file in Power BI Desktop, point the `ProjectFolder` parameter to your copy of the repository (Transform data → Edit parameters) and refresh.
 

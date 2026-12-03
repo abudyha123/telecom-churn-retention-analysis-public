@@ -80,7 +80,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .nav a { color: var(--ink-2); text-decoration: none; }
 .nav a:hover { color: var(--ink); }
 .nav .nav-gh { color: var(--ink); font-weight: 500; padding: 6px 12px; border: 1px solid var(--hair-strong); border-radius: 8px; }
-@media (max-width: 920px) { .nav a:not(.nav-gh) { display: none; } }
+@media (max-width: 1000px) { .nav a:not(.nav-gh) { display: none; } }
 
 /* Buttons */
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -229,6 +229,74 @@ html:not(.js) .tablist { display: none; }
 .js .panel-name { display: none; }
 .dash-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--hair-strong); font-size: 15px; }
 .dash-links p { margin: 0; color: var(--ink-2); flex: 1 1 22rem; }
+.sec-head .pbi-note { font-size: 15px; margin-top: 14px; }
+
+/* Interactive Retention Explorer */
+.section.mist + .section.mist { border-top: 1px solid var(--hair-strong); }
+.xp { background: var(--paper); border: 1px solid var(--hair); border-radius: 14px; padding: clamp(18px, 3vw, 32px); }
+html:not(.js) .xp { display: none; }
+.xp .tablist { margin-bottom: 22px; }
+.xp-status { margin: 0 0 8px; }
+.xp-status[hidden] { display: none; }
+.xp-failed .tablist, .xp-failed .xp-panel { display: none; }
+.xp-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 24px; margin-bottom: 22px; }
+.xp-intro > p:first-child { margin: 0; color: var(--ink-2); font-size: 16px; max-width: 46rem; flex: 1 1 24rem; }
+.xp-intro .basis { flex: 0 1 auto; max-width: 100%; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.xp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-bottom: 26px; }
+.xp-slider { flex: 1 1 300px; max-width: 520px; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: 14px; font-weight: 500; line-height: 1.3; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--hair-strong); background: var(--paper); color: var(--ink); cursor: pointer; }
+.chip:hover { border-color: var(--ink-2); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.xp-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+.xp-kpis.k5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .xp-kpis.k5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .xp-kpis, .xp-kpis.k5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+  .xp-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.xp-kpi { border-top: 1px solid var(--hair-strong); padding: 14px 0 18px; min-width: 0; }
+.xp-label { font-size: 14px; line-height: 1.35; color: var(--ink-2); margin: 0 0 6px; }
+.xp-value { font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.1; margin: 0; }
+.xp-sub { font-size: 13px; color: var(--ink-2); margin: 6px 0 0; }
+.xp-chart { margin-top: 24px; }
+.xp-chart .chart-box svg { cursor: crosshair; }
+.xp-foot { margin: 28px 0 0; padding-top: 18px; border-top: 1px solid var(--hair); }
+.info { display: inline-grid; place-items: center; vertical-align: -4px; margin-left: 4px; width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 1px solid var(--hair-strong); background: var(--paper); color: var(--ink-2); font: 600 11px/1 "IBM Plex Sans", system-ui, sans-serif; cursor: help; }
+.info:hover { border-color: var(--ink-2); color: var(--ink); }
+.tip-bubble { position: fixed; z-index: 20; max-width: min(280px, calc(100vw - 16px)); background: var(--ink); color: #fff; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 6px; pointer-events: none; }
+.tip-bubble[hidden] { display: none; }
+.xp-assume { flex: 1 1 100%; border-top: 1px solid var(--hair); padding-top: 12px; }
+.xp-assume summary { cursor: pointer; font-size: 15px; color: var(--ink-2); padding: 2px 0; }
+.xp-assume summary strong { color: var(--ink); font-weight: 600; }
+.xp-assume-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 28px; margin-top: 18px; }
+.xp-assume-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 0; }
+.xp-assume-foot .btn { padding: 8px 14px; font-size: 14px; }
+.xp-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px 24px; margin-bottom: 26px; }
+.segctl-group { border: 0; margin: 0; padding: 0; min-width: 0; }
+.segctl-group legend { font-size: 14px; font-weight: 500; padding: 0; margin: 0 0 8px; }
+.segctl { display: flex; border: 1px solid var(--hair-strong); border-radius: 8px; overflow: hidden; background: var(--paper); }
+.segctl label { position: relative; flex: 1 1 0; min-width: 0; }
+.segctl input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.segctl span { display: block; text-align: center; padding: 7px 6px; font-size: 14px; line-height: 1.35; white-space: nowrap; color: var(--ink-2); border-left: 1px solid var(--hair-strong); }
+.segctl label:first-child span { border-left: 0; }
+.segctl input:hover + span { color: var(--ink); background: var(--mist); }
+.segctl input:checked + span { background: var(--ink); color: #fff; font-weight: 500; }
+.segctl input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 6px; }
+.xp-filter-foot { display: flex; align-items: flex-end; }
+.xp-assoc { margin: 14px 0 0; }
+.xp-caution { margin: 6px 0 0; color: var(--ink); }
+.xp-caution[hidden] { display: none; }
+.xp-drivers { margin-top: 24px; }
+.xp-drivers .rate-fill { background: var(--grey); transition: width 260ms ease; }
+.xp-drivers tr.on .rate-fill, .xp-drivers tr.sel .rate-fill { background: var(--orange); }
+.xp-drivers tr.on th, .xp-drivers tr.sel th { font-weight: 600; }
+.xp-drivers tr.sel th, .xp-drivers tr.sel td { border-bottom-color: var(--hair-strong); }
+@media (prefers-reduced-motion: reduce) { .xp-drivers .rate-fill { transition: none; } }
+@media (max-width: 600px) {
+  .xp-controls { gap: 12px 20px; }
+  .xp-slider { flex-basis: 100%; max-width: none; }
+}
 
 /* Targeting */
 .target-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
@@ -352,6 +420,7 @@ html:not(.js) .tablist { display: none; }
       <a href="#problem">Problem</a>
       <a href="#results">Results</a>
       <a href="#dashboard">Dashboard</a>
+      <a href="#explorer">Explorer</a>
       <a href="#targeting">Targeting</a>
       <a href="#impact">Impact</a>
       <a href="#method">Method</a>
@@ -493,8 +562,9 @@ html:not(.js) .tablist { display: none; }
 <section class="section mist" id="dashboard" aria-labelledby="dashboard-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="dashboard-title">The Power BI dashboard</h2>
+      <h2 id="dashboard-title">Power BI Dashboard Preview</h2>
       <p>Five pages for a retention manager: who churns, where the risk score separates churners, whom to call with limited capacity, and what a campaign could be worth.</p>
+      <p class="note pbi-note">The full report was built in Power BI. Public interactive embedding is restricted by the organization account, so the portfolio site provides the rendered report plus a browser-based <a href="#explorer">interactive explorer</a> built from the same verified project outputs.</p>
     </div>
 
     <div class="tablist" role="tablist" aria-label="Dashboard pages">
@@ -531,6 +601,187 @@ html:not(.js) .tablist { display: none; }
       <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/dashboard/TelecomChurnRetention.pdf">All five pages as a PDF</a>
       <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/tree/main/dashboard">Power BI project (PBIP)</a>
       <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/dashboard/README.md">Dashboard notes</a>
+    </div>
+  </div>
+</section>
+
+<section class="section mist" id="explorer" aria-labelledby="explorer-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="explorer-title">Interactive Retention Explorer</h2>
+      <p>Interactive exploration of the project backtest. The underlying dataset is fixed; controls recompute the displayed results in the browser.</p>
+    </div>
+    <noscript><p class="note">Turn on JavaScript to use the explorer.</p></noscript>
+
+    <div class="xp" id="xp">
+      <div class="tablist" role="tablist" aria-label="Explorer views">
+        <button class="tab" role="tab" id="xp-tab-1" aria-controls="xp-panel-1" aria-selected="true">Risk threshold</button>
+        <button class="tab" role="tab" id="xp-tab-2" aria-controls="xp-panel-2" aria-selected="false" tabindex="-1">Contact capacity</button>
+        <button class="tab" role="tab" id="xp-tab-3" aria-controls="xp-panel-3" aria-selected="false" tabindex="-1">Churn drivers</button>
+      </div>
+      <p class="note xp-status" id="xp-status" role="status">Loading the backtest data…</p>
+
+      <div class="xp-panel" role="tabpanel" id="xp-panel-1" aria-labelledby="xp-tab-1" tabindex="0">
+        <div class="xp-intro">
+          <p>Customers whose out-of-fold risk score is at or above the threshold form the high-risk tier. A lower threshold catches more churners but adds customers who stayed; a higher one does the reverse.</p>
+          <p class="basis"><span>Development-data backtest</span></p>
+        </div>
+        <div class="xp-controls">
+          <div class="control xp-slider">
+            <div class="control-head"><label for="xp-threshold">Risk-score threshold</label><output for="xp-threshold" id="xp-threshold-out">0.50</output></div>
+            <input type="range" id="xp-threshold" min="20" max="80" step="1" value="50">
+            <div class="range-ends" aria-hidden="true"><span>0.20</span><span>0.80</span></div>
+          </div>
+          <div class="chips" role="group" aria-label="Threshold preset">
+            <button type="button" class="chip" id="xp-locked" aria-pressed="true">Locked threshold (<span data-fill="locked">0.50</span>)</button>
+          </div>
+        </div>
+        <div class="xp-kpis">
+          <div class="xp-kpi"><p class="xp-label">High-risk customers</p><p class="xp-value" id="t-customers">—</p><p class="xp-sub">score at or above the threshold</p></div>
+          <div class="xp-kpi"><p class="xp-label">Share of customers</p><p class="xp-value" id="t-share">—</p><p class="xp-sub">of <span data-fill="n">2,666</span> development customers</p></div>
+          <div class="xp-kpi"><p class="xp-label">Churners in the tier</p><p class="xp-value" id="t-churners">—</p><p class="xp-sub">observed outcomes</p></div>
+          <div class="xp-kpi"><p class="xp-label">Churn rate in the tier <button type="button" class="info" aria-label="About precision" aria-describedby="tt-precision">i</button></p><p class="xp-value" id="t-precision">—</p><p class="xp-sub">precision</p><span class="sr-only" id="tt-precision">Precision: the share of customers in the high-risk tier who churned.</span></div>
+          <div class="xp-kpi"><p class="xp-label">Churners captured <button type="button" class="info" aria-label="About recall" aria-describedby="tt-recall">i</button></p><p class="xp-value" id="t-recall">—</p><p class="xp-sub" id="t-recall-sub">recall</p><span class="sr-only" id="tt-recall">Recall: the share of all development churners that the high-risk tier contains.</span></div>
+          <div class="xp-kpi"><p class="xp-label">Churn rate below the threshold</p><p class="xp-value" id="t-low">—</p><p class="xp-sub">customers left out of the tier</p></div>
+        </div>
+        <div class="xp-chart">
+          <div class="chart-head">
+            <h3 id="xp-pr-title">Churn rate in the tier and churners captured, by threshold</h3>
+            <ul class="chart-key" aria-hidden="true">
+              <li><span class="key-line" style="background: var(--orange)"></span>Churn rate in the tier (precision)</li>
+              <li><span class="key-line"></span>Churners captured (recall)</li>
+            </ul>
+          </div>
+          <div class="chart-box" id="xp-pr">
+            <svg id="xp-pr-svg" role="img" aria-labelledby="xp-pr-title xp-pr-desc"><desc id="xp-pr-desc">Line chart of the churn rate in the high-risk tier and the share of churners captured, for thresholds from 0.20 to 0.80.</desc></svg>
+            <div class="tooltip" id="xp-pr-tip" hidden></div>
+          </div>
+        </div>
+        <p class="sr-only" aria-live="polite" id="xp-threshold-live"></p>
+      </div>
+
+      <div class="xp-panel" role="tabpanel" id="xp-panel-2" aria-labelledby="xp-tab-2" tabindex="0">
+        <div class="xp-intro">
+          <p>Customers are contacted in order of out-of-fold risk score, highest first. Churners reached are observed in the backtest; every dollar figure is illustrative and uses the assumptions shared with the business impact scenario.</p>
+          <p class="basis"><span>Development-data backtest</span><span>Illustrative dollar figures</span></p>
+        </div>
+        <div class="xp-controls">
+          <div class="control xp-slider">
+            <div class="control-head"><label for="xp-capacity">Customers contacted</label><output for="xp-capacity" id="xp-capacity-out">200</output></div>
+            <input type="range" id="xp-capacity" min="50" max="500" step="1" value="200">
+            <div class="range-ends" aria-hidden="true"><span>50</span><span>500</span></div>
+          </div>
+          <div class="chips" role="group" aria-label="Contact plans">
+            <button type="button" class="chip" id="xp-plan-capacity" aria-pressed="true">Capacity example (<span data-fill="capacity">200</span>)</button>
+            <button type="button" class="chip" id="xp-plan-tier" aria-pressed="false">Whole high-risk tier (<span data-fill="tier">336</span>)</button>
+          </div>
+          <details class="xp-assume">
+            <summary><strong>Illustrative assumptions:</strong> <span id="xp-assume-summary">25% save rate, $200 per save, $15 offer and $5 contact per call</span></summary>
+            <div class="xp-assume-grid" role="group" aria-label="Illustrative assumptions">
+              <div class="control">
+                <div class="control-head"><label for="xp-save-rate">Save rate</label><output for="xp-save-rate">25%</output></div>
+                <input type="range" id="xp-save-rate" min="0" max="60" step="5" value="25" data-default="25" data-assume="rate">
+                <div class="range-ends" aria-hidden="true"><span>0%</span><span>60%</span></div>
+              </div>
+              <div class="control">
+                <div class="control-head"><label for="xp-save-value">Value of a save</label><output for="xp-save-value">$200</output></div>
+                <input type="range" id="xp-save-value" min="50" max="500" step="25" value="200" data-default="200" data-assume="value">
+                <div class="range-ends" aria-hidden="true"><span>$50</span><span>$500</span></div>
+              </div>
+              <div class="control">
+                <div class="control-head"><label for="xp-offer-cost">Offer cost per call</label><output for="xp-offer-cost">$15</output></div>
+                <input type="range" id="xp-offer-cost" min="0" max="50" step="5" value="15" data-default="15" data-assume="offer">
+                <div class="range-ends" aria-hidden="true"><span>$0</span><span>$50</span></div>
+              </div>
+              <div class="control">
+                <div class="control-head"><label for="xp-contact-cost">Contact cost per call</label><output for="xp-contact-cost">$5</output></div>
+                <input type="range" id="xp-contact-cost" min="0" max="20" step="1" value="5" data-default="5" data-assume="contact">
+                <div class="range-ends" aria-hidden="true"><span>$0</span><span>$20</span></div>
+              </div>
+            </div>
+            <p class="xp-assume-foot note"><span>Shared with the <a href="#impact">business impact scenario</a>: a change in either place updates both.</span><button type="button" class="btn btn-secondary" data-reset-assumptions>Reset to base case</button></p>
+          </details>
+        </div>
+        <div class="xp-kpis k5">
+          <div class="xp-kpi"><p class="xp-label">Customers contacted</p><p class="xp-value" id="c-contacts">—</p><p class="xp-sub" id="c-contacts-sub">of development customers</p></div>
+          <div class="xp-kpi"><p class="xp-label">Churners reached</p><p class="xp-value" id="c-churners">—</p><p class="xp-sub">observed outcomes</p></div>
+          <div class="xp-kpi"><p class="xp-label">Share of all churners reached</p><p class="xp-value" id="c-share">—</p><p class="xp-sub" id="c-share-sub">of all churners</p></div>
+          <div class="xp-kpi"><p class="xp-label">Hit rate <button type="button" class="info" aria-label="About the hit rate" aria-describedby="tt-hit">i</button></p><p class="xp-value" id="c-hit">—</p><p class="xp-sub">churners per customer contacted</p><span class="sr-only" id="tt-hit">Hit rate: churners reached divided by customers contacted.</span></div>
+          <div class="xp-kpi"><p class="xp-label">Net value per cycle <button type="button" class="info" aria-label="About net value" aria-describedby="tt-net">i</button></p><p class="xp-value" id="c-net">—</p><p class="xp-sub">illustrative</p><span class="sr-only" id="tt-net">Net value = churners reached × save rate × value of a save − customers contacted × (offer cost + contact cost). Illustrative: the assumptions are not observed in the data.</span></div>
+        </div>
+        <div class="xp-chart">
+          <div class="chart-head">
+            <h3 id="xp-cap-title">Net value by number of customers contacted, highest risk scores first (illustrative)</h3>
+          </div>
+          <div class="chart-box" id="xp-cap">
+            <svg id="xp-cap-svg" role="img" aria-labelledby="xp-cap-title xp-cap-desc"><desc id="xp-cap-desc">Line chart of illustrative net value for 50 to 500 customers contacted in risk-score order.</desc></svg>
+            <div class="tooltip" id="xp-cap-tip" hidden></div>
+          </div>
+        </div>
+        <p class="sr-only" aria-live="polite" id="xp-capacity-live"></p>
+      </div>
+
+      <div class="xp-panel" role="tabpanel" id="xp-panel-3" aria-labelledby="xp-tab-3" tabindex="0">
+        <div class="xp-intro">
+          <p>Choose one or more groups to see how many development customers they hold and how often those customers churned, against the overall development churn rate.</p>
+          <p class="basis"><span>Development sample</span></p>
+        </div>
+        <div class="xp-filters">
+          <fieldset class="segctl-group">
+            <legend>International plan</legend>
+            <div class="segctl">
+              <label><input type="radio" name="xp-f-intl" value="all" checked><span>All</span></label>
+              <label><input type="radio" name="xp-f-intl" value="yes"><span>Yes</span></label>
+              <label><input type="radio" name="xp-f-intl" value="no"><span>No</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="segctl-group">
+            <legend>Customer service calls</legend>
+            <div class="segctl">
+              <label><input type="radio" name="xp-f-calls" value="all" checked><span>All</span></label>
+              <label><input type="radio" name="xp-f-calls" value="low"><span>0–3</span></label>
+              <label><input type="radio" name="xp-f-calls" value="high"><span>4 or more</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="segctl-group">
+            <legend>Period charges</legend>
+            <div class="segctl">
+              <label><input type="radio" name="xp-f-charges" value="all" checked><span>All</span></label>
+              <label><input type="radio" name="xp-f-charges" value="low"><span>Under $70</span></label>
+              <label><input type="radio" name="xp-f-charges" value="high"><span>$70+</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="segctl-group">
+            <legend>Voice mail plan</legend>
+            <div class="segctl">
+              <label><input type="radio" name="xp-f-vm" value="all" checked><span>All</span></label>
+              <label><input type="radio" name="xp-f-vm" value="yes"><span>Yes</span></label>
+              <label><input type="radio" name="xp-f-vm" value="no"><span>No</span></label>
+            </div>
+          </fieldset>
+          <div class="xp-filter-foot"><button type="button" class="btn btn-secondary" id="xp-clear">Show all customers</button></div>
+        </div>
+        <div class="xp-kpis">
+          <div class="xp-kpi"><p class="xp-label">Customers in the selected group</p><p class="xp-value" id="d-customers">—</p><p class="xp-sub" id="d-customers-sub">of development customers</p></div>
+          <div class="xp-kpi"><p class="xp-label">Observed churn rate</p><p class="xp-value" id="d-rate">—</p><p class="xp-sub" id="d-rate-sub">churned</p></div>
+          <div class="xp-kpi"><p class="xp-label">Compared with the overall rate <button type="button" class="info" aria-label="About percentage points" aria-describedby="tt-points">i</button></p><p class="xp-value" id="d-diff">—</p><p class="xp-sub" id="d-diff-sub">overall development churn rate</p><span class="sr-only" id="tt-points">The difference between the group's churn rate and the overall development churn rate, in percentage points, and the ratio of the two rates.</span></div>
+        </div>
+        <p class="note xp-assoc">Observed association in the development sample: these groups churn at different rates, which does not show that the plan, the calls or the charges cause churn.</p>
+        <p class="note xp-caution" id="d-caution" hidden></p>
+        <div class="table-scroll">
+          <table class="drivers xp-drivers">
+            <caption class="sr-only">Churn rate by customer group, development customers</caption>
+            <thead>
+              <tr><th scope="col">Customer group</th><th scope="col" class="num">Customers</th><th scope="col">Churn rate</th></tr>
+            </thead>
+            <tbody id="d-rows"></tbody>
+          </table>
+        </div>
+        <p class="note table-note">Dashed line: the overall development churn rate (<span data-fill="overall">14.6%</span>). Highlighted rows are the groups in the current selection.</p>
+        <p class="sr-only" aria-live="polite" id="xp-drivers-live"></p>
+      </div>
+
+      <p class="note xp-foot">Data: the <span data-fill="n">2,666</span> development customers with <span class="nowrap">out-of-fold</span> risk scores <button type="button" class="info" aria-label="About out-of-fold scores" aria-describedby="tt-oof">i</button><span class="sr-only" id="tt-oof">Out-of-fold: each customer was scored by a model trained on the other four cross-validation folds, never on that customer.</span>, from the project's processed outputs (<a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/docs/assets/data/backtest.json">backtest.json</a>, built by <a href="https://github.com/abudyha123/telecom-churn-retention-analysis-public/blob/main/docs/build_site_data.py">build_site_data.py</a>). The holdout customers are not used here.</p>
     </div>
   </div>
 </section>
@@ -595,25 +846,25 @@ html:not(.js) .tablist { display: none; }
         <h3 id="controls-title">Assumptions</h3>
         <div class="control">
           <div class="control-head"><label for="save-rate">Save rate</label><output for="save-rate" id="save-rate-out">25%</output></div>
-          <input type="range" id="save-rate" min="0" max="60" step="5" value="25" data-default="25">
+          <input type="range" id="save-rate" min="0" max="60" step="5" value="25" data-default="25" data-assume="rate">
           <div class="range-ends" aria-hidden="true"><span>0%</span><span>60%</span></div>
         </div>
         <div class="control">
           <div class="control-head"><label for="save-value">Value of a save</label><output for="save-value" id="save-value-out">$200</output></div>
-          <input type="range" id="save-value" min="50" max="500" step="25" value="200" data-default="200">
+          <input type="range" id="save-value" min="50" max="500" step="25" value="200" data-default="200" data-assume="value">
           <div class="range-ends" aria-hidden="true"><span>$50</span><span>$500</span></div>
         </div>
         <div class="control">
           <div class="control-head"><label for="offer-cost">Offer cost per call</label><output for="offer-cost" id="offer-cost-out">$15</output></div>
-          <input type="range" id="offer-cost" min="0" max="50" step="5" value="15" data-default="15">
+          <input type="range" id="offer-cost" min="0" max="50" step="5" value="15" data-default="15" data-assume="offer">
           <div class="range-ends" aria-hidden="true"><span>$0</span><span>$50</span></div>
         </div>
         <div class="control">
           <div class="control-head"><label for="contact-cost">Contact cost per call</label><output for="contact-cost" id="contact-cost-out">$5</output></div>
-          <input type="range" id="contact-cost" min="0" max="20" step="1" value="5" data-default="5">
+          <input type="range" id="contact-cost" min="0" max="20" step="1" value="5" data-default="5" data-assume="contact">
           <div class="range-ends" aria-hidden="true"><span>$0</span><span>$20</span></div>
         </div>
-        <button type="button" class="btn btn-secondary reset" id="reset">Reset to base case</button>
+        <button type="button" class="btn btn-secondary reset" id="reset" data-reset-assumptions>Reset to base case</button>
         <noscript><p class="note">Turn on JavaScript to change the assumptions. The figures shown are the base case.</p></noscript>
       </div>
 
@@ -775,96 +1026,63 @@ html:not(.js) .tablist { display: none; }
 (function () {
   "use strict";
 
-  /* Dashboard tabs */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
-  function selectTab(i, focus) {
-    tabs.forEach(function (t, j) {
-      var on = i === j;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      t.tabIndex = on ? 0 : -1;
-      panels[j].hidden = !on;
-    });
-    if (focus) tabs[i].focus();
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { selectTab(i, false); });
-    t.addEventListener("keydown", function (e) {
-      var n = null;
-      if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
-      else if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
-      else if (e.key === "Home") n = 0;
-      else if (e.key === "End") n = tabs.length - 1;
-      if (n !== null) { e.preventDefault(); selectTab(n, true); }
-    });
-  });
-  if (tabs.length) selectTab(0, false);
+  var NS = "http://www.w3.org/2000/svg";
+  var DATA_URL = "assets/data/backtest.json";
+  var CAPACITY_SHARE = 0.075; // business assumption (notebook 03): share of customers the team can contact per cycle
+  var el = function (id) { return document.getElementById(id); };
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  /* Impact calculator.
-     Churn flags of the 2,666 development customers in contact order (out-of-fold risk score descending,
-     customer_id ascending), from data/processed/backtest_scores.csv and customers.csv. */
-  var FLAGS = "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110111111111111111111111011111111111111111111111111111111111111111111111111111111111100111111111111101100000001000000000000010000000000000000000010001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010001000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000100000000000000000000000001000000000000000000000000000000000000000000000000000000000000000010000000000000000001000000000000000000000000000000000000000000000000000000000000000000000100000000100100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001010000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000010000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000100000000000000000000010000000000000000001000000000000000000000000000000000010100000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000001000000000000000000000000000000000000000000010000000001000000000000000000000000000110000001000000000000000000000000000000000011000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000010000000000000000000100000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000001000000000000000000000000000000000000000100100000000000000000000000000000001000000000000000000001000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000100000000100000000000000000000000000000000000000000000100000000000000000000000000000000000";
-  var N = FLAGS.length, CAPACITY = 200, TIER = 336, RULE_CALLS = 784, RULE_CHURNERS = 339;
-  var cum = new Int32Array(N + 1);
-  for (var k = 0; k < N; k++) cum[k + 1] = cum[k] + (FLAGS.charCodeAt(k) === 49 ? 1 : 0);
-  var LOW_CALLS = N - TIER, LOW_CHURNERS = cum[N] - cum[TIER];
-
-  var inputs = {
-    rate: document.getElementById("save-rate"),
-    value: document.getElementById("save-value"),
-    offer: document.getElementById("offer-cost"),
-    contact: document.getElementById("contact-cost")
-  };
+  /* Formatting */
   var usd0 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   var usd2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var int0 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
   function signed(text, v, plus) { return (v < 0 ? "−" : (plus && v > 0 ? "+" : "")) + text; }
   function money(v) { var r = Math.round(v); return signed(usd0.format(Math.abs(r)), r, false); }
   function money2(v) { var r = Math.round(v * 100) / 100; return signed(usd2.format(Math.abs(r)), r, true); }
-  function breakEven(calls, churners, cost, value) {
-    var be = calls * cost / (churners * value);
-    return be > 1 ? "Above 100%" : (be * 100).toFixed(1) + "%";
-  }
-  function state() {
-    return {
-      s: Number(inputs.rate.value) / 100,
-      v: Number(inputs.value.value),
-      cost: Number(inputs.offer.value) + Number(inputs.contact.value)
-    };
-  }
-  function net(churners, calls, a) { return churners * a.s * a.v - calls * a.cost; }
-
-  var el = function (id) { return document.getElementById(id); };
-  function update() {
-    var a = state();
-    el("save-rate-out").textContent = inputs.rate.value + "%";
-    el("save-value-out").textContent = "$" + inputs.value.value;
-    el("offer-cost-out").textContent = "$" + inputs.offer.value;
-    el("contact-cost-out").textContent = "$" + inputs.contact.value;
-    inputs.rate.setAttribute("aria-valuetext", inputs.rate.value + " percent");
-    inputs.value.setAttribute("aria-valuetext", inputs.value.value + " dollars");
-    inputs.offer.setAttribute("aria-valuetext", inputs.offer.value + " dollars");
-    inputs.contact.setAttribute("aria-valuetext", inputs.contact.value + " dollars");
-
-    el("out-capacity").textContent = money(net(cum[CAPACITY], CAPACITY, a));
-    el("out-tier").textContent = money(net(cum[TIER], TIER, a));
-    el("out-high-call").textContent = money2(net(cum[TIER], TIER, a) / TIER);
-    el("out-low-call").textContent = money2(net(LOW_CHURNERS, LOW_CALLS, a) / LOW_CALLS);
-    el("out-be-capacity").textContent = breakEven(CAPACITY, cum[CAPACITY], a.cost, a.v);
-    el("out-be-tier").textContent = breakEven(TIER, cum[TIER], a.cost, a.v);
-    el("out-threshold").textContent = money(a.cost / (LOW_CHURNERS / LOW_CALLS));
-    drawCurve(a);
+  function count(v) { return int0.format(Math.round(v)); }
+  function pct(v) { return v === null || v === undefined ? "—" : v === 1 ? "100%" : (v * 100).toFixed(1) + "%"; }
+  function points(v) { var r = Math.round(v * 1000) / 10; return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toFixed(1) + " points"; }
+  function ratio(v) { return v.toFixed(1) + "×"; }
+  function thr2(k) { return (k / 100).toFixed(2); }
+  function shortMoney(v) {
+    if (v === 0) return "$0";
+    var abs = Math.abs(v), text = abs >= 1000 ? (abs / 1000).toFixed(abs % 1000 ? 1 : 0) + "k" : String(abs);
+    return (v < 0 ? "−$" : "$") + text;
   }
 
-  /* Value curve */
-  var box = el("curve"), svg = el("curve-svg"), tip = el("curve-tip");
-  var NS = "http://www.w3.org/2000/svg";
-  var geom = null;
+  /* Numbers that ease to their new value (instant when reduced motion is preferred) */
+  function setValue(node, value, fmt) {
+    var ok = value !== null && value !== undefined && isFinite(value);
+    node.setAttribute("data-value", ok ? String(value) : "");
+    if (node._raf) { cancelAnimationFrame(node._raf); node._raf = 0; }
+    if (!ok) { node._shown = null; node.textContent = "—"; return; }
+    var from = node._shown;
+    if (typeof from !== "number" || reduceMotion || from === value) { node._shown = value; node.textContent = fmt(value); return; }
+    var start = null;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / 260);
+      node._shown = p < 1 ? from + (value - from) * (1 - Math.pow(1 - p, 3)) : value;
+      node.textContent = fmt(node._shown);
+      node._raf = p < 1 ? requestAnimationFrame(step) : 0;
+    }
+    node._raf = requestAnimationFrame(step);
+  }
+  var announceTimers = {};
+  function announce(id, text) {
+    clearTimeout(announceTimers[id]);
+    announceTimers[id] = setTimeout(function () { el(id).textContent = text; }, 450);
+  }
+
+  /* SVG helpers */
   function node(name, attrs, text) {
     var n = document.createElementNS(NS, name);
     for (var key in attrs) n.setAttribute(key, attrs[key]);
     if (text !== undefined) n.textContent = text;
     return n;
   }
+  function clearSvg(svg) { while (svg.lastChild && svg.lastChild.nodeName !== "desc") svg.removeChild(svg.lastChild); }
   function niceTicks(lo, hi, count) {
     if (hi - lo < 2000) { lo -= 1000; hi += 1000; }
     var raw = (hi - lo) / count, mag = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -873,87 +1091,569 @@ html:not(.js) .tablist { display: none; }
     for (var t = Math.floor(lo / step) * step; t <= Math.ceil(hi / step) * step + step / 2; t += step) out.push(Math.round(t));
     return out;
   }
-  function shortMoney(v) {
-    if (v === 0) return "$0";
-    var abs = Math.abs(v), text = abs >= 1000 ? (abs / 1000).toFixed(abs % 1000 ? 1 : 0) + "k" : String(abs);
-    return (v < 0 ? "−$" : "$") + text;
-  }
-  function drawCurve(a) {
-    var W = Math.max(280, Math.round(box.getBoundingClientRect().width));
-    var narrow = W < 560, H = narrow ? 250 : 310;
-    var m = { top: 14, right: narrow ? 10 : 16, bottom: 46, left: narrow ? 48 : 60 };
-    var iw = W - m.left - m.right, ih = H - m.top - m.bottom;
-    var vals = new Float64Array(N + 1), lo = 0, hi = 0;
-    for (var i = 0; i <= N; i++) { vals[i] = net(cum[i], i, a); if (vals[i] < lo) lo = vals[i]; if (vals[i] > hi) hi = vals[i]; }
-    var ruleValue = net(RULE_CHURNERS, RULE_CALLS, a);
-    lo = Math.min(lo, ruleValue); hi = Math.max(hi, ruleValue);
-    hi += (hi - lo) * 0.06;
-    var ticks = niceTicks(lo, hi, narrow ? 4 : 5), y0 = ticks[0], y1 = ticks[ticks.length - 1];
-    var X = function (c) { return m.left + c / N * iw; };
-    var Y = function (v) { return m.top + (1 - (v - y0) / (y1 - y0)) * ih; };
-
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    svg.setAttribute("width", W); svg.setAttribute("height", H);
-    while (svg.lastChild && svg.lastChild.nodeName !== "desc") svg.removeChild(svg.lastChild);
-
-    ticks.forEach(function (t) {
-      svg.appendChild(node("line", { x1: m.left, x2: W - m.right, y1: Y(t), y2: Y(t), stroke: t === 0 ? "#9aa1a9" : "#e6e8e6", "stroke-width": 1 }));
-      svg.appendChild(node("text", { x: m.left - 8, y: Y(t) + 4, "text-anchor": "end", "font-size": 12, fill: "#4f5866" }, shortMoney(t)));
-    });
-    [0, 500, 1000, 1500, 2000, 2500].forEach(function (c, idx) {
-      if (narrow && idx % 2) return;
-      svg.appendChild(node("text", { x: X(c), y: H - m.bottom + 18, "text-anchor": idx === 0 ? "start" : "middle", "font-size": 12, fill: "#4f5866" }, c.toLocaleString("en-US")));
-    });
-    svg.appendChild(node("text", { x: m.left + iw / 2, y: H - 6, "text-anchor": "middle", "font-size": 12.5, fill: "#4f5866" }, "Customers called, highest risk scores first"));
-
-    svg.appendChild(node("line", { x1: X(CAPACITY), x2: X(CAPACITY), y1: m.top, y2: m.top + ih, stroke: "#8a897f", "stroke-dasharray": "4 4", "stroke-width": 1 }));
-    svg.appendChild(node("text", { x: X(CAPACITY) + 6, y: m.top + ih - 8, "font-size": 12, fill: "#4f5866" }, "Capacity: 200 calls"));
-
-    var d = "";
-    for (var j = 0; j <= N; j++) d += (j ? "L" : "M") + X(j).toFixed(1) + " " + Y(vals[j]).toFixed(1);
-    svg.appendChild(node("path", { d: d, fill: "none", stroke: "#18202b", "stroke-width": 2, "stroke-linejoin": "round" }));
-
-    function marker(c, v, color, label, dx, dy) {
-      svg.appendChild(node("circle", { cx: X(c), cy: Y(v), r: 5.5, fill: color, stroke: "#ffffff", "stroke-width": 2 }));
-      if (label) svg.appendChild(node("text", { x: X(c) + dx, y: Y(v) + dy, "font-size": 12.5, "font-weight": 500, fill: "#18202b" }, label));
-    }
-    var tierY = Y(vals[TIER]);
-    marker(TIER, vals[TIER], "#eb6834", narrow ? "" : "Whole high-risk tier", 10, tierY < m.top + 18 ? 18 : -9);
-    marker(CAPACITY, vals[CAPACITY], "#eb6834", narrow ? "" : "Capacity plan", 8, 20);
-    marker(RULE_CALLS, ruleValue, "#8a897f", narrow ? "" : "Rule list", 8, -10);
-
-    var hoverLine = node("line", { y1: m.top, y2: m.top + ih, stroke: "#18202b", "stroke-width": 1, opacity: 0 });
-    var hoverDot = node("circle", { r: 4.5, fill: "#18202b", stroke: "#ffffff", "stroke-width": 2, opacity: 0 });
-    svg.appendChild(hoverLine); svg.appendChild(hoverDot);
-    var hit = node("rect", { x: m.left, y: m.top, width: iw, height: ih, fill: "transparent" });
-    svg.appendChild(hit);
-    geom = { X: X, Y: Y, vals: vals, m: m, iw: iw, W: W, hoverLine: hoverLine, hoverDot: hoverDot, hit: hit };
-    hit.addEventListener("pointermove", hover);
-    hit.addEventListener("pointerdown", hover);
-    hit.addEventListener("pointerleave", function () { hoverLine.setAttribute("opacity", 0); hoverDot.setAttribute("opacity", 0); tip.hidden = true; });
-  }
-  function hover(e) {
-    var g = geom, rect = svg.getBoundingClientRect();
-    var x = (e.clientX - rect.left) * (g.W / rect.width);
-    var c = Math.max(0, Math.min(N, Math.round((x - g.m.left) / g.iw * N)));
-    g.hoverLine.setAttribute("x1", g.X(c)); g.hoverLine.setAttribute("x2", g.X(c)); g.hoverLine.setAttribute("opacity", 0.35);
-    g.hoverDot.setAttribute("cx", g.X(c)); g.hoverDot.setAttribute("cy", g.Y(g.vals[c])); g.hoverDot.setAttribute("opacity", 1);
-    tip.innerHTML = "<strong>" + c.toLocaleString("en-US") + " calls</strong><br>" + cum[c].toLocaleString("en-US") + " churners reached<br>Net value " + money(g.vals[c]);
-    tip.hidden = false;
-    var px = g.X(c) * rect.width / g.W, tw = tip.offsetWidth;
+  function placeTip(tip, box, x, W) {
+    var rect = box.getBoundingClientRect(), px = x * rect.width / W, tw = tip.offsetWidth;
     tip.style.left = Math.max(0, Math.min(rect.width - tw, px + (px + tw + 16 > rect.width ? -tw - 12 : 12))) + "px";
   }
-
-  Object.keys(inputs).forEach(function (key) { inputs[key].addEventListener("input", update); });
-  el("reset").addEventListener("click", function () {
-    Object.keys(inputs).forEach(function (key) { inputs[key].value = inputs[key].getAttribute("data-default"); });
-    update();
-  });
-  var resizeTimer = null;
-  if ("ResizeObserver" in window) {
-    new ResizeObserver(function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { drawCurve(state()); }, 60); }).observe(box);
+  function tipContent(tip, title, rows) {
+    tip.textContent = "";
+    var head = document.createElement("strong");
+    head.textContent = title;
+    tip.appendChild(head);
+    rows.forEach(function (r) {
+      var line = document.createElement("div");
+      if (r.key) {
+        var key = document.createElement("span");
+        key.style.cssText = "display:inline-block;width:12px;height:2px;margin:0 7px 3px 0;vertical-align:middle;background:" + r.key;
+        line.appendChild(key);
+      }
+      var value = document.createElement("strong");
+      value.textContent = r.value;
+      line.appendChild(value);
+      line.appendChild(document.createTextNode(" " + r.label));
+      tip.appendChild(line);
+    });
   }
-  update();
+
+  /* Tabs: each tab list controls its own panels */
+  function initTabs(list, onSelect) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+    function select(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      if (onSelect) onSelect(i);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var n = null;
+        if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") n = 0;
+        else if (e.key === "End") n = tabs.length - 1;
+        if (n !== null) { e.preventDefault(); select(n, true); }
+      });
+    });
+    if (tabs.length) select(0, false);
+  }
+  var xpRedraw = []; // explorer charts redraw when their tab is shown
+  each(document.querySelectorAll('[role="tablist"]'), function (list) {
+    initTabs(list, list.closest("#xp") ? function (i) { if (xpRedraw[i]) xpRedraw[i](); } : null);
+  });
+
+  /* Info tooltips: one floating bubble; screen readers get the same text through aria-describedby */
+  var bubble = document.createElement("div");
+  bubble.className = "tip-bubble";
+  bubble.setAttribute("aria-hidden", "true");
+  bubble.hidden = true;
+  document.body.appendChild(bubble);
+  function showTip(btn) {
+    var src = document.getElementById(btn.getAttribute("aria-describedby"));
+    if (!src) return;
+    bubble.textContent = src.textContent;
+    bubble.hidden = false;
+    var r = btn.getBoundingClientRect(), bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+    var top = r.bottom + 8;
+    if (top + bh > window.innerHeight - 8) top = Math.max(8, r.top - bh - 8);
+    bubble.style.left = Math.max(8, Math.min(window.innerWidth - bw - 8, r.left + r.width / 2 - bw / 2)) + "px";
+    bubble.style.top = top + "px";
+  }
+  function hideTip() { bubble.hidden = true; }
+  each(document.querySelectorAll(".info"), function (btn) {
+    btn.addEventListener("pointerenter", function () { showTip(btn); });
+    btn.addEventListener("pointerleave", hideTip);
+    btn.addEventListener("focus", function () { showTip(btn); });
+    btn.addEventListener("blur", hideTip);
+    btn.addEventListener("click", function () { showTip(btn); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
+  window.addEventListener("scroll", hideTip, { passive: true });
+
+  /* Shared business assumptions: the impact calculator and the explorer's capacity view edit the same values */
+  var assumeInputs = Array.prototype.slice.call(document.querySelectorAll("input[data-assume]"));
+  var A = {}, A0 = {}, assumeListeners = [];
+  assumeInputs.forEach(function (inp) {
+    var key = inp.getAttribute("data-assume");
+    A0[key] = Number(inp.getAttribute("data-default"));
+    A[key] = A0[key];
+  });
+  function fmtAssume(key, v) { return key === "rate" ? v + "%" : "$" + v; }
+  function renderAssumptions() {
+    assumeInputs.forEach(function (inp) {
+      var key = inp.getAttribute("data-assume");
+      if (Number(inp.value) !== A[key]) inp.value = String(A[key]);
+      var out = document.querySelector('output[for="' + inp.id + '"]');
+      if (out) out.textContent = fmtAssume(key, A[key]);
+      inp.setAttribute("aria-valuetext", key === "rate" ? A[key] + " percent" : A[key] + " dollars");
+    });
+    var summary = el("xp-assume-summary");
+    if (summary) summary.textContent = A.rate + "% save rate, $" + A.value + " per save, $" + A.offer + " offer and $" + A.contact + " contact per call";
+  }
+  function assumptionsChanged() { renderAssumptions(); assumeListeners.forEach(function (fn) { fn(); }); }
+  assumeInputs.forEach(function (inp) {
+    inp.addEventListener("input", function () { A[inp.getAttribute("data-assume")] = Number(inp.value); assumptionsChanged(); });
+  });
+  each(document.querySelectorAll("[data-reset-assumptions]"), function (btn) {
+    btn.addEventListener("click", function () { Object.keys(A0).forEach(function (k) { A[k] = A0[k]; }); assumptionsChanged(); });
+  });
+  function economics() { return { s: A.rate / 100, v: A.value, cost: A.offer + A.contact }; }
+  function net(churners, calls, a) { return churners * a.s * a.v - calls * a.cost; }
+  renderAssumptions();
+
+  /* The data: development customers in contact-rank order, from docs/assets/data/backtest.json */
+  function bits(text) {
+    var out = new Uint8Array(text.length);
+    for (var i = 0; i < text.length; i++) out[i] = text.charCodeAt(i) === 49 ? 1 : 0;
+    return out;
+  }
+  function buildModel(d) {
+    var n = d.risk_score.length;
+    var m = {
+      n: n, score: d.risk_score, locked: d.locked_threshold, churn: bits(d.churned),
+      intl: bits(d.international_plan), vm: bits(d.voice_mail_plan),
+      calls4: bits(d.service_calls_4_plus), ch70: bits(d.period_charges_70_plus)
+    };
+    ["churn", "intl", "vm", "calls4", "ch70"].forEach(function (k) { if (m[k].length !== n) throw new Error("field length"); });
+    for (var i = 1; i < n; i++) if (m.score[i] > m.score[i - 1]) throw new Error("scores are not in contact order");
+    m.cum = new Int32Array(n + 1);
+    for (var j = 0; j < n; j++) m.cum[j + 1] = m.cum[j] + m.churn[j];
+    m.churners = m.cum[n];
+    return m;
+  }
+  // High-risk tier at a threshold of k/100: customers with a score at or above it
+  function tierAt(m, k) {
+    var t = k / 100, c = 0, ch = 0;
+    for (var i = 0; i < m.n; i++) if (m.score[i] >= t) { c++; ch += m.churn[i]; }
+    return {
+      k: k, customers: c, share: c / m.n, churners: ch,
+      precision: c ? ch / c : null, recall: m.churners ? ch / m.churners : null,
+      lowRate: m.n - c ? (m.churners - ch) / (m.n - c) : null
+    };
+  }
+  function pageKeys(input, step) {
+    input.addEventListener("keydown", function (e) {
+      if (e.key !== "PageUp" && e.key !== "PageDown") return;
+      e.preventDefault();
+      var v = Number(input.value) + (e.key === "PageUp" ? step : -step);
+      input.value = String(Math.max(Number(input.min), Math.min(Number(input.max), v)));
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+
+  /* Business impact calculator */
+  function initCalculator(m) {
+    var N = m.n, cum = m.cum;
+    var CAPACITY = Math.round(CAPACITY_SHARE * N);
+    var TIER = tierAt(m, Math.round(m.locked * 100)).customers;
+    var RULE_CALLS = 0, RULE_CHURNERS = 0;
+    for (var i = 0; i < N; i++) if (m.intl[i] || m.calls4[i] || m.ch70[i]) { RULE_CALLS++; RULE_CHURNERS += m.churn[i]; }
+    var LOW_CALLS = N - TIER, LOW_CHURNERS = cum[N] - cum[TIER];
+
+    function breakEven(calls, churners, cost, value) {
+      var be = calls * cost / (churners * value);
+      return be > 1 ? "Above 100%" : (be * 100).toFixed(1) + "%";
+    }
+    function update() {
+      var a = economics();
+      el("out-capacity").textContent = money(net(cum[CAPACITY], CAPACITY, a));
+      el("out-tier").textContent = money(net(cum[TIER], TIER, a));
+      el("out-high-call").textContent = money2(net(cum[TIER], TIER, a) / TIER);
+      el("out-low-call").textContent = money2(net(LOW_CHURNERS, LOW_CALLS, a) / LOW_CALLS);
+      el("out-be-capacity").textContent = breakEven(CAPACITY, cum[CAPACITY], a.cost, a.v);
+      el("out-be-tier").textContent = breakEven(TIER, cum[TIER], a.cost, a.v);
+      el("out-threshold").textContent = money(a.cost / (LOW_CHURNERS / LOW_CALLS));
+      drawCurve(a);
+    }
+
+    var box = el("curve"), svg = el("curve-svg"), tip = el("curve-tip");
+    var geom = null;
+    function drawCurve(a) {
+      var W = Math.max(280, Math.round(box.getBoundingClientRect().width));
+      var narrow = W < 560, H = narrow ? 250 : 310;
+      var mg = { top: 14, right: narrow ? 10 : 16, bottom: 46, left: narrow ? 48 : 60 };
+      var iw = W - mg.left - mg.right, ih = H - mg.top - mg.bottom;
+      var vals = new Float64Array(N + 1), lo = 0, hi = 0;
+      for (var c = 0; c <= N; c++) { vals[c] = net(cum[c], c, a); if (vals[c] < lo) lo = vals[c]; if (vals[c] > hi) hi = vals[c]; }
+      var ruleValue = net(RULE_CHURNERS, RULE_CALLS, a);
+      lo = Math.min(lo, ruleValue); hi = Math.max(hi, ruleValue);
+      hi += (hi - lo) * 0.06;
+      var ticks = niceTicks(lo, hi, narrow ? 4 : 5), y0 = ticks[0], y1 = ticks[ticks.length - 1];
+      var X = function (k) { return mg.left + k / N * iw; };
+      var Y = function (v) { return mg.top + (1 - (v - y0) / (y1 - y0)) * ih; };
+
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.setAttribute("width", W); svg.setAttribute("height", H);
+      clearSvg(svg);
+
+      ticks.forEach(function (t) {
+        svg.appendChild(node("line", { x1: mg.left, x2: W - mg.right, y1: Y(t), y2: Y(t), stroke: t === 0 ? "#9aa1a9" : "#e6e8e6", "stroke-width": 1 }));
+        svg.appendChild(node("text", { x: mg.left - 8, y: Y(t) + 4, "text-anchor": "end", "font-size": 12, fill: "#4f5866" }, shortMoney(t)));
+      });
+      [0, 500, 1000, 1500, 2000, 2500].forEach(function (k, idx) {
+        if (narrow && idx % 2) return;
+        svg.appendChild(node("text", { x: X(k), y: H - mg.bottom + 18, "text-anchor": idx === 0 ? "start" : "middle", "font-size": 12, fill: "#4f5866" }, k.toLocaleString("en-US")));
+      });
+      svg.appendChild(node("text", { x: mg.left + iw / 2, y: H - 6, "text-anchor": "middle", "font-size": 12.5, fill: "#4f5866" }, "Customers called, highest risk scores first"));
+
+      svg.appendChild(node("line", { x1: X(CAPACITY), x2: X(CAPACITY), y1: mg.top, y2: mg.top + ih, stroke: "#8a897f", "stroke-dasharray": "4 4", "stroke-width": 1 }));
+      svg.appendChild(node("text", { x: X(CAPACITY) + 6, y: mg.top + ih - 8, "font-size": 12, fill: "#4f5866" }, "Capacity: " + count(CAPACITY) + " calls"));
+
+      var d = "";
+      for (var j = 0; j <= N; j++) d += (j ? "L" : "M") + X(j).toFixed(1) + " " + Y(vals[j]).toFixed(1);
+      svg.appendChild(node("path", { d: d, fill: "none", stroke: "#18202b", "stroke-width": 2, "stroke-linejoin": "round" }));
+
+      function marker(k, v, color, label, dx, dy) {
+        svg.appendChild(node("circle", { cx: X(k), cy: Y(v), r: 5.5, fill: color, stroke: "#ffffff", "stroke-width": 2 }));
+        if (label) svg.appendChild(node("text", { x: X(k) + dx, y: Y(v) + dy, "font-size": 12.5, "font-weight": 500, fill: "#18202b" }, label));
+      }
+      var tierY = Y(vals[TIER]);
+      marker(TIER, vals[TIER], "#eb6834", narrow ? "" : "Whole high-risk tier", 10, tierY < mg.top + 18 ? 18 : -9);
+      marker(CAPACITY, vals[CAPACITY], "#eb6834", narrow ? "" : "Capacity plan", 8, 20);
+      marker(RULE_CALLS, ruleValue, "#8a897f", narrow ? "" : "Rule list", 8, -10);
+
+      var hoverLine = node("line", { y1: mg.top, y2: mg.top + ih, stroke: "#18202b", "stroke-width": 1, opacity: 0 });
+      var hoverDot = node("circle", { r: 4.5, fill: "#18202b", stroke: "#ffffff", "stroke-width": 2, opacity: 0 });
+      svg.appendChild(hoverLine); svg.appendChild(hoverDot);
+      var hit = node("rect", { x: mg.left, y: mg.top, width: iw, height: ih, fill: "transparent" });
+      svg.appendChild(hit);
+      geom = { X: X, Y: Y, vals: vals, mg: mg, iw: iw, W: W, hoverLine: hoverLine, hoverDot: hoverDot };
+      hit.addEventListener("pointermove", hover);
+      hit.addEventListener("pointerdown", hover);
+      hit.addEventListener("pointerleave", function () { hoverLine.setAttribute("opacity", 0); hoverDot.setAttribute("opacity", 0); tip.hidden = true; });
+    }
+    function hover(e) {
+      var g = geom, rect = svg.getBoundingClientRect();
+      var x = (e.clientX - rect.left) * (g.W / rect.width);
+      var c = Math.max(0, Math.min(N, Math.round((x - g.mg.left) / g.iw * N)));
+      g.hoverLine.setAttribute("x1", g.X(c)); g.hoverLine.setAttribute("x2", g.X(c)); g.hoverLine.setAttribute("opacity", 0.35);
+      g.hoverDot.setAttribute("cx", g.X(c)); g.hoverDot.setAttribute("cy", g.Y(g.vals[c])); g.hoverDot.setAttribute("opacity", 1);
+      tipContent(tip, count(c) + " calls", [{ value: count(cum[c]), label: "churners reached" }, { value: money(g.vals[c]), label: "net value" }]);
+      tip.hidden = false;
+      placeTip(tip, box, g.X(c), g.W);
+    }
+
+    assumeListeners.push(update);
+    var resizeTimer = null;
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { drawCurve(economics()); }, 60); }).observe(box);
+    }
+    update();
+  }
+
+  /* Interactive Retention Explorer */
+  function initExplorer(m) {
+    var lockedK = Math.round(m.locked * 100);
+    var CAPACITY = Math.round(CAPACITY_SHARE * m.n);
+    var stats = {};
+    for (var k = 20; k <= 80; k++) stats[k] = tierAt(m, k);
+    var TIER = tierAt(m, lockedK).customers;
+    var overall = m.churners / m.n;
+    function fill(name, text) { each(document.querySelectorAll('[data-fill="' + name + '"]'), function (n) { n.textContent = text; }); }
+    fill("n", count(m.n)); fill("locked", m.locked.toFixed(2)); fill("capacity", count(CAPACITY));
+    fill("tier", count(TIER)); fill("overall", pct(overall));
+    el("xp-status").hidden = true;
+
+    /* 1. Risk threshold */
+    var thr = el("xp-threshold"), lockedBtn = el("xp-locked");
+    var prBox = el("xp-pr"), prSvg = el("xp-pr-svg"), prTip = el("xp-pr-tip"), pr = null;
+    function renderThreshold() {
+      var k = Number(thr.value), s = stats[k];
+      el("xp-threshold-out").textContent = thr2(k);
+      thr.setAttribute("aria-valuetext", thr2(k));
+      lockedBtn.setAttribute("aria-pressed", k === lockedK ? "true" : "false");
+      setValue(el("t-customers"), s.customers, count);
+      setValue(el("t-share"), s.share, pct);
+      setValue(el("t-churners"), s.churners, count);
+      setValue(el("t-precision"), s.precision, pct);
+      setValue(el("t-recall"), s.recall, pct);
+      el("t-recall-sub").textContent = "recall: " + count(s.churners) + " of " + count(m.churners) + " churners";
+      setValue(el("t-low"), s.lowRate, pct);
+      drawThreshold();
+      announce("xp-threshold-live", "Threshold " + thr2(k) + ": " + count(s.customers) + " high-risk customers, " + pct(s.share) +
+        " of customers. " + count(s.churners) + " of them churned, a churn rate of " + pct(s.precision) + ", capturing " +
+        pct(s.recall) + " of all churners. Customers below the threshold churned at " + pct(s.lowRate) + ".");
+    }
+    function drawThreshold() {
+      var W = Math.round(prBox.getBoundingClientRect().width);
+      if (W < 50) return;
+      W = Math.max(280, W);
+      var narrow = W < 560, H = narrow ? 230 : 270;
+      var mg = { top: 14, right: narrow ? 12 : 18, bottom: 46, left: 46 };
+      var iw = W - mg.left - mg.right, ih = H - mg.top - mg.bottom;
+      var X = function (k) { return mg.left + (k - 20) / 60 * iw; };
+      var Y = function (v) { return mg.top + (1 - v) * ih; };
+      prSvg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      prSvg.setAttribute("width", W); prSvg.setAttribute("height", H);
+      clearSvg(prSvg);
+      [0, 0.25, 0.5, 0.75, 1].forEach(function (t) {
+        prSvg.appendChild(node("line", { x1: mg.left, x2: W - mg.right, y1: Y(t), y2: Y(t), stroke: "#e6e8e6", "stroke-width": 1 }));
+        prSvg.appendChild(node("text", { x: mg.left - 8, y: Y(t) + 4, "text-anchor": "end", "font-size": 12, fill: "#4f5866" }, Math.round(t * 100) + "%"));
+      });
+      for (var k = 20; k <= 80; k += narrow ? 20 : 10) {
+        prSvg.appendChild(node("text", { x: X(k), y: H - mg.bottom + 18, "text-anchor": "middle", "font-size": 12, fill: "#4f5866" }, thr2(k)));
+      }
+      prSvg.appendChild(node("text", { x: mg.left + iw / 2, y: H - 6, "text-anchor": "middle", "font-size": 12.5, fill: "#4f5866" }, "Risk-score threshold"));
+      prSvg.appendChild(node("line", { x1: X(lockedK), x2: X(lockedK), y1: mg.top, y2: mg.top + ih, stroke: "#8a897f", "stroke-dasharray": "4 4", "stroke-width": 1 }));
+      prSvg.appendChild(node("text", { x: X(lockedK) + 6, y: mg.top + ih - 8, "font-size": 12, fill: "#4f5866" }, "Locked threshold"));
+      [["precision", "#eb6834"], ["recall", "#18202b"]].forEach(function (series) {
+        var d = "";
+        for (var k = 20; k <= 80; k++) {
+          var v = stats[k][series[0]];
+          if (v === null) continue;
+          d += (d ? "L" : "M") + X(k).toFixed(1) + " " + Y(v).toFixed(1);
+        }
+        prSvg.appendChild(node("path", { d: d, fill: "none", stroke: series[1], "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      });
+      var cur = Number(thr.value), s = stats[cur];
+      prSvg.appendChild(node("line", { x1: X(cur), x2: X(cur), y1: mg.top, y2: mg.top + ih, stroke: "#18202b", "stroke-width": 1, opacity: 0.35 }));
+      if (s.precision !== null) prSvg.appendChild(node("circle", { cx: X(cur), cy: Y(s.precision), r: 5.5, fill: "#eb6834", stroke: "#ffffff", "stroke-width": 2 }));
+      prSvg.appendChild(node("circle", { cx: X(cur), cy: Y(s.recall), r: 5.5, fill: "#18202b", stroke: "#ffffff", "stroke-width": 2 }));
+      var hoverLine = node("line", { y1: mg.top, y2: mg.top + ih, stroke: "#18202b", "stroke-width": 1, opacity: 0 });
+      prSvg.appendChild(hoverLine);
+      var hit = node("rect", { x: mg.left - 6, y: mg.top, width: iw + 12, height: ih, fill: "transparent" });
+      prSvg.appendChild(hit);
+      pr = { X: X, mg: mg, iw: iw, W: W, hoverLine: hoverLine };
+      function kAt(e) {
+        var rect = prSvg.getBoundingClientRect(), x = (e.clientX - rect.left) * (W / rect.width);
+        return Math.max(20, Math.min(80, Math.round(20 + (x - mg.left) / iw * 60)));
+      }
+      hit.addEventListener("pointermove", function (e) {
+        var k = kAt(e), sk = stats[k];
+        hoverLine.setAttribute("x1", X(k)); hoverLine.setAttribute("x2", X(k)); hoverLine.setAttribute("opacity", 0.35);
+        tipContent(prTip, "Threshold " + thr2(k), [
+          { key: "#eb6834", value: pct(sk.precision), label: "churn rate in the tier" },
+          { key: "#ffffff", value: pct(sk.recall), label: "churners captured" },
+          { value: count(sk.customers), label: "customers in the tier" }
+        ]);
+        prTip.hidden = false;
+        placeTip(prTip, prBox, X(k), W);
+      });
+      hit.addEventListener("pointerleave", function () { hoverLine.setAttribute("opacity", 0); prTip.hidden = true; });
+      hit.addEventListener("click", function (e) { thr.value = String(kAt(e)); renderThreshold(); });
+      el("xp-pr-desc").textContent = "Line chart of the churn rate in the high-risk tier and the share of churners captured, for thresholds from 0.20 to 0.80. At the selected threshold of " +
+        thr2(cur) + ": churn rate in the tier " + pct(s.precision) + ", churners captured " + pct(s.recall) + ".";
+    }
+    thr.addEventListener("input", renderThreshold);
+    lockedBtn.addEventListener("click", function () { thr.value = String(lockedK); renderThreshold(); });
+
+    /* 2. Contact capacity */
+    var cap = el("xp-capacity"), planCap = el("xp-plan-capacity"), planTier = el("xp-plan-tier");
+    var capBox = el("xp-cap"), capSvg = el("xp-cap-svg"), capTip = el("xp-cap-tip");
+    var CAP_MIN = Number(cap.min), CAP_MAX = Number(cap.max);
+    function renderCapacity() {
+      var n = Number(cap.value), c = m.cum[n], a = economics();
+      el("xp-capacity-out").textContent = count(n);
+      cap.setAttribute("aria-valuetext", count(n) + " customers");
+      planCap.setAttribute("aria-pressed", n === CAPACITY ? "true" : "false");
+      planTier.setAttribute("aria-pressed", n === TIER ? "true" : "false");
+      setValue(el("c-contacts"), n, count);
+      el("c-contacts-sub").textContent = pct(n / m.n) + " of development customers";
+      setValue(el("c-churners"), c, count);
+      setValue(el("c-share"), c / m.churners, pct);
+      el("c-share-sub").textContent = count(c) + " of " + count(m.churners) + " churners";
+      setValue(el("c-hit"), c / n, pct);
+      setValue(el("c-net"), net(c, n, a), money);
+      drawCapacity();
+      announce("xp-capacity-live", count(n) + " customers contacted reach " + count(c) + " churners, " + pct(c / m.churners) +
+        " of all churners, a hit rate of " + pct(c / n) + ". Illustrative net value " + money(net(c, n, a)) + " per cycle.");
+    }
+    function drawCapacity() {
+      var W = Math.round(capBox.getBoundingClientRect().width);
+      if (W < 50) return;
+      W = Math.max(280, W);
+      var narrow = W < 560, H = narrow ? 230 : 270, a = economics();
+      var mg = { top: 14, right: narrow ? 12 : 18, bottom: 46, left: narrow ? 52 : 60 };
+      var iw = W - mg.left - mg.right, ih = H - mg.top - mg.bottom;
+      var vals = {}, lo = 0, hi = 0;
+      for (var n = CAP_MIN; n <= CAP_MAX; n++) { vals[n] = net(m.cum[n], n, a); lo = Math.min(lo, vals[n]); hi = Math.max(hi, vals[n]); }
+      hi += (hi - lo) * 0.08;
+      var ticks = niceTicks(lo, hi, narrow ? 4 : 5), y0 = ticks[0], y1 = ticks[ticks.length - 1];
+      var X = function (n) { return mg.left + (n - CAP_MIN) / (CAP_MAX - CAP_MIN) * iw; };
+      var Y = function (v) { return mg.top + (1 - (v - y0) / (y1 - y0)) * ih; };
+      capSvg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      capSvg.setAttribute("width", W); capSvg.setAttribute("height", H);
+      clearSvg(capSvg);
+      ticks.forEach(function (t) {
+        capSvg.appendChild(node("line", { x1: mg.left, x2: W - mg.right, y1: Y(t), y2: Y(t), stroke: t === 0 ? "#9aa1a9" : "#e6e8e6", "stroke-width": 1 }));
+        capSvg.appendChild(node("text", { x: mg.left - 8, y: Y(t) + 4, "text-anchor": "end", "font-size": 12, fill: "#4f5866" }, shortMoney(t)));
+      });
+      (narrow ? [50, 200, 350, 500] : [50, 100, 200, 300, 400, 500]).forEach(function (t) {
+        capSvg.appendChild(node("text", { x: X(t), y: H - mg.bottom + 18, "text-anchor": "middle", "font-size": 12, fill: "#4f5866" }, count(t)));
+      });
+      capSvg.appendChild(node("text", { x: mg.left + iw / 2, y: H - 6, "text-anchor": "middle", "font-size": 12.5, fill: "#4f5866" }, "Customers contacted, highest risk scores first"));
+      if (TIER >= CAP_MIN && TIER <= CAP_MAX) {
+        capSvg.appendChild(node("line", { x1: X(TIER), x2: X(TIER), y1: mg.top, y2: mg.top + ih, stroke: "#8a897f", "stroke-dasharray": "4 4", "stroke-width": 1 }));
+        capSvg.appendChild(node("text", { x: X(TIER) + 6, y: mg.top + ih - 8, "font-size": 12, fill: "#4f5866" }, narrow ? "Tier ends" : "End of high-risk tier"));
+      }
+      var d = "";
+      for (var j = CAP_MIN; j <= CAP_MAX; j++) d += (j > CAP_MIN ? "L" : "M") + X(j).toFixed(1) + " " + Y(vals[j]).toFixed(1);
+      capSvg.appendChild(node("path", { d: d, fill: "none", stroke: "#18202b", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      var cur = Number(cap.value);
+      capSvg.appendChild(node("line", { x1: X(cur), x2: X(cur), y1: mg.top, y2: mg.top + ih, stroke: "#18202b", "stroke-width": 1, opacity: 0.35 }));
+      capSvg.appendChild(node("circle", { cx: X(cur), cy: Y(vals[cur]), r: 5.5, fill: "#eb6834", stroke: "#ffffff", "stroke-width": 2 }));
+      var hoverLine = node("line", { y1: mg.top, y2: mg.top + ih, stroke: "#18202b", "stroke-width": 1, opacity: 0 });
+      var hoverDot = node("circle", { r: 4.5, fill: "#18202b", stroke: "#ffffff", "stroke-width": 2, opacity: 0 });
+      capSvg.appendChild(hoverLine); capSvg.appendChild(hoverDot);
+      var hit = node("rect", { x: mg.left - 6, y: mg.top, width: iw + 12, height: ih, fill: "transparent" });
+      capSvg.appendChild(hit);
+      function nAt(e) {
+        var rect = capSvg.getBoundingClientRect(), x = (e.clientX - rect.left) * (W / rect.width);
+        return Math.max(CAP_MIN, Math.min(CAP_MAX, Math.round(CAP_MIN + (x - mg.left) / iw * (CAP_MAX - CAP_MIN))));
+      }
+      hit.addEventListener("pointermove", function (e) {
+        var n = nAt(e);
+        hoverLine.setAttribute("x1", X(n)); hoverLine.setAttribute("x2", X(n)); hoverLine.setAttribute("opacity", 0.35);
+        hoverDot.setAttribute("cx", X(n)); hoverDot.setAttribute("cy", Y(vals[n])); hoverDot.setAttribute("opacity", 1);
+        tipContent(capTip, count(n) + " customers contacted", [
+          { value: count(m.cum[n]), label: "churners reached" },
+          { value: money(vals[n]), label: "net value (illustrative)" }
+        ]);
+        capTip.hidden = false;
+        placeTip(capTip, capBox, X(n), W);
+      });
+      hit.addEventListener("pointerleave", function () { hoverLine.setAttribute("opacity", 0); hoverDot.setAttribute("opacity", 0); capTip.hidden = true; });
+      hit.addEventListener("click", function (e) { cap.value = String(nAt(e)); renderCapacity(); });
+      el("xp-cap-desc").textContent = "Line chart of illustrative net value for " + count(CAP_MIN) + " to " + count(CAP_MAX) +
+        " customers contacted in risk-score order, under the current assumptions. Selected: " + count(cur) + " customers, " + money(vals[cur]) + ".";
+    }
+    cap.addEventListener("input", renderCapacity);
+    planCap.addEventListener("click", function () { cap.value = String(CAPACITY); renderCapacity(); });
+    planTier.addEventListener("click", function () { cap.value = String(TIER); renderCapacity(); });
+    pageKeys(cap, 10);
+    pageKeys(thr, 5);
+    assumeListeners.push(renderCapacity);
+
+    /* 3. Churn drivers: observed churn rates of customer groups, alone or combined */
+    var FILTERS = ["intl", "calls", "charges", "vm"];
+    var FLAG = { intl: m.intl, calls: m.calls4, charges: m.ch70, vm: m.vm };
+    var DESCRIBE = {
+      intl: { yes: "international plan", no: "no international plan" },
+      calls: { high: "4 or more service calls", low: "0–3 service calls" },
+      charges: { high: "period charges of $70 or more", low: "period charges under $70" },
+      vm: { yes: "voice mail plan", no: "no voice mail plan" }
+    };
+    var GROUPS = [
+      ["intl", "yes", "International plan: yes"], ["intl", "no", "International plan: no"],
+      ["calls", "high", "Customer service calls: 4 or more"], ["calls", "low", "Customer service calls: 0–3"],
+      ["charges", "high", "Period charges: $70 or more"], ["charges", "low", "Period charges: under $70"],
+      ["vm", "yes", "Voice mail plan: yes"], ["vm", "no", "Voice mail plan: no"]
+    ];
+    function groupStats(f) {
+      var n = 0, c = 0;
+      for (var i = 0; i < m.n; i++) {
+        var match = true;
+        for (var j = 0; j < FILTERS.length && match; j++) {
+          var key = FILTERS[j], want = f[key];
+          if (want !== "all") match = (FLAG[key][i] === 1) === (want === "yes" || want === "high");
+        }
+        if (match) { n++; c += m.churn[i]; }
+      }
+      return { customers: n, churners: c, rate: n ? c / n : null };
+    }
+    function allFilter() { return { intl: "all", calls: "all", charges: "all", vm: "all" }; }
+    function currentFilter() {
+      var f = allFilter();
+      FILTERS.forEach(function (k) { var c = document.querySelector('input[name="xp-f-' + k + '"]:checked'); if (c) f[k] = c.value; });
+      return f;
+    }
+    function describe(f) {
+      var parts = FILTERS.filter(function (k) { return f[k] !== "all"; }).map(function (k) { return DESCRIBE[k][f[k]]; });
+      return parts.length ? parts.join(", ") : "all development customers";
+    }
+    function makeRow(label) {
+      var tr = document.createElement("tr");
+      var th = document.createElement("th"); th.scope = "row"; th.textContent = label;
+      var tdN = document.createElement("td"); tdN.className = "num";
+      var tdR = document.createElement("td"); tdR.className = "rate-cell";
+      var rate = document.createElement("div"); rate.className = "rate";
+      var track = document.createElement("div"); track.className = "rate-track";
+      var fillBar = document.createElement("span"); fillBar.className = "rate-fill";
+      var avg = document.createElement("span"); avg.className = "rate-avg"; avg.style.left = (overall * 100) + "%";
+      var value = document.createElement("span"); value.className = "rate-value";
+      track.appendChild(fillBar); track.appendChild(avg); rate.appendChild(track); rate.appendChild(value); tdR.appendChild(rate);
+      tr.appendChild(th); tr.appendChild(tdN); tr.appendChild(tdR);
+      el("d-rows").appendChild(tr);
+      return { tr: tr, th: th, n: tdN, fill: fillBar, value: value };
+    }
+    function setRow(row, s) {
+      row.n.textContent = count(s.customers);
+      row.fill.style.setProperty("--v", s.rate === null ? 0 : s.rate * 100);
+      row.value.textContent = pct(s.rate);
+    }
+    var selRow = makeRow("Selected group");
+    selRow.tr.className = "sel";
+    var groupRows = GROUPS.map(function (g) {
+      var f = allFilter(); f[g[0]] = g[1];
+      var row = makeRow(g[2]);
+      setRow(row, groupStats(f));
+      return row;
+    });
+    function renderDrivers() {
+      var f = currentFilter(), s = groupStats(f);
+      selRow.th.textContent = "Selected group: " + describe(f);
+      setRow(selRow, s);
+      GROUPS.forEach(function (g, j) { groupRows[j].tr.className = f[g[0]] === g[1] ? "on" : ""; });
+      setValue(el("d-customers"), s.customers, count);
+      el("d-customers-sub").textContent = pct(s.customers / m.n) + " of development customers";
+      setValue(el("d-rate"), s.rate, pct);
+      el("d-rate-sub").textContent = s.customers ? count(s.churners) + " of " + count(s.customers) + " churned" : "no customers in this group";
+      setValue(el("d-diff"), s.rate === null ? null : s.rate - overall, points);
+      el("d-diff-sub").textContent = s.rate === null ? "no customers in this group" : ratio(s.rate / overall) + " the " + pct(overall) + " overall rate";
+      var caution = el("d-caution");
+      caution.hidden = s.customers >= 50;
+      caution.textContent = s.customers === 0 ? "No development customers match this combination." :
+        "Small group: with fewer than 50 customers, a few churners more or less move the rate a lot.";
+      announce("xp-drivers-live", "Selected group, " + describe(f) + ": " + count(s.customers) + " customers, observed churn rate " + pct(s.rate) +
+        (s.rate === null ? "." : ", " + points(s.rate - overall) + " against the overall " + pct(overall) + "."));
+    }
+    each(document.querySelectorAll('#xp-panel-3 input[type="radio"]'), function (r) { r.addEventListener("change", renderDrivers); });
+    el("xp-clear").addEventListener("click", function () {
+      each(document.querySelectorAll('#xp-panel-3 input[type="radio"][value="all"]'), function (r) { r.checked = true; });
+      renderDrivers();
+    });
+
+    xpRedraw[0] = drawThreshold;
+    xpRedraw[1] = drawCapacity;
+    var timers = [null, null];
+    if ("ResizeObserver" in window) {
+      [[prBox, drawThreshold], [capBox, drawCapacity]].forEach(function (pair, i) {
+        new ResizeObserver(function () { clearTimeout(timers[i]); timers[i] = setTimeout(pair[1], 60); }).observe(pair[0]);
+      });
+    }
+    renderThreshold();
+    renderCapacity();
+    renderDrivers();
+  }
+
+  function unavailable() {
+    var status = el("xp-status");
+    status.textContent = "The backtest data could not be loaded, so the explorer is unavailable. Reload the page to try again.";
+    status.hidden = false;
+    el("xp").classList.add("xp-failed");
+    each(el("calculator").querySelectorAll("input, button"), function (n) { n.disabled = true; });
+    var note = document.createElement("p");
+    note.className = "note";
+    note.textContent = "The interactive figures could not load; the values shown are the base case.";
+    el("calculator").querySelector(".controls").appendChild(note);
+  }
+
+  fetch(DATA_URL)
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) {
+      var m = buildModel(d);
+      initCalculator(m);
+      initExplorer(m);
+    })
+    .catch(function (err) {
+      if (window.console) console.error("Backtest data:", err);
+      unavailable();
+    });
 })();
 </script>
 </body>
