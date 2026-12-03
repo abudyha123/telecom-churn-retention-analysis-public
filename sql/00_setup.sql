@@ -9,7 +9,7 @@
 --
 -- Two roles for the two data files (see reports/methodology.md):
 --   development (2,666 customers): every analysis and the business-case backtest, with out-of-fold scores
---   holdout (667 customers): only the locked model's final evaluation, written once by notebooks/02
+--   holdout (667 customers): only the locked model's final evaluation, written by notebooks/02
 -- =============================================================================
 
 -- One row per customer (all 3,333, with a dataset column): plans, usage, period charges and whether the customer churned

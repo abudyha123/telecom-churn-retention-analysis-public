@@ -33,7 +33,7 @@ Decisions use the tier and the rank, not exact score values.
 - **Not a probability.** The Random Forest was trained with balanced class weights, which up-weight churners and push scores up. The score ranks customers but is not a calibrated probability, so it is named `risk_score`, and every rate quoted is an observed churn rate within a group.
 - **Not a forecast.** The data has no dates. The score identifies customers who resemble the customers who churned. The data cannot show that it flags churn before it happens. Some inputs, such as customer service calls, may be recorded while a customer is already leaving.
 
-## 4. Tiers, capacity and value (backtest on development customers)
+## 4. Tiers, capacity and value in the development backtest
 
 **Tiers.** Development customers were grouped into score bands of 0.1. Every band below 0.5 has 6.7% churn or less, and every band from 0.5 up has 85.7% or more. That gives two tiers: *High risk* (score 0.50 or more, the locked threshold) and *Low risk*.
 - High risk: 336 customers (12.6%) with a churn rate of 98.5%. The tier holds 85.3% of churners.
@@ -44,7 +44,7 @@ Decisions use the tier and the rank, not exact score values.
 
 **Capacity.** The retention team is assumed to contact 7.5% of customers per cycle: 200 of the 2,666 development customers.
 
-| List (base-case assumptions) | Contacts | Churners on the list | Net value |
+| List (base-case assumptions) | Contacts | Churners on the list | Estimated net value |
 |---|---|---|---|
 | Best list within capacity: the 200 highest scores | 200 | 200 | $6,000 |
 | Unconstrained optimum: the whole high-risk tier | 336 | 331 | $9,830 |
@@ -86,7 +86,7 @@ At the base case, the net value curve peaks at exactly 336 contacts. Each furthe
 
 ## Appendix: development history
 
-The analysis was first built in a different repository and later restructured into this one. For transparency:
+The analysis was first built in a different repository and later restructured into this one.
 
 - The first data profile, before the modeling workflow was fixed, read the holdout file's size, missing values and churn rate.
 - During development, the model notebook was run several times, so holdout results were visible. After they had been seen, the threshold search range was widened from 0.20–0.50 to 0.05–0.95, because the best threshold sat at the edge of the narrower range. The selected threshold did not change (0.50).

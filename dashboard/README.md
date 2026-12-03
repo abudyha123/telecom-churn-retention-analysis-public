@@ -1,4 +1,4 @@
-# Dashboard (Power BI)
+# Power BI dashboard
 
 A five-page Power BI report for a retention manager: who churns, where the risk score separates churners, which customers to call with limited capacity and what a campaign could be worth under illustrative business assumptions.
 

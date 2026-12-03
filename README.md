@@ -42,7 +42,7 @@ An end-to-end analysis of 3,333 telecom customers: churn drivers in Python, a lo
 
 ## The business case
 
-A **backtest** on the 2,666 development customers. Each was scored by a cross-validation model trained without them, so the churners on each list are outcomes already in the data. Dollar values use the illustrative base case.
+The plans below are a **backtest** on the 2,666 development customers. Each was scored by a cross-validation model trained without them, so the churners on each list are outcomes already in the data. Dollar values use the illustrative base case.
 
 | Plan | Contacts | Churners reached | Estimated net value, base case |
 |---|---|---|---|
@@ -53,7 +53,7 @@ A **backtest** on the 2,666 development customers. Each was scored by a cross-va
 
 - **The best list ends exactly at the high-risk tier.** On average, a high-risk call is worth about $29 and a low-risk call loses about $19, because low-risk customers churn at only 2.4%.
 - **The score beats rules built from the same signals:** the rule list reaches as many churners (339) but needs 784 calls instead of 336.
-- **The ranking holds across the tested sensitivity grid** (save rates of 5–50% and $50–500 per retained customer, at $20 per call). Wherever a campaign pays off in that grid, it does so by calling the high-risk tier. Within the grid, the assumptions decide whether to run the campaign and what it is worth, not who to call.
+- **The ranking holds across the tested sensitivity grid** of save rates from 5% to 50% and $50–500 per retained customer, at $20 per call. Wherever a campaign pays off in that grid, it does so by calling the high-risk tier, so the assumptions decide whether to run it and what it is worth, not who to call.
 - **Capacity trade-off:** 200 calls reach 51.5% of churners. The 136 high-risk customers left over are mostly international plan holders (71%, against 11% of the top 200), which supports a second wave with a different offer.
 
 <p align="center">
@@ -74,7 +74,7 @@ Observed churn rates among the 2,666 development customers: associations in one 
 | Neither an international plan nor 4+ calls | 2,208 | 7.9% |
 
 - **Customer service calls are the strongest single signal:** churn stays at 10–14% for 0–3 calls and jumps to 48% at 4. The 7.9% of customers with 4+ calls account for 28.6% of churners.
-- **Churn rises sharply with period charges** (6.0% at $60–69, 35.9% at $70–79, 78.2% at $80 or more). Voice mail plan holders churn less (8.9% against 16.7%). No detectable association with area code, account length or state (24–88 customers per state).
+- **Churn rises sharply with period charges:** 6.0% at $60–69, 35.9% at $70–79 and 78.2% at $80 or more. Voice mail plan holders churn less, at 8.9% against 16.7%. Area code, account length and state show no detectable association, with only 24–88 customers per state.
 
 ## Model evaluation
 
@@ -139,7 +139,7 @@ The 200-call plan breaks even at a 10.0% save rate and the whole high-risk tier 
 
 ## How this project was built
 
-The project was developed with AI-assisted tools: Claude (Anthropic) for code, analysis and documentation, and Google Stitch for the website's design concept. Abudy Hamawy set the project direction, made the portfolio and presentation decisions, reviewed the outputs, gave feedback and checked the user-facing experience.
+The project was developed with AI assistance from Anthropic's Claude for code, analysis and documentation. Abudy Hamawy set the project direction, made the portfolio and presentation decisions, reviewed the outputs, gave feedback and checked the user-facing experience.
 
 ## Repository structure
 
