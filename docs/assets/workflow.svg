@@ -17,7 +17,7 @@
 <rect x="334" y="16" width="150" height="92" rx="9" fill="#f6f7f6" stroke="#d3d8d4" stroke-width="1.25"/>
 <text class="t" x="348" y="46">Machine learning</text>
 <text class="s" x="348" y="72">Random Forest score</text>
-<text class="s" x="348" y="90">Holdout used once</text>
+<text class="s" x="348" y="90">Final holdout check</text>
 <line x1="488" y1="62.0" x2="506" y2="62.0" stroke="#8f97a0" stroke-width="1.5" marker-end="url(#head)"/>
 <rect x="510" y="16" width="131" height="92" rx="9" fill="#f6f7f6" stroke="#d3d8d4" stroke-width="1.25"/>
 <text class="t" x="524" y="46">DuckDB SQL</text>
