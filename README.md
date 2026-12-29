@@ -2,6 +2,8 @@
 
 # Telecom Churn & Customer Retention Analytics
 
+A portfolio project by **Abudy Hamawy**
+
 **A retention team can only call a small share of its customers each cycle. Who should it call first, how many should it call, and will the campaign pay for itself?**
 
 An end-to-end analysis of 3,333 customers in a public, artificial telecom dataset: churn drivers in Python, a locked Random Forest risk score, a DuckDB SQL layer and a Power BI dashboard that turn the ranking into a contact plan.
@@ -180,3 +182,9 @@ The dashboard is provided as an editable Power BI project (`dashboard/TelecomChu
 ## Data and license
 
 The public BigML 80/20 split of a widely used, artificial telecom churn dataset: 2,666 development and 667 holdout customers. Source, license notes and data dictionary: [data/README.md](data/README.md). Code and written analysis are under the [MIT License](LICENSE). The data files are not.
+
+## Author
+
+**Abudy Hamawy**, BSc Information Systems student
+
+[GitHub](https://github.com/abudyha123) | [LinkedIn](https://www.linkedin.com/in/abudy-hamawy-777283300/)
